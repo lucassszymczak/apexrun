@@ -62,7 +62,7 @@ async function page0(state = payload) {
     const b = JSON.parse(r.request().postData() || '{}'); calls.push(b.action);
     const J = (o, s = 200) => r.fulfill({ status: s, contentType: 'application/json', body: JSON.stringify(o) });
     if (b.action === 'status') return J({ conectado: true, status: mode.status, keyExpiresAt: new Date(Date.parse(GOLDEN_NOW) + mode.keyDays * 86400000).toISOString(), filtros: { corrida: true, bike: true } });
-    if (b.action === 'list') return mode.listErr ? J({ erro: mode.listErr, mensagem: 'O Garmin está fora do ar agora.', retryAt: GOLDEN_NOW }, 503) : J({ atividades: ACTS.map(({ rpe, ...a }) => a) });
+    if (b.action === 'list') return mode.listErr ? J({ erro: mode.listErr, mensagem: 'O Garmin está fora do ar agora.', retryAt: GOLDEN_NOW, garminStatus: 503, etapa: 'lista', tentativas: 1 }, 503) : J({ atividades: ACTS.map(({ rpe, ...a }) => a) });
     if (b.action === 'rpe') return J({ notas: b.activityIds.map((id) => ({ id, rpe: (ACTS.find((a) => a.id === id) || {}).rpe ?? null, feel: 75 })) });
     if (b.action === 'fit' && mode.fitLimit) return J({ erro: 'limite', mensagem: 'O Garmin pediu para esperar um pouco.', retryAt: GOLDEN_NOW }, 503);
     if (b.action === 'fit') return r.fulfill({ contentType: 'application/octet-stream', body: Buffer.from(FITS[b.activityId] || []) });
@@ -143,6 +143,8 @@ try {
   await page.goto(`http://localhost:${PORT}/analise/#/hoje`); await waitSync(page);
   const e1 = await page.evaluate(() => JSON.parse(localStorage.getItem('apex.garmin.v1')).erro);
   ok('Garmin fora do ar: abre normal, aviso discreto, sem repetir', e1 && e1.codigo === 'garmin_fora' && !errors.length && (await page.locator('.ready').count()) === 1, e1 && e1.msg);
+  ok('o aviso diz o que o Garmin respondeu, em que etapa e quando o app tenta de novo', e1 && /ao buscar a lista de treinos \(código 503 do Garmin\)\. Próxima tentativa a partir das \d\d:\d\d\./.test(e1.msg), e1 && e1.msg);
+  if (process.env.SHOTS) { await page.goto(`http://localhost:${PORT}/analise/#/mais/garmin`); await page.waitForTimeout(800); await page.screenshot({ path: process.env.SHOTS + '/garmin-aviso.png' }); }
   await ctx.close();
   mode = { status: 'ok', keyDays: 360, listErr: null, offline: false, fitLimit: true };
   ({ ctx, page, errors } = await page0());

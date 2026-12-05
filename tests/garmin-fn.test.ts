@@ -154,6 +154,25 @@ describe('avisos sem travar (critério 8)', () => {
     const r2 = await call({ action: 'list', syncId: SYNC, force: true });
     expect(r2.body.erro).toBe('garmin_fora'); expect(calls.length).toBe(n); // não insiste antes da hora
   });
+  it('erro do Garmin diz o código que ele devolveu e a etapa (na resposta e no log, sem a chave)', async () => {
+    await call({ action: 'connect', syncId: SYNC, apiKey: KEY });
+    garmin.mode = 'fora'; all.length = 0;
+    const r = await call({ action: 'list', syncId: SYNC, force: true });
+    expect(r.body.garminStatus).toBe(503); expect(r.body.etapa).toBe('lista'); expect(r.body.tentativas).toBe(1);
+    const log = all.filter((x) => x.startsWith('LOG ')).map((x) => JSON.parse(x.slice(4)));
+    expect(log.some((o) => o.etapa === 'lista' && o.garmin === 503 && o.status === 503)).toBe(true);
+    expect(all.join('\n')).not.toContain(KEY);
+    // antes da hora: avisa que está esperando, sem chamar o Garmin
+    const r2 = await call({ action: 'list', syncId: SYNC, force: true });
+    expect(r2.body.esperando).toBe(true); expect(r2.body.garminStatus).toBeUndefined();
+  });
+  it('sem resposta do Garmin (conexão caiu ou tempo esgotado): código 0', async () => {
+    await call({ action: 'connect', syncId: SYNC, apiKey: KEY });
+    const d = deps(); d.fetch = (async () => { throw new Error('timeout'); }) as any;
+    const r = await handle(new Request('https://x.supabase.co/functions/v1/garmin', { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: ORIGIN }, body: JSON.stringify({ action: 'list', syncId: SYNC, force: true }) }), d);
+    const b = await r.json();
+    expect(b.erro).toBe('garmin_fora'); expect(b.garminStatus).toBe(0);
+  });
   it('429 do Garmin vira "limite", com espera', async () => {
     await call({ action: 'connect', syncId: SYNC, apiKey: KEY });
     garmin.mode = 'limite';

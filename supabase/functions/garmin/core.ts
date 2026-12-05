@@ -74,21 +74,27 @@ function cors(origin: string | null): Record<string, string> {
   return origin ? { 'Access-Control-Allow-Origin': origin, 'Access-Control-Allow-Headers': 'content-type, apikey, authorization, x-client-info', 'Access-Control-Allow-Methods': 'POST, OPTIONS', Vary: 'Origin' } : {};
 }
 function json(ctx: Ctx, status: number, body: unknown): Response {
-  ctx.deps.log?.({ action: ctx.action, sid: ctx.sid, status, ms: Date.now() - ctx.t0 });
+  // erros do Garmin: o código HTTP que ele devolveu e a etapa (nunca corpo, chave ou token)
+  const b = body as any, extra = b && b.etapa ? { etapa: b.etapa, garmin: b.garminStatus ?? null } : {};
+  ctx.deps.log?.({ action: ctx.action, sid: ctx.sid, status, ms: Date.now() - ctx.t0, ...extra });
   return new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', ...cors(ctx.origin) } });
 }
 const erro = (ctx: Ctx, status: number, codigo: string, mensagem: string, extra: Record<string, unknown> = {}) => json(ctx, status, { erro: codigo, mensagem, ...extra });
 
-class GarminErr extends Error { constructor(public kind: 'chave' | 'limite' | 'fora', public status: number) { super(kind); } }
+// status: código HTTP que o Garmin devolveu (0 = não respondeu a tempo ou a conexão caiu);
+// etapa: qual pedido falhou (token, lista, nota ou arquivo), para saber o que olhar
+export type Etapa = 'token' | 'lista' | 'nota' | 'arquivo';
+const etapaDe = (path: string): Etapa => (path.startsWith(TOKEN_PATH) ? 'token' : path.startsWith(LIST_PATH) ? 'lista' : path.startsWith(FILE_PATH) ? 'arquivo' : 'nota');
+class GarminErr extends Error { constructor(public kind: 'chave' | 'limite' | 'fora', public status: number, public etapa: Etapa = 'lista') { super(kind); } }
 async function gfetch(deps: Deps, path: string, init: RequestInit): Promise<Response> {
   const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), TIMEOUT_MS - 2000);
   let r: Response;
   try { r = await deps.fetch(GARMIN_BASE + path, { ...init, signal: ctl.signal }); }
-  catch { throw new GarminErr('fora', 0); }
+  catch { throw new GarminErr('fora', 0, etapaDe(path)); }
   finally { clearTimeout(tm); }
-  if (r.status === 401 || r.status === 403) throw new GarminErr('chave', r.status);
-  if (r.status === 429) throw new GarminErr('limite', 429);
-  if (!r.ok) throw new GarminErr('fora', r.status);
+  if (r.status === 401 || r.status === 403) throw new GarminErr('chave', r.status, etapaDe(path));
+  if (r.status === 429) throw new GarminErr('limite', 429, etapaDe(path));
+  if (!r.ok) throw new GarminErr('fora', r.status, etapaDe(path));
   return r;
 }
 async function newToken(deps: Deps, apiKey: string): Promise<{ token: string; exp: number | null }> {
@@ -162,7 +168,7 @@ export async function handle(req: Request, deps: Deps): Promise<Response> {
         const row = await deps.db.get(syncId);
         if (!row) return erro(ctx, 404, 'nao_conectado', 'O Garmin não está conectado.');
         if (row.key_expires_at && Date.parse(row.key_expires_at) < now()) return erro(ctx, 409, 'chave_vencida', 'A chave do Garmin venceu. Gere outra e troque em Configurações.');
-        if (row.retry_at && Date.parse(row.retry_at) > now()) return erro(ctx, 503, row.status === 'limite' ? 'limite' : 'garmin_fora', 'O Garmin não respondeu há pouco. O app tenta de novo mais tarde.', { retryAt: row.retry_at });
+        if (row.retry_at && Date.parse(row.retry_at) > now()) return erro(ctx, 503, row.status === 'limite' ? 'limite' : 'garmin_fora', 'O Garmin não respondeu há pouco. O app tenta de novo mais tarde.', { retryAt: row.retry_at, esperando: true, tentativas: row.fails || 0 });
         if (ctx.action === 'list' && !body.force && row.last_list_at && now() - Date.parse(row.last_list_at) < MIN_LIST_GAP_S * 1000) return json(ctx, 200, { atividades: [], recente: true });
         try {
           const token = await tokenFor(row, deps, now);
@@ -178,7 +184,7 @@ export async function handle(req: Request, deps: Deps): Promise<Response> {
           row.fails = fails; row.status = e.kind === 'limite' ? 'limite' : 'garmin_fora';
           row.retry_at = iso(now() + BACKOFF_MIN[Math.min(fails, BACKOFF_MIN.length) - 1] * 60000);
           await deps.db.upsert(row);
-          return erro(ctx, 503, row.status, e.kind === 'limite' ? 'O Garmin pediu para esperar um pouco.' : 'O Garmin está fora do ar agora.', { retryAt: row.retry_at });
+          return erro(ctx, 503, row.status, e.kind === 'limite' ? 'O Garmin pediu para esperar um pouco.' : 'O Garmin está fora do ar agora.', { retryAt: row.retry_at, garminStatus: e.status, etapa: e.etapa, tentativas: fails });
         }
       }
       default: return erro(ctx, 400, 'entrada_invalida', 'Ação desconhecida.');
@@ -230,7 +236,7 @@ async function doFit(body: any, token: string, deps: Deps, ctx: Ctx) {
   const r = await gfetch(deps, FILE_PATH + id, { headers: { Authorization: 'Bearer ' + token, Accept: 'application/zip, application/x-zip-compressed, application/octet-stream' } });
   const zip = new Uint8Array(await r.arrayBuffer());
   const fit = zip[0] === 0x50 && zip[1] === 0x4b ? deps.unzip(zip) : zip; // ZIP ("PK") ou o .fit direto
-  if (!fit || fit.length < 12) return erro(ctx, 502, 'garmin_fora', 'O arquivo do Garmin veio vazio.');
+  if (!fit || fit.length < 12) return erro(ctx, 502, 'garmin_fora', 'O arquivo do Garmin veio vazio.', { garminStatus: 200, etapa: 'arquivo', vazio: true });
   ctx.deps.log?.({ action: ctx.action, sid: ctx.sid, status: 200, ms: Date.now() - ctx.t0, bytes: fit.length });
   return new Response(fit, { status: 200, headers: { 'Content-Type': 'application/octet-stream', ...cors(ctx.origin) } });
 }

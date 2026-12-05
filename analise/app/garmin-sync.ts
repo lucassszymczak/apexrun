@@ -21,7 +21,7 @@ export const INTERVALO_MIN = 15;
 const LS = 'apex.garmin.v1'; // estado local do app (não é dado de treino): última execução, status, ignorados
 
 export type Resumo = { novos: number; fila: number; salvos: number; existiam: number; rpe: number; falhas: number; pendentes?: number; at: string };
-type Local = { rpeVisto?: Record<string, string>; lastRun?: string; status?: GarminStatus | null; resumo?: Resumo | null; erro?: { codigo: string; msg: string } | null };
+type Local = { rpeVisto?: Record<string, string>; lastRun?: string; status?: GarminStatus | null; resumo?: Resumo | null; erro?: { codigo: string; msg: string; causa?: string | null } | null };
 function readLocal(): Local { try { return JSON.parse(localStorage.getItem(LS) || '{}') || {}; } catch { return {}; } }
 function writeLocal(p: Partial<Local>) { try { localStorage.setItem(LS, JSON.stringify({ ...readLocal(), ...p })); } catch { /* sem storage */ } }
 
@@ -30,6 +30,26 @@ export type SyncView = { rodando: boolean; feito: number; total: number; local: 
 let view: SyncView = { rodando: false, feito: 0, total: 0, local: readLocal() };
 const ls = new Set<() => void>();
 function set(p: Partial<SyncView>) { view = { ...view, ...p, local: readLocal() }; ls.forEach((l) => l()); }
+// aviso com o que o Garmin respondeu (código e etapa) e a hora da próxima tentativa.
+// Quando a função só está esperando a hora (não chamou o Garmin), repete a causa anterior.
+const ETAPA: Record<string, string> = { token: 'ao renovar o acesso do dia', lista: 'ao buscar a lista de treinos', nota: 'ao buscar as notas (RPE)', arquivo: 'ao baixar o arquivo do treino' };
+export function causaGarmin(e: GarminError): string | null {
+  const d = e.detalhe || {};
+  if (d.esperando) return null;
+  const onde = d.etapa && ETAPA[d.etapa] ? ' ' + ETAPA[d.etapa] : '';
+  if (e.codigo === 'limite') return 'O Garmin pediu uma pausa' + onde + ' (limite de pedidos, código 429).';
+  const cod = d.vazio ? 'o arquivo veio vazio' : d.garminStatus === 0 ? 'sem resposta em 18 s' : d.garminStatus ? 'código ' + d.garminStatus + ' do Garmin' : null;
+  return 'O Garmin não respondeu' + onde + (cod ? ' (' + cod + ')' : '') + '.';
+}
+export function msgGarminFora(e: GarminError, causaAnterior?: string | null): string {
+  const d = e.detalhe || {};
+  const hora = e.retryAt && isFinite(Date.parse(e.retryAt)) ? new Date(e.retryAt).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : null;
+  const prox = hora ? ' Próxima tentativa a partir das ' + hora + '.' : ' O app tenta de novo sozinho mais tarde.';
+  const causa = causaGarmin(e) || causaAnterior || 'O Garmin falhou na última tentativa.';
+  const espera = d.esperando ? ' O app espera um pouco para não insistir' + (d.tentativas ? ' (' + d.tentativas + 'ª falha seguida)' : '') + '.' : '';
+  return causa + espera + prox;
+}
+
 export function useGarminSync(): SyncView { return useSyncExternalStore((cb) => { ls.add(cb); return () => ls.delete(cb); }, () => view); }
 export function garminLocal(): Local { return readLocal(); }
 
@@ -83,10 +103,11 @@ export async function runGarminSync(opts: { force?: boolean; now?: Date } = {}):
     ];
     const notas = new Map<string, number | null>();
     let pausaGarmin = false;
+    let errPausa: GarminError | null = null;
     for (let i = 0; i < precisa.length; i += 10) {
       if (i) await pausa(2500);
       try { for (const n of (await garminRpe(precisa.slice(i, i + 10))).notas) { notas.set(n.id, rpe10(n.rpe)); visto[n.id] = now.toISOString().slice(0, 10); } }
-      catch (e) { if (!(e instanceof GarminError)) throw e; if (e.codigo === 'limite' || e.codigo === 'garmin_fora') pausaGarmin = true; break; }
+      catch (e) { if (!(e instanceof GarminError)) throw e; if (e.codigo === 'limite' || e.codigo === 'garmin_fora') { pausaGarmin = true; errPausa = e; } break; }
     }
     writeLocal({ rpeVisto: visto });
     // 4) liga os importados à mão e atualiza as notas dos já salvos
@@ -120,7 +141,7 @@ export async function runGarminSync(opts: { force?: boolean; now?: Date } = {}):
           else res.falhas++;
         }
       } catch (e) {
-        if (e instanceof GarminError && (e.codigo === 'limite' || e.codigo === 'garmin_fora')) { pausaGarmin = true; break; }
+        if (e instanceof GarminError && (e.codigo === 'limite' || e.codigo === 'garmin_fora')) { pausaGarmin = true; errPausa = e; break; }
         if (e instanceof GarminError && e.codigo !== 'entrada_invalida') throw e;
         res.falhas++;
       }
@@ -129,11 +150,15 @@ export async function runGarminSync(opts: { force?: boolean; now?: Date } = {}):
     }
     res.pendentes = Math.max(0, novos.length - res.novos - res.falhas);
     // pausa pedida pelo Garmin: guarda o que já entrou e continua sozinho na próxima abertura
-    writeLocal({ resumo: res, erro: pausaGarmin ? { codigo: 'limite', msg: 'O Garmin pediu uma pausa. O que já chegou está salvo; o app continua sozinho na próxima abertura (ou em Sincronizar agora daqui a alguns minutos).' } : null });
+    writeLocal({ resumo: res, erro: pausaGarmin ? { codigo: errPausa ? errPausa.codigo : 'limite', msg: 'O que já chegou está salvo. ' + (errPausa ? msgGarminFora(errPausa, readLocal().erro?.causa) : 'O Garmin pediu uma pausa; o app continua sozinho na próxima abertura.'), causa: errPausa ? causaGarmin(errPausa) || readLocal().erro?.causa || null : null } : null });
     return res;
   } catch (e: any) {
     // sem internet: silêncio (tenta de novo na próxima abertura); o resto vira aviso discreto
-    if (e instanceof GarminError && e.codigo !== 'sem_internet') writeLocal({ erro: { codigo: e.codigo, msg: e.codigo === 'limite' ? 'O Garmin pediu uma pausa. O app continua sozinho na próxima abertura (ou em Sincronizar agora daqui a alguns minutos).' : e.codigo === 'garmin_fora' ? 'O Garmin não respondeu agora. O app tenta de novo sozinho mais tarde.' : e.message } });
+    if (e instanceof GarminError && e.codigo !== 'sem_internet') {
+      const fora = e.codigo === 'limite' || e.codigo === 'garmin_fora';
+      const causa = fora ? causaGarmin(e) || readLocal().erro?.causa || null : null;
+      writeLocal({ erro: { codigo: e.codigo, msg: fora ? msgGarminFora(e, causa) : e.message, causa } });
+    }
     if (e instanceof GarminError && e.codigo === 'sem_internet') writeLocal({ lastRun: undefined });
     return null;
   } finally {

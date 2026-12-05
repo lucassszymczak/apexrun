@@ -5,7 +5,10 @@ import * as E from '../engine.mjs';
 
 export type GarminStatus = { conectado: boolean; keyExpiresAt?: string | null; status?: string; since?: string | null; filtros?: { corrida: boolean; bike: boolean }; lastListAt?: string | null; retryAt?: string | null };
 export type GarminAtividade = { id: string; nome: string | null; inicio: string | null; inicioLocal: string | null; tipo: 'corrida' | 'bike'; subtipo: string | null; duracaoS: number | null; distanciaM: number | null; fcMedia: number | null };
-export class GarminError extends Error { constructor(public codigo: string, msg: string, public retryAt?: string) { super(msg); } }
+// detalhe (desde 05/12/2026): o código HTTP que o Garmin devolveu (0 = sem resposta), a etapa que
+// falhou e se a função só está esperando a hora da próxima tentativa
+export type GarminDetalhe = { garminStatus?: number | null; etapa?: string | null; esperando?: boolean; tentativas?: number; vazio?: boolean };
+export class GarminError extends Error { constructor(public codigo: string, msg: string, public retryAt?: string, public detalhe: GarminDetalhe = {}) { super(msg); } }
 
 export const VALIDADES: [number, string][] = [[30, '30 dias'], [90, '90 dias'], [180, '180 dias'], [365, '1 ano']];
 
@@ -22,7 +25,7 @@ async function call(action: string, body: Record<string, unknown> = {}): Promise
   } catch { throw new GarminError('sem_internet', 'Sem conexão com a internet agora.'); }
   if (r.ok) return r;
   let j: any = null; try { j = await r.json(); } catch { /* sem corpo */ }
-  throw new GarminError(j && j.erro || 'erro', (j && j.mensagem) || 'O servidor respondeu ' + r.status + '.', j && j.retryAt);
+  throw new GarminError(j && j.erro || 'erro', (j && j.mensagem) || 'O servidor respondeu ' + r.status + '.', j && j.retryAt, j ? { garminStatus: j.garminStatus, etapa: j.etapa, esperando: j.esperando, tentativas: j.tentativas, vazio: j.vazio } : {});
 }
 const js = async (r: Response) => r.json();
 
