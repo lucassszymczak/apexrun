@@ -36,8 +36,8 @@ const ease = (x: number) => (x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) /
 // O vídeo mantém as cores de antes da troca de paleta do app (29/12/2026), em cada tema:
 // estes tons ficam fixos aqui (imagem compartilhada).
 const VIDEO_FIXO: Record<'dark' | 'light', Record<string, string>> = {
-  dark: { noite: '#0d0f1a', sup: '#161a26', sup2: '#1f2433', linha: '#2a3042', texto3: '#80879a' }, // vídeo: tons fixos
-  light: { noite: '#f6f7fb', linha: '#dadde6', texto3: '#6b7182', ciano: '#0891b2' }, // vídeo: tons fixos
+  dark: { noite: '#0d0f1a', sup: '#161a26', sup2: '#1f2433', linha: '#2a3042', texto: '#f2f2f7', texto2: '#a3a9b8', texto3: '#80879a' }, // vídeo: tons fixos
+  light: { noite: '#f6f7fb', sup: '#ffffff', sup2: '#eef0f5', linha: '#dadde6', texto: '#0d0f1a', texto2: '#4b5263', texto3: '#6b7182', ciano: '#0891b2' }, // vídeo: tons fixos
 };
 function tok(tema: 'dark' | 'light'): Record<string, string> {
   const cs = getComputedStyle(document.documentElement), v = (k: string) => cs.getPropertyValue('--' + k).trim();
@@ -51,7 +51,7 @@ async function imagem(src: string | Blob): Promise<HTMLImageElement | ImageBitma
 }
 
 export async function gerarVideo(o: VideoOpts): Promise<Blob> {
-  const { tr } = o, T = tok(o.tema), C = { ...coresDoTema(), borda: T.noite };
+  const { tr } = o, T = tok(o.tema), C = { ...coresDoTema(), borda: T.noite, roda: T.texto };
   // trecho que pode aparecer (regra de privacidade do treino)
   const sh = sharedTrack(tr, { mapa: o.mapa, raio: o.raio });
   if (!sh.show) throw new Error('Com início e fim ocultos, não sobra trajeto para o vídeo.');

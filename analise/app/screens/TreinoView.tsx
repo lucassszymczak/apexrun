@@ -67,6 +67,8 @@ export function Treino({ id }: { id: string }) {
   const fp = useMemo(paramsFantasma, [id]);
   const [t, setT] = useState(() => fp.v0 || 0);
   const [playing, setPlaying] = useState(false);
+  // o tema conforme o sol não troca no meio do replay (theme.ts espera parar)
+  useEffect(() => { const h = document.documentElement; if (playing) h.dataset.replay = 'on'; else delete h.dataset.replay; return () => { delete h.dataset.replay; }; }, [playing]);
   const [replayAtivo, setReplayAtivo] = useState(false); // o play foi apertado (o mapa se preenche)
   const [speed, setSpeed] = useState<'1' | '2' | '4'>('1');
   // vista do replay (24/11/2026): guardada no perfil, como o padrão do mapa

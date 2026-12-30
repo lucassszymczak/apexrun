@@ -73,7 +73,8 @@ const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=sw
 const errors = [], contraste = [];
 try {
   for (const tema of ['dark', 'light']) {
-    for (const [dev, vp] of [['celular', { width: 390, height: 844 }], ['computador', { width: 1440, height: 900 }]]) {
+    const TAMS = { celular: { width: 390, height: 844 }, pequeno: { width: 360, height: 780 }, computador: { width: 1440, height: 900 } };
+    for (const [dev, vp] of (process.env.TAMANHOS || 'celular,computador').split(',').map((k) => [k, TAMS[k]])) {
       const ctx = await browser.newContext({ viewport: vp, deviceScaleFactor: +(process.env.ESCALA || 1), timezoneId: GOLDEN_TZ, locale: 'pt-BR', reducedMotion: 'reduce' });
       await ctx.addInitScript(([p, th]) => {
         try { if (!sessionStorage.getItem('__cores')) { localStorage.clear(); localStorage.setItem('apex.analise.v1', p); localStorage.setItem('apex.theme', th); sessionStorage.setItem('__cores', '1'); } } catch (e) {}

@@ -6,8 +6,8 @@
     <title>Apex Performance</title>
     <meta name="description" content="Apex Performance — treinos, análises e ciclo de prova." />
     <!-- cor da barra do navegador/sistema: segue o tema (ver applyTheme em app/theme.ts) -->
-    <meta name="theme-color" content="#07080F" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#E1E5EE" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1E2022" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#E3E2E0" media="(prefers-color-scheme: light)" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Apex" />
@@ -17,16 +17,29 @@
     <link rel="icon" type="image/png" sizes="32x32" href="./apex-icon-32.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="./apex-icon-180.png" />
     <script>
-      // Tema antes da primeira pintura (mesma chave do app antigo: apex.theme).
-      // "dark" | "light" | "auto" (segue o sistema). Padrão: escuro.
+      // Tema antes da primeira pintura (ver app/theme.ts): apex.tema = sol | claro | escuro | celular.
+      // "Conforme o sol" usa o nascer e o pôr guardados na última abertura (apex.sol, minutos do dia);
+      // sem eles, claro das 6h às 18h. ?tema=claro|escuro é só para teste.
       (function () {
-        var t = null;
-        try { t = localStorage.getItem('apex.theme'); } catch (e) {}
-        if (t === 'auto') t = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-        document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
-        // tema escolhido à mão vale mais que o do sistema: as duas metas recebem a cor dele
-        if (t === 'light' || t === 'dark') {
-          var c = t === 'light' ? '#E1E5EE' : '#07080F', ms = document.querySelectorAll('meta[name="theme-color"]');
+        function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+        var p = ls('apex.tema'), t = 'dark', q = /[?&]tema=(claro|escuro)/.exec(location.search);
+        if (!p && navigator.webdriver) { var l = ls('apex.theme'); p = l === 'light' ? 'claro' : l === 'auto' ? 'celular' : 'escuro'; }
+        if (!p) p = 'sol';
+        if (q) t = q[1] === 'claro' ? 'light' : 'dark';
+        else if (p === 'claro') t = 'light';
+        else if (p === 'escuro') t = 'dark';
+        else if (p === 'celular') t = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        else {
+          var s = null; try { s = JSON.parse(ls('apex.sol') || 'null'); } catch (e) {}
+          var d = new Date(), m = d.getHours() * 60 + d.getMinutes();
+          var n = s ? s.n : 360, o = s ? s.p : 1080;
+          t = m >= n && m < o ? 'light' : 'dark';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+        if (ls('apex.transparencia') === 'reduzida') document.documentElement.setAttribute('data-transparencia', 'reduzida');
+        // fora de "Conforme o celular", as duas metas recebem a cor do tema em uso (= --fundo)
+        if (p !== 'celular' || q) {
+          var c = t === 'light' ? '#E3E2E0' : '#1E2022', ms = document.querySelectorAll('meta[name="theme-color"]');
           for (var i = 0; i < ms.length; i++) ms[i].setAttribute('content', c);
         }
       })();

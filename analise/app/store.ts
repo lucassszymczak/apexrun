@@ -29,11 +29,11 @@ function emit() { version++; listeners.forEach((l) => l()); }
 type Toast = { id: number; msg: string };
 let toasts: Toast[] = [];
 const toastListeners = new Set<() => void>();
-export function toast(msg: string) {
+export function toast(msg: string, ms = 2600) {
   const t = { id: Date.now() + Math.random(), msg: String(msg).replace(/^⚠\s*/, '') };
   toasts = [...toasts.slice(-2), t];
   toastListeners.forEach((l) => l());
-  setTimeout(() => { toasts = toasts.filter((x) => x !== t); toastListeners.forEach((l) => l()); }, 2600);
+  setTimeout(() => { toasts = toasts.filter((x) => x !== t); toastListeners.forEach((l) => l()); }, ms);
 }
 export function useToasts(): Toast[] {
   return useSyncExternalStore((cb) => { toastListeners.add(cb); return () => toastListeners.delete(cb); }, () => toasts);

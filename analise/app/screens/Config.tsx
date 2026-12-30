@@ -9,7 +9,7 @@ import { useApex, commit, getState, toast, syncNow, syncJoin, useSyncStatus, bac
 import { href, go } from '../route';
 import { PageHead } from '../Shell';
 import { Card, CardH, Seg, IC } from '../ui';
-import { themePref, setThemePref, type ThemePref } from '../theme';
+import { temaPref, setTemaPref, type TemaPref, transparenciaReduzida, setTransparenciaReduzida } from '../theme';
 import { compartilharApp, linkDoApp } from '../share/app-link';
 import { listBackups, backupFileName, type BackupRow } from '../backup';
 import { dayMonYear } from '../fmt';
@@ -201,12 +201,17 @@ function PrivacidadePadrao() {
 
 // ---------------- aparência ----------------
 function Aparencia() {
-  const [p, setP] = useState<ThemePref>(themePref());
+  const [p, setP] = useState<TemaPref>(temaPref());
+  const [rt, setRt] = useState(transparenciaReduzida());
   return (
     <Card>
       <CardH icon={<IconPalette {...IC} />} title="Aparência" />
-      <p className="apoio muted">O escuro poupa a vista; o claro é melhor em ambientes muito iluminados; o automático segue o celular.</p>
-      <Seg value={p} onChange={(v) => { setP(v); setThemePref(v); }} label="Tema" options={[['dark', 'Escuro'], ['light', 'Claro'], ['auto', 'Automático']]} />
+      <p className="apoio muted">Conforme o sol: claro do nascer ao pôr do sol, escuro no resto, pelo ponto da previsão do tempo. A conta é feita aqui no aparelho.</p>
+      <div className="seg-tema"><Seg value={p} onChange={(v) => { setP(v); setTemaPref(v); }} label="Tema" options={[['sol', 'Conforme o sol'], ['claro', 'Claro'], ['escuro', 'Escuro'], ['celular', 'Conforme o celular']]} /></div>
+      <label className="switch">
+        <span><span className="lead">Reduzir transparência</span><br /><span className="apoio muted">Cartões sólidos e fundo liso, sem a textura.</span></span>
+        <input type="checkbox" checked={rt} onChange={(e) => { setRt(e.target.checked); setTransparenciaReduzida(e.target.checked); }} />
+      </label>
     </Card>
   );
 }
