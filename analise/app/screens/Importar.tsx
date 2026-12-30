@@ -19,7 +19,7 @@ function Steps({ n }: { n: 1 | 2 | 3 }) {
     <div className="row" style={{ gap: 6 }} role="img" aria-label={`Passo ${n} de 3: ${L[n - 1]}`}>
       {L.map((l, i) => (
         <div key={l} className="stack grow" style={{ gap: 4 }}>
-          <i style={{ display: 'block', height: 4, borderRadius: 2, background: i < n ? 'var(--ciano)' : 'var(--superficie-2)' }} />
+          <i style={{ display: 'block', height: 4, borderRadius: 2, background: i < n ? 'var(--ciano)' : 'var(--barra-neutra)' }} />
           <span className="cap" style={{ color: i === n - 1 ? 'var(--texto)' : undefined }}>{l}</span>
         </div>
       ))}

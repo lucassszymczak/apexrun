@@ -2,7 +2,7 @@
 // Sem rede ou com erro no estilo, avisa e a tela volta ao desenho sem fundo.
 import { useEffect, useRef } from 'react';
 import { centro, type Agregado } from '../../calor.mjs';
-import { STYLE, recolore, cssVar, resolve } from './RuasMap';
+import { STYLE, recolore, cssVar, resolve, seguirTema } from './RuasMap';
 import { COR_FAIXA, OPAC_FAIXA, LARG_FAIXA, dentro } from './calor-estilo';
 
 const coords = (cells: string[]) => cells.map((k) => { const c = centro(k); return [c.lon, c.lat]; });
@@ -12,7 +12,7 @@ export function CalorMap({ ag, linhas, sel, onPick, onFail, desc }: { ag: Agrega
   const selRef = useRef(sel); selRef.current = sel;
   const linRef = useRef(linhas); linRef.current = linhas;
   useEffect(() => {
-    let dead = false, timer: any, ro: ResizeObserver | null = null;
+    let dead = false, timer: any, ro: ResizeObserver | null = null, paraTema: (() => void) | null = null;
     (async () => {
       let ml: any;
       try { ml = await import('maplibre-gl'); await import('maplibre-gl/dist/maplibre-gl.css'); } catch { onFail('o mapa não carregou'); return; }
@@ -34,11 +34,15 @@ export function CalorMap({ ag, linhas, sel, onPick, onFail, desc }: { ag: Agrega
         if (!S.current) return;
         S.current.ready = true; clearTimeout(timer);
         recolore(map);
-        map.addSource('sel', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
-        map.addLayer({ id: 'sel', type: 'line', source: 'sel', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': cssVar('--texto'), 'line-width': ['+', ['get', 'w'], 5] } });
-        map.addSource('calor', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
-        map.addLayer({ id: 'calor', type: 'line', source: 'calor', layout: { 'line-join': 'round', 'line-cap': 'round', 'line-sort-key': ['get', 'f'] }, paint: { 'line-color': ['get', 'cor'], 'line-opacity': ['get', 'op'], 'line-width': ['get', 'w'] } });
-        desenha(); desenhaSel();
+        const camadas = () => {
+          map.addSource('sel', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+          map.addLayer({ id: 'sel', type: 'line', source: 'sel', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': cssVar('--texto'), 'line-width': ['+', ['get', 'w'], 5] } });
+          map.addSource('calor', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+          map.addLayer({ id: 'calor', type: 'line', source: 'calor', layout: { 'line-join': 'round', 'line-cap': 'round', 'line-sort-key': ['get', 'f'] }, paint: { 'line-color': ['get', 'cor'], 'line-opacity': ['get', 'op'], 'line-width': ['get', 'w'] } });
+          desenha(); desenhaSel();
+        };
+        camadas();
+        paraTema = seguirTema(map, camadas);
         map.on('click', (e: any) => {
           const p2 = map.unproject([e.point.x + 24, e.point.y]);
           const m = Math.abs(p2.lng - e.lngLat.lng) * 111195 * Math.cos((e.lngLat.lat * Math.PI) / 180);
@@ -48,7 +52,7 @@ export function CalorMap({ ag, linhas, sel, onPick, onFail, desc }: { ag: Agrega
         box.current?.querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show');
       });
     })();
-    return () => { dead = true; clearTimeout(timer); ro?.disconnect(); if (S.current) { try { S.current.map.remove(); } catch { /* */ } } S.current = null; };
+    return () => { dead = true; clearTimeout(timer); ro?.disconnect(); paraTema?.(); if (S.current) { try { S.current.map.remove(); } catch { /* */ } } S.current = null; };
   }, [ag]);
   function desenha() {
     const s = S.current; if (!s || !s.ready) return;

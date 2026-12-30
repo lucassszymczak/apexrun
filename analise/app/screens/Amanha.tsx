@@ -36,7 +36,7 @@ export function AmanhaCard() {
           return (
             <div key={l.h} className={'bh' + (best ? ' best' : '')}>
               <span className="v tn">{l.semDado ? '—' : l.custo == null ? '!' : l.custo === 0 ? '0' : '+' + dec(l.custo, 1).replace(',0', '')}</span>
-              <span className="trilho"><i style={{ height: alt + '%', background: l.chuva ? 'var(--superficie-2)' : best ? 'var(--ciano)' : 'var(--texto-3)' }} /></span>
+              <span className="trilho"><i style={{ height: alt + '%', background: l.chuva ? 'var(--barra-neutra)' : best ? 'var(--ciano)' : 'var(--texto-3)' }} /></span>
               <span className="h tn">{hTxt(l.h)}</span>
               {l.chuva ? <span className="chuva"><IconCloudRain size={12} stroke={2} aria-hidden="true" />chuva</span> : l.vento ? <span className="vento"><IconWind size={12} stroke={2} aria-hidden="true" />vento</span> : <span className="sp" />}
             </div>

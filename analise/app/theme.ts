@@ -19,8 +19,8 @@ export function applyTheme(p: ThemePref = themePref()) {
   // escolhido; no automático, cada uma volta à sua cor e o sistema decide
   document.querySelectorAll('meta[name="theme-color"]').forEach((m) => {
     const media = m.getAttribute('media') || '';
-    const own = /light/.test(media) ? '#F6F7FB' : '#0D0F1A';
-    m.setAttribute('content', p === 'auto' ? own : t === 'light' ? '#F6F7FB' : '#0D0F1A');
+    const own = /light/.test(media) ? '#E1E5EE' : '#07080F';
+    m.setAttribute('content', p === 'auto' ? own : t === 'light' ? '#E1E5EE' : '#07080F');
   });
 }
 export function setThemePref(p: ThemePref) {

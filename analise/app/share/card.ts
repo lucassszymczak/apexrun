@@ -74,6 +74,14 @@ function nearestKept(tr: Track, sh: Shared, i: number): number | null {
 
 // ---------------- cores (tokens do tema escuro, lidos do CSS) ----------------
 type Tok = Record<string, string>;
+// As imagens compartilhadas (Stories, Feed, plano e retrospectiva) mantêm as cores de antes
+// da troca de paleta do app (29/12/2026): estes tons do tema escuro ficam fixos aqui.
+export const MARCA_FIXA: Tok = {
+  superficie: '#161a26', // imagem compartilhada: tom fixo
+  'superficie-2': '#1f2433', // imagem compartilhada: tom fixo
+  linha: '#2a3042', // imagem compartilhada: tom fixo
+  'texto-3': '#80879a', // imagem compartilhada: tom fixo
+};
 export function tokens(): Tok {
   const el = document.createElement('div');
   el.setAttribute('data-theme', 'dark'); el.style.display = 'none';
@@ -81,8 +89,9 @@ export function tokens(): Tok {
   const cs = getComputedStyle(el);
   const t: Tok = {};
   for (const k of ['noite', 'superficie', 'superficie-2', 'linha', 'texto', 'texto-2', 'texto-3', 'magenta', 'ciano', 'violeta', 'ok', 'atencao', 'alerta', 'zona-1', 'zona-2', 'zona-3', 'zona-4', 'zona-5', 'font-brand']) t[k] = cs.getPropertyValue('--' + k).trim();
+  t.noite = cs.getPropertyValue('--marca-noite').trim();
   el.remove();
-  return t;
+  return { ...t, ...MARCA_FIXA };
 }
 const zoneTok = (b: number) => PALETTE[b].replace(/^var\(--|\)$/g, '');
 
@@ -185,7 +194,8 @@ export async function renderCard(inp: CardInput, canvas?: HTMLCanvasElement): Pr
   }
   // escurece a base para os números (única transparência: a mesma dos painéis sobre o mapa)
   const baseH = stories ? 460 : 360;
-  if (inp.model === 'foto') { g.fillStyle = 'rgba(13,15,26,0.6)'; g.fillRect(0, H - baseH, W, baseH); }
+  if (inp.model === 'foto') { g.fillStyle = 'rgba(13,15,26,0.6)'; // imagem compartilhada: tom fixo (--marca-noite a 60%)
+    g.fillRect(0, H - baseH, W, baseH); }
   // logo branco + nome da marca
   logo(M, M, 56, true);
   g.font = F(500, 38); g.fillStyle = '#ffffff'; g.fillText('Apex Performance', M + 80, M + 44);

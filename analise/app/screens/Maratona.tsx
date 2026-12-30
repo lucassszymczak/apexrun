@@ -108,7 +108,7 @@ function SessForm({ mode, draft: d0, onSave, onCancel }: { mode: 'add' | 'edit';
         <div className="stack">
           <span className="cap">Estrutura do treino</span>
           {steps.map((st: any, i: number) => st.rep ? (
-            <div key={i} className="card" style={{ padding: 12 }}>
+            <div key={i} className="card" style={{ padding: 11 }}>
               <div className="row between"><div className="field" style={{ width: 120 }}><label>Repetir (vezes)</label><input type="number" min={1} value={st.times || 1} onChange={(e) => { const s = steps.slice(); s[i] = { ...st, times: parseInt(e.target.value, 10) || 1 }; setSteps(s); }} /></div>
                 <button type="button" className="iconbtn" onClick={() => setSteps(steps.filter((_: any, j: number) => j !== i))} aria-label="Remover bloco"><IconTrash size={18} stroke={1.75} /></button></div>
               {(st.segs || []).map((g: any, j: number) => segRow(g, (ng) => { const s = steps.slice(); const segs = st.segs.slice(); segs[j] = ng; s[i] = { ...st, segs }; setSteps(s); }, st.segs.length > 1 ? () => { const s = steps.slice(); s[i] = { ...st, segs: st.segs.filter((_: any, k: number) => k !== j) }; setSteps(s); } : undefined, i + '-' + j))}
@@ -273,7 +273,7 @@ export function Maratona() {
       <Card>
         <div className="row between"><h2 className="lead">Fase atual</h2><span className="apoio tn">Semana <b>{blk.cur}</b> de {blk.N}</span></div>
         <div className="row" style={{ gap: 4 }} role="img" aria-label={`Fase ${phase.idx + 1} de 4: ${phase.name}`}>
-          {['Base', 'Construção', 'Pico', 'Taper'].map((n, i) => <div key={n} style={{ flex: Math.max(1, Math.round(phase.fracs[i] * 100)), minWidth: 0 }} className="stack"><i style={{ display: 'block', height: 6, borderRadius: 3, background: i === phase.idx ? 'var(--magenta)' : i < phase.idx ? 'var(--texto-3)' : 'var(--superficie-2)' }} /><span className="cap" style={{ fontSize: 11, color: i === phase.idx ? 'var(--texto)' : undefined }}>{n} · ~{Math.max(1, Math.round(phase.fracs[i] * blk.N))} sem</span></div>)}
+          {['Base', 'Construção', 'Pico', 'Taper'].map((n, i) => <div key={n} style={{ flex: Math.max(1, Math.round(phase.fracs[i] * 100)), minWidth: 0 }} className="stack"><i style={{ display: 'block', height: 6, borderRadius: 3, background: i === phase.idx ? 'var(--magenta)' : i < phase.idx ? 'var(--texto-3)' : 'var(--barra-neutra)' }} /><span className="cap" style={{ fontSize: 11, color: i === phase.idx ? 'var(--texto)' : undefined }}>{n} · ~{Math.max(1, Math.round(phase.fracs[i] * blk.N))} sem</span></div>)}
         </div>
         <p className="apoio"><b>{phase.name}</b> — {phase.desc}</p>
       </Card>

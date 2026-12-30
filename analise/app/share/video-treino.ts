@@ -33,9 +33,15 @@ export type VideoOpts = {
 
 const kmTxt = (m: number) => (m / 1000).toFixed(1).replace('.', ',');
 const ease = (x: number) => (x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2);
-function tok(): Record<string, string> {
+// O vídeo mantém as cores de antes da troca de paleta do app (29/12/2026), em cada tema:
+// estes tons ficam fixos aqui (imagem compartilhada).
+const VIDEO_FIXO: Record<'dark' | 'light', Record<string, string>> = {
+  dark: { noite: '#0d0f1a', sup: '#161a26', sup2: '#1f2433', linha: '#2a3042', texto3: '#80879a' }, // vídeo: tons fixos
+  light: { noite: '#f6f7fb', linha: '#dadde6', texto3: '#6b7182', ciano: '#0891b2' }, // vídeo: tons fixos
+};
+function tok(tema: 'dark' | 'light'): Record<string, string> {
   const cs = getComputedStyle(document.documentElement), v = (k: string) => cs.getPropertyValue('--' + k).trim();
-  return { noite: v('noite'), sup: v('superficie'), sup2: v('superficie-2'), linha: v('linha'), texto: v('texto'), texto2: v('texto-2'), texto3: v('texto-3'), ciano: v('ciano'), magenta: v('magenta'), violeta: v('violeta'), z4: v('zona-4'), z5: v('zona-5') };
+  return { noite: v('noite'), sup: v('superficie'), sup2: v('superficie-2'), linha: v('linha'), texto: v('texto'), texto2: v('texto-2'), texto3: v('texto-3'), ciano: v('ciano'), magenta: v('magenta'), violeta: v('violeta'), z4: v('zona-4'), z5: v('zona-5'), ...VIDEO_FIXO[tema] };
 }
 // faixa de inclinação do rastro (a mesma legenda do vídeo): < 1%, 1–2%, > 2% (subindo ou descendo)
 const faixa = (g: number | null) => (g == null ? 0 : Math.abs(g) < 1 ? 0 : Math.abs(g) <= 2 ? 1 : 2);
@@ -45,7 +51,7 @@ async function imagem(src: string | Blob): Promise<HTMLImageElement | ImageBitma
 }
 
 export async function gerarVideo(o: VideoOpts): Promise<Blob> {
-  const { tr } = o, T = tok(), C = coresDoTema();
+  const { tr } = o, T = tok(o.tema), C = { ...coresDoTema(), borda: T.noite };
   // trecho que pode aparecer (regra de privacidade do treino)
   const sh = sharedTrack(tr, { mapa: o.mapa, raio: o.raio });
   if (!sh.show) throw new Error('Com início e fim ocultos, não sobra trajeto para o vídeo.');
@@ -68,7 +74,7 @@ export async function gerarVideo(o: VideoOpts): Promise<Blob> {
   const fim = () => { try { map.remove(); } catch { /* */ } box.remove(); };
   try {
     await new Promise<void>((res, rej) => { map.once('load', () => res()); map.once('error', (e: any) => rej(new Error('o mapa não carregou' + (e && e.error && e.error.status ? ' (' + e.error.status + ')' : '')))); setTimeout(() => rej(new Error('o mapa não respondeu')), 20000); });
-    recolore(map);
+    recolore(map, { water: T.noite, land: T.sup, road: T.sup2 });
     // trajeto inteiro (apagado) e o percorrido (colorido pela inclinação), só nos trechos visíveis
     const cor = [T.ciano, T.z4, T.z5];
     const todo = sh.runs.map((r) => ({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: r.map((i) => [tr.lon[i], tr.lat[i]]) } }));
