@@ -26,7 +26,7 @@ export function Mais() {
   const sub = (k: string, s0: string) => k === 'garmin' && novo ? 'Como trazer os treinos do relógio' : (k === 'maratona' && st.race && st.race.name ? noEmoji(st.race.name) + ' · ' + s0.toLowerCase() : s0);
   return (<>
     <PageHead title="Mais" />
-    <Card style={{ paddingTop: 3, paddingBottom: 3 }}>
+    <Card style={{ paddingTop: 8, paddingBottom: 8 }}>
       <nav className="list" aria-label="Mais">
         {ITEMS.filter(([k]) => !(novo && SO_DONO.includes(k))).map(([k, t, s, I]) => (
           <a key={k} className="item-row" href={href('mais', k)}>

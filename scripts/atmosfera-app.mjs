@@ -47,7 +47,7 @@ function checa() {
   // fim da rolagem: o último conteúdo tem de terminar acima da barra
   const main = document.querySelector('.tv') ? null : document.querySelector('.main'); // Treino: a gaveta rola por dentro
   let ultimo = 0;
-  if (main) for (const el of main.querySelectorAll('*')) { if (!vis(el) || getComputedStyle(el).position === 'fixed') continue; const r = el.getBoundingClientRect(); if (r.bottom > ultimo) ultimo = r.bottom; }
+  if (main) for (const el of main.children) { /* blocos do topo: o que fica dentro de uma sanfona fechada não conta */ if (!vis(el) || getComputedStyle(el).position === 'fixed') continue; const r = el.getBoundingClientRect(); if (r.bottom > ultimo) ultimo = r.bottom; }
   const vaza = document.documentElement.scrollWidth > innerWidth + 1;
   const emTela = (el) => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth; };
   const blur = [...document.querySelectorAll('body *')].filter((el) => { const f = getComputedStyle(el).backdropFilter || getComputedStyle(el).webkitBackdropFilter; return f && f !== 'none' && vis(el) && emTela(el); }).length
@@ -92,12 +92,14 @@ try {
       ok(`${r}: nada vaza para os lados`, !c1.vaza);
       ok(`${r}: até 6 desfoques visíveis`, c1.blur <= 6, c1.blur);
       await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+      await page.waitForTimeout(600); // listas que carregam depois (segmentos)
+      await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
       await page.waitForTimeout(150);
       await page.screenshot({ path: resolve(out, nome + '-2.png') });
       const c2 = await page.evaluate(checa);
       ok(`${r}: nada atrás da barra inferior no fim da rolagem`, c2.ultimo <= c2.navTop + 0.5, Math.round(c2.ultimo) + ' ≤ ' + Math.round(c2.navTop));
       ok(`${r}: até 6 desfoques visíveis (fim)`, c2.blur <= 6, c2.blur);
-      if (/^treino\//.test(r) && dev !== 'computador') {
+      if (/^treino\/[^/]+$/.test(r) && dev !== 'computador') {
         // gaveta: média e expandida, e o meio da rolagem dela
         const h = page.locator('.tv-handle');
         await h.click(); await page.waitForTimeout(350); await page.screenshot({ path: resolve(out, nome + '-3.png') });
@@ -110,7 +112,8 @@ try {
         ok(`${r}: até 6 desfoques visíveis (gaveta aberta)`, cb.blur <= 6, cb.blur);
         await h.click(); await page.waitForTimeout(300);
       }
-      if (/^treino\//.test(r)) ok(`${r}: o mapa é o fundo (sem textura)`, c2.textura === 'none', c2.textura.slice(0, 60));
+      if (/^treino\/[^/]+$/.test(r)) ok(`${r}: o mapa é o fundo (sem textura)`, c2.textura === 'none', c2.textura.slice(0, 60));
+      else if (r === 'progresso/calor') ok(`${r}: o mapa é o fundo (sem textura)`, c2.textura === 'none');
       else ok(`${r}: textura do tema`, new RegExp(tema === 'escuro' ? 'escuro' : 'claro').test(c2.textura), c2.textura.slice(0, 60));
     }
     // Reduzir transparência (critério 11)

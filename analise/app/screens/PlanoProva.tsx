@@ -8,7 +8,7 @@ import * as E from '../../engine.mjs';
 import { useApex, toast } from '../store';
 import { href } from '../route';
 import { PageHead } from '../Shell';
-import { Card, Empty, Kpi } from '../ui';
+import { Card, Empty, Kpi, Heroi } from '../ui';
 import { dec, noEmoji } from '../fmt';
 import { tituloPlano } from '../../plano.mjs';
 import { usePlano } from '../plano-app';
@@ -63,7 +63,7 @@ function Blocos({ plano }: { plano: any }) {
         return (
           <div key={i} className="bl">
             <button type="button" className="bl-row" aria-expanded={on} aria-controls={id} onClick={() => setAberto(on ? null : i)}>
-              <span className="row" style={{ gap: 6 }}>{on ? <IconChevronDown size={18} stroke={1.75} color="var(--ciano)" aria-hidden="true" /> : <IconChevronRight size={18} stroke={1.75} color="var(--ciano)" aria-hidden="true" />}{b.rotulo}</span>
+              <span className="row" style={{ gap: 8 }}>{on ? <IconChevronDown size={18} stroke={1.75} color="var(--ciano)" aria-hidden="true" /> : <IconChevronRight size={18} stroke={1.75} color="var(--ciano)" aria-hidden="true" />}{b.rotulo}</span>
               <span className="muted">{b.terreno}</span>
               <b className="n tn" style={{ color: tom }}>{pc(b.paceSkm)}</b>
               <span className="n tn">{hms(b.acumS)}</span>
@@ -129,10 +129,11 @@ export function PlanoProva() {
   };
   const sub = noEmoji(race.name || 'Prova') + ' · ' + dataLonga(race.date) + (race.course ? ' · percurso: ' + FONTE_ROTULO[race.course.fonte].toLowerCase() + ' (confiança ' + String(race.course.confianca).toLowerCase() + ')' : '');
   return (<>
-    <PageHead title="Plano de prova" sub={sub} back={href('mais', 'maratona')} />
+    <PageHead heroi title="Plano de prova" sub={sub} back={href('mais', 'maratona')} />
+    {/* Atmosfera: número principal = tempo alvo; a conclusão vira a frase embaixo */}
+    <Heroi rotulo={meta!.origem === 'alvo' ? 'Tempo-alvo' : 'Terminar bem'} valor={metaTxt(meta!.alvoS)} frase={titulo} />
     <div className="plano-grid">
       <div className="plano-col">
-        <h2 className="titulo-2">{titulo}</h2>
         <div className="row wrap" style={{ gap: 8 }}>
           <a className="chip" href={href('mais', 'ciclo')}>{meta!.origem === 'alvo' ? 'Meta ' + metaTxt(meta!.alvoS) : 'Terminar bem · ' + metaTxt(meta!.alvoS)}</a>
           <a className="chip" href={href('mais', 'ciclo')}>{estrat.replace(/^./, (c) => c.toUpperCase())}</a>
@@ -172,7 +173,7 @@ export function PlanoProva() {
             : <>O plano usa o clima padrão.</>}
         </p>
         {clima.modo === 'previsao' && plano.linhas.some((l: any) => l.climaPct >= 5) ? <p className="apoio" style={{ color: 'var(--atencao)' }}><IconAlertTriangle size={16} stroke={1.75} aria-hidden="true" style={{ verticalAlign: -3 }} /> Calor forte previsto em parte da prova.</p> : null}
-        <div className="stack" style={{ gap: 4 }}>
+        <div className="stack" style={{ gap: 8 }}>
           <button type="button" className="btn-primary only-mob" onClick={() => salvar('share')} disabled={!img || busy}><IconDeviceMobile size={20} stroke={1.75} aria-hidden="true" />{img ? 'Salvar no celular' : 'Preparando a imagem…'}</button>
           <button type="button" className="btn-primary only-desk" onClick={() => salvar('baixar')} disabled={!img || busy}><IconDownload size={20} stroke={1.75} aria-hidden="true" />{img ? 'Baixar imagem do plano' : 'Preparando a imagem…'}</button>
           <p className="hint">Gera uma imagem para a tela de bloqueio. O plano também abre sem internet.</p>

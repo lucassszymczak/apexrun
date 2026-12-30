@@ -138,7 +138,7 @@ function SegDetalhe({ s, st, desk }: { s: Segmento; st: any; desk: boolean }) {
     x.nome = nome.slice(0, 40); x.renomeado = true; a.updatedAt = new Date().toISOString(); commit(); setRen(null);
   };
   return (<>
-    <div className="stack" style={{ gap: 4 }}>
+    <div className="stack" style={{ gap: 8 }}>
       <span className="apoio muted tn">{km(s.distM)} km · {relevo(s, true)} · {s.modal === 'pedal' ? 'pedal' : 'corrida'}</span>
       <h2 className="titulo-2">{conclusao(R.td, R.ps.length)}</h2>
       <span className="apoio muted">{R.corrida ? 'No tempo ajustado, que desconta a inclinação e o clima' : 'No tempo real'} · {R.ps.length} passagens</span>
@@ -168,7 +168,7 @@ function SegDetalhe({ s, st, desk }: { s: Segmento; st: any; desk: boolean }) {
       {R.rk.length > 5 ? <button type="button" className="link mc-ver" aria-expanded={todas} onClick={() => setTodas(!todas)}>{todas ? 'Mostrar menos' : 'Ver as ' + R.rk.length + ' passagens'}</button> : null}
       {R.leve ? <p className="hint">±5: passagem medida pela versão leve do trajeto, com precisão de cerca de 5 s.</p> : null}
       <p className="hint">{R.corrida ? 'Tempo ajustado: inclinação (GAP) e clima padrão, as mesmas regras do resto do app.' : 'No pedal, só o tempo real: as fórmulas de inclinação e clima do app são de corrida.'}</p>
-      <div className="row wrap" style={{ gap: 12 }}>
+      <div className="row wrap" style={{ gap: 8 }}>
         {R.corrida ? <Kpi doc="tempo-ajustado" className="link-kpi" label="Sobre o tempo ajustado">O que é o tempo ajustado</Kpi> : null}
         <Kpi doc="tendencia" className="link-kpi" label="Sobre a tendência">Como a tendência é calculada</Kpi>
       </div>
@@ -194,8 +194,8 @@ export function Segmentos({ id }: { id: string | null }) {
   return (<>
     <PageHead title="Segmentos" sub="Trechos que você repete, encontrados pelo app" back={href('progresso')} />
     <div className={desk ? 'seg-cols' : ''}>
-      <div className="stack" style={{ gap: 12 }}><SegLista modal={modal} setModal={setModal} st={st} selId={alvo ? alvo.id : null} /></div>
-      {desk && alvo ? <div className="stack seg-det" style={{ gap: 16 }}><h2 className="titulo-1" style={{ fontSize: 24, lineHeight: '30px' }}>{alvo.nome}</h2><SegDetalhe s={alvo} st={st} desk /></div> : null}
+      <div className="stack" style={{ gap: 8 }}><SegLista modal={modal} setModal={setModal} st={st} selId={alvo ? alvo.id : null} /></div>
+      {desk && alvo ? <div className="stack seg-det" style={{ gap: 16 }}><h2 className="titulo-1">{alvo.nome}</h2><SegDetalhe s={alvo} st={st} desk /></div> : null}
     </div>
   </>);
 }
@@ -209,7 +209,7 @@ export function SegmentosDoTreino({ w, st, onPick, idxAt }: { w: any; st: any; o
   const melhor = itens.find((x) => x.pos === 0 && x.n >= 2);
   return (
     <Card>
-      <span className="cap row" style={{ gap: 6 }}><IconRoute size={14} stroke={1.75} aria-hidden="true" />Segmentos deste treino · {itens.length}</span>
+      <span className="cap row" style={{ gap: 8 }}><IconRoute size={14} stroke={1.75} aria-hidden="true" />Segmentos deste treino · {itens.length}</span>
       <h2 className="lead">{melhor ? 'Seu melhor no ' + melhor.s.nome : itens.length === 1 ? 'Você passou por 1 segmento' : 'Você passou por ' + itens.length + ' segmentos'}</h2>
       <ul className="seg-treino">
         {itens.map((x, i) => (
@@ -222,7 +222,7 @@ export function SegmentosDoTreino({ w, st, onPick, idxAt }: { w: any; st: any; o
           </li>))}
       </ul>
       <a className="link-kpi" href={href('progresso', 'segmentos')}>Ver todos os segmentos</a>
-      <span className="hint"><IconLock size={12} stroke={1.75} aria-hidden="true" style={{ verticalAlign: '-1px', marginRight: 4 }} />Só você vê os segmentos.</span>
+      <span className="hint"><IconLock size={12} stroke={1.75} aria-hidden="true" style={{ verticalAlign: '-1px', marginRight: 8 }} />Só você vê os segmentos.</span>
     </Card>
   );
 }

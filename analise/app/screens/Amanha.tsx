@@ -24,7 +24,7 @@ export function AmanhaCard() {
   return (
     <Card className="amanha">
       <div className="row between" style={{ alignItems: 'baseline' }}>
-        <span className="cap row" style={{ gap: 6 }}><IconSunrise size={14} stroke={1.75} aria-hidden="true" />Amanhã cedo · janela {jTxt(prefs.janela)}</span>
+        <span className="cap row" style={{ gap: 8 }}><IconSunrise size={14} stroke={1.75} aria-hidden="true" />Amanhã cedo · janela {jTxt(prefs.janela)}</span>
         <a className="link" href={href('mais', 'treino')}>Ajustar</a>
       </div>
       <h2 className="lead">{titulo}</h2>

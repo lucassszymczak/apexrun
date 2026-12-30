@@ -63,8 +63,8 @@ try {
   console.log('\n== tempo-alvo, longe da prova (critérios 7 e 10) ==');
   const A = await device(390, 844, estado({ goal: 'time', targetSec: 4 * 3600 + 47 * 60, strategy: 'constante', startTime: '06:00', course }));
   await A.page.goto(url('mais/plano'));
-  await A.page.waitForSelector('h2:has-text("Mire")');
-  const tit = await A.page.locator('h2.titulo-2').innerText();
+  await A.page.waitForSelector('.heroi-frase:has-text("Mire")');
+  const tit = await A.page.locator('.heroi-frase').innerText();
   ok('título-conclusão com o trecho mais duro', /^Mire \d:\d\d\/km no plano; do km 1[23] ao 15, cerca de \d:\d\d\/km$/.test(tit), tit);
   const pass3 = await A.page.locator('.passagens .pass').allInnerTexts();
   ok('passagens Meia, km 30 e Chegada; chegada = tempo-alvo', pass3.length === 3 && /Chegada\s+4:47:00/.test(pass3[2]), pass3.map((x) => x.replace(/\n/g, ' ')).join(' | '));
@@ -89,11 +89,11 @@ try {
   console.log('\n== terminar bem (critério 14) ==');
   const B = await device(390, 844, estado({ goal: 'finish', strategy: 'negativa', course: null }));
   await B.page.goto(url('mais/plano'));
-  await B.page.waitForSelector('h2:has-text("Mire")');
+  await B.page.waitForSelector('.heroi-frase:has-text("Mire")');
   const nota = await B.page.locator('text=/ponta lenta do seu tempo realista/').innerText();
   const m = /usa a ponta lenta do seu tempo realista: (\dh\d\d) \(faixa de (\dh\d\d) a (\dh\d\d)/.exec(nota);
   ok('critério 14 · "Terminar bem" usa a ponta lenta da faixa', m && m[1] === m[3], nota.slice(0, 120));
-  ok('sem percurso: "Mire X/km do início ao fim"', /do início ao fim$/.test(await B.page.locator('h2.titulo-2').innerText()));
+  ok('sem percurso: "Mire X/km do início ao fim"', /do início ao fim$/.test(await B.page.locator('.heroi-frase').innerText()));
   ok('estimativa, não garantia', /Estimativa, não garantia/.test(nota));
   await shot(B.page, 'plano-terminar-390.png');
 
@@ -113,18 +113,18 @@ try {
   const D = await device(390, 844, estado(perto), { meteoOk: false });
   await D.page.goto(url('mais/plano'));
   await D.page.waitForSelector('text=/Sem previsão agora/');
-  ok('critério 10 · previsão falhou: clima padrão, com aviso', await D.page.locator('h2:has-text("Mire")').count() === 1);
+  ok('critério 10 · previsão falhou: clima padrão, com aviso', await D.page.locator('.heroi-frase:has-text("Mire")').count() === 1);
   ok('sem erro de página', ![...A.errors, ...B.errors, ...C.errors, ...D.errors].length, [...A.errors, ...B.errors, ...C.errors, ...D.errors][0]);
 
   console.log('\n== computador ==');
   const W = await device(1440, 900, estado({ goal: 'time', targetSec: 4 * 3600 + 47 * 60, strategy: 'constante', startTime: '06:00', course }));
   await W.page.goto(url('mais/plano'));
-  await W.page.waitForSelector('h2:has-text("Mire")'); await W.page.waitForFunction(() => !!window.__apexPlanoImg);
+  await W.page.waitForSelector('.heroi-frase:has-text("Mire")'); await W.page.waitForFunction(() => !!window.__apexPlanoImg);
   const [dl] = await Promise.all([W.page.waitForEvent('download'), W.page.getByRole('button', { name: 'Baixar imagem do plano' }).click()]);
   ok('critério 11 · no computador, baixa a imagem', /apex-plano-2027-03-28\.png/.test(dl.suggestedFilename()), dl.suggestedFilename());
   if (SHOTS) { const p = resolve(SHOTS, 'plano-imagem.png'); await dl.saveAs(p); }
   await shot(W.page, 'plano-1440.png');
-  await W.page.evaluate(() => localStorage.setItem('apex.theme', 'light')); await W.page.reload(); await W.page.waitForSelector('h2:has-text("Mire")');
+  await W.page.evaluate(() => localStorage.setItem('apex.theme', 'light')); await W.page.reload(); await W.page.waitForSelector('.heroi-frase:has-text("Mire")');
   await shot(W.page, 'plano-1440-claro.png');
   await W.page.goto(url('mais/livro'));
   ok('Livro: seção Plano de prova com 4 verbetes', await W.page.locator('h2:has-text("Plano de prova") ~ details').count() >= 4);

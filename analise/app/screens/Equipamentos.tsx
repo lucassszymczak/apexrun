@@ -56,14 +56,14 @@ function CardTenis({ t, ws, onEdit }: { t: Equip; ws: any[]; onEdit: () => void 
   return (
     <Card className={'eq-card' + (est === 'atencao' || est === 'limite' ? ' atencao' : '')}>
       <div className="row between" style={{ alignItems: 'baseline' }}><b className="eq-nome">{t.nome}</b><span className="apoio muted">desde {dayMon(t.criadoEm)}</span></div>
-      <div className="row" style={{ alignItems: 'baseline', gap: 6 }}><span className="eq-km tn">{kmTxt(k.km)}</span><span className="apoio muted">{t.limiteKm ? 'de ' + kmTxt(t.limiteKm) + ' km' : 'km'}</span></div>
+      <div className="row" style={{ alignItems: 'baseline', gap: 8 }}><span className="eq-km tn">{kmTxt(k.km)}</span><span className="apoio muted">{t.limiteKm ? 'de ' + kmTxt(t.limiteKm) + ' km' : 'km'}</span></div>
       <Barra km={k.km} limite={t.limiteKm} est={est} />
       {est === 'limite' ? <span className="eq-est"><IconAlertTriangle size={16} stroke={1.75} aria-hidden="true" />Chegou ao limite: hora de trocar o par.</span>
         : est === 'atencao' ? <span className="eq-est"><IconAlertTriangle size={16} stroke={1.75} aria-hidden="true" />Perto do limite: faltam {kmTxt(t.limiteKm! - k.km)} km.</span>
         : !t.limiteKm ? <span className="apoio muted">Sem limite: sem aviso.</span> : null}
       <div className="row between eq-pe">
         <span className="apoio muted tn">Corridas com ele: {k.corridas}</span>
-        <span className="row" style={{ gap: 4 }}>
+        <span className="row" style={{ gap: 8 }}>
           <button type="button" className="link-btn" onClick={onEdit}><IconPencil size={16} stroke={1.75} aria-hidden="true" />Editar</button>
           <button type="button" className="link-btn" onClick={() => { if (confirm('Aposentar "' + t.nome + '"? Ele sai da escolha nas corridas e vai para Aposentados, com o histórico.')) gravar(aposentar(lista(getState()), t.id, hojeIso()), 'Tênis aposentado'); }}>Aposentar</button>
         </span>
@@ -81,14 +81,14 @@ export function Equipamentos() {
   const trocas = bikes.flatMap((b) => PECAS.flatMap((p) => ((b.pecas && b.pecas[p] && b.pecas[p].trocas) || []).slice(0, -1).map((d) => ({ p, d }))));
   return (<>
     <PageHead title="Equipamentos" back={href('mais')} />
-    <section className="stack" style={{ gap: 12 }} aria-labelledby="h-tenis">
+    <section className="stack" style={{ gap: 8 }} aria-labelledby="h-tenis">
       <h2 id="h-tenis" className="lead">Tênis</h2>
       {tenis.length ? tenis.map((t) => <CardTenis key={t.id} t={t} ws={ws} onEdit={() => setForm({ ini: t })} />)
         : <Card><p className="apoio">Nenhum tênis cadastrado. Informe o nome, os km atuais e o limite: daí em diante, as corridas somam sozinhas.</p></Card>}
       <button type="button" className="btn-primary" onClick={() => setForm({ ini: null })}><IconPlus size={18} stroke={2} aria-hidden="true" />Novo par</button>
       <span className="hint">O novo par passa a vir escolhido nas próximas corridas. O antigo continua até você aposentar.</span>
     </section>
-    <section className="stack" style={{ gap: 12 }} aria-labelledby="h-bike">
+    <section className="stack" style={{ gap: 8 }} aria-labelledby="h-bike">
       <h2 id="h-bike" className="lead">Bike</h2>
       {bikes.length ? bikes.map((b) => (
         <Card key={b.id} className="eq-bike">
@@ -96,7 +96,7 @@ export function Equipamentos() {
           {PECAS.map((p) => { const k = kmPeca(b, p, ws); const tr = (b.pecas && b.pecas[p] && b.pecas[p].trocas) || []; return (
             <div key={p} className="eq-peca">
               <div className="row between" style={{ alignItems: 'baseline' }}><b>{ROT_PECA[p][0]}</b><span className="apoio muted">{tr.length ? ROT_PECA[p][1] + ' em ' + dayMon(desdeDe(b, p) || '') : 'desde ' + dayMon(b.criadoEm)}</span></div>
-              <div className="row" style={{ alignItems: 'baseline', gap: 6 }}><span className="eq-km sm tn">{kmTxt(k.km)}</span><span className="apoio muted">{tr.length ? 'km desde a troca' : 'km desde o cadastro'}</span></div>
+              <div className="row" style={{ alignItems: 'baseline', gap: 8 }}><span className="eq-km sm tn">{kmTxt(k.km)}</span><span className="apoio muted">{tr.length ? 'km desde a troca' : 'km desde o cadastro'}</span></div>
               <div className="row" style={{ justifyContent: 'flex-end' }}>
                 <button type="button" className="btn quiet sm" onClick={() => { if (confirm('Registrar a troca de ' + ROT_PECA[p][0].toLowerCase() + ' hoje? Os km voltam a zero; a troca fica no histórico.')) gravar(troquei(lista(getState()), b.id, p, hojeIso()), ROT_PECA[p][0] + ': troca registrada'); }}>Troquei</button>
               </div>
@@ -110,7 +110,7 @@ export function Equipamentos() {
       <details className="acc eq-hist">
         <summary><span className="grow">Aposentados e trocas anteriores</span><IconChevronDown size={18} stroke={1.75} className="chev" aria-hidden="true" /></summary>
         <div className="body stack" style={{ gap: 8 }}>
-          {velhos.map((t) => { const k = kmTenis(t, ws); return <div key={t.id} className="row between"><span><IconShoe size={16} stroke={1.75} aria-hidden="true" style={{ verticalAlign: '-3px', marginRight: 6 }} />{t.nome}</span><span className="apoio muted tn">{kmTxt(k.km)} km · {dayMon(t.criadoEm)} a {dayMon(t.aposentadoEm || '')}</span></div>; })}
+          {velhos.map((t) => { const k = kmTenis(t, ws); return <div key={t.id} className="row between"><span><IconShoe size={16} stroke={1.75} aria-hidden="true" style={{ verticalAlign: '-3px', marginRight: 8 }} />{t.nome}</span><span className="apoio muted tn">{kmTxt(k.km)} km · {dayMon(t.criadoEm)} a {dayMon(t.aposentadoEm || '')}</span></div>; })}
           {trocas.map((x, i) => <div key={i} className="row between"><span>{ROT_PECA[x.p][0]}</span><span className="apoio muted">{ROT_PECA[x.p][1]} em {dayMon(x.d)}</span></div>)}
         </div>
       </details>) : null}
@@ -127,7 +127,7 @@ export function AvisoEquipCard() {
   if (!av.length) return null;
   return (<>{av.map((x) => (
     <Card key={x.t.id} className="eq-aviso">
-      <div className="row" style={{ gap: 10, alignItems: 'flex-start' }}>
+      <div className="row" style={{ gap: 8, alignItems: 'flex-start' }}>
         <IconShoe size={22} stroke={1.75} color="var(--atencao)" aria-hidden="true" style={{ flexShrink: 0, marginTop: 2 }} />
         <div className="stack grow" style={{ gap: 2 }}><b>{x.t.nome} passou dos {kmTxt(x.t.limiteKm!)} km</b><span className="apoio muted tn">{kmTxt(x.km)} km. Hora de trocar o par.</span></div>
       </div>
@@ -146,7 +146,7 @@ export function CampoEquip({ modal, gear, setGear, distKm, wid }: { modal: strin
     <div className="field eq-campo">
       <span className="lab" id="eq-l">{label}</span>
       {ops.length ? (
-        <div className="row wrap" style={{ gap: 6 }} role="group" aria-labelledby="eq-l">
+        <div className="row wrap" style={{ gap: 8 }} role="group" aria-labelledby="eq-l">
           {ops.map((e) => <button key={e.id} type="button" className="chip" aria-pressed={gear === e.id} onClick={() => setGear(e.id)}>{e.nome}</button>)}
           <button type="button" className="chip" aria-pressed={!gear} onClick={() => setGear('')}>{bike ? 'Sem bike' : 'Sem tênis'}</button>
         </div>

@@ -81,7 +81,7 @@ export function Treinos() {
   const gl = garminLocal();
   const gSync = gl.status && gl.status.conectado ? haQuantoSync(gl.lastRun) : null;
   const sub = st.workouts.length ? (
-    <span className="row" style={{ gap: 12 }}>
+    <span className="row" style={{ gap: 8 }}>
       <span aria-live="polite">{rows.length} treino{rows.length === 1 ? '' : 's'}{gSync ? ' · ' + gSync : ''}</span>
       {ativos ? <button type="button" className="link tf-limpar" onClick={limpar}>Limpar filtros</button> : null}
     </span>
@@ -116,11 +116,11 @@ export function Treinos() {
       {!rows.length ? <Card><p className="muted">Nenhum treino com esses filtros.</p></Card> : null}
       {groups.map((g) => (
         <section key={g.key} aria-label={monthYear(g.key + '-01')}>
-          <div className="row between" style={{ padding: '8px 4px' }}>
+          <div className="row between" style={{ padding: '8px 8px' }}>
             <h2 className="lead">{monthYear(g.key + '-01')}</h2>
             <span className="apoio muted tn">{g.ws.length} treino{g.ws.length > 1 ? 's' : ''} · {km(g.km)} km · {dur(g.sec)}</span>
           </div>
-          {yearOpen[g.key] ? <p className="apoio muted tn" style={{ padding: '0 4px 8px' }}>{g.key.slice(0, 4)}: {yearAgg[g.key.slice(0, 4)].n} treino{yearAgg[g.key.slice(0, 4)].n > 1 ? 's' : ''} · {dec(yearAgg[g.key.slice(0, 4)].km, 1)} km no ano</p> : null}
+          {yearOpen[g.key] ? <p className="apoio muted tn" style={{ padding: '0 8px 8px' }}>{g.key.slice(0, 4)}: {yearAgg[g.key.slice(0, 4)].n} treino{yearAgg[g.key.slice(0, 4)].n > 1 ? 's' : ''} · {dec(yearAgg[g.key.slice(0, 4)].km, 1)} km no ano</p> : null}
           <Card style={{ paddingTop: 8, paddingBottom: 8 }}>
             <div className="list">
               {g.ws.map((w) => {
@@ -131,14 +131,14 @@ export function Treinos() {
                 return (
                   <a key={w.id} className="item-row" href={href('treino', w.id)} aria-label={`${workoutTitle(w)}, ${dayMon(w.date)}. Privacidade: ${privacyLabel(pv)}`}>
                     <MiniRoute w={w} size={56} />
-                    <div className="grow stack" style={{ gap: 4 }}>
+                    <div className="grow stack" style={{ gap: 8 }}>
                       <div className="row between" style={{ gap: 8 }}>
                         <span className="t">{workoutTitle(w)}</span>
-                        <span className="row" style={{ gap: 6, flexShrink: 0 }}><span className="faint" title={privacyLabel(pv)} style={{ display: 'inline-flex' }}><PrivacyIcon p={pv} size={18} /></span><span className="badge neutro">{typeBadge(w)}</span></span>
+                        <span className="row" style={{ gap: 8, flexShrink: 0 }}><span className="faint" title={privacyLabel(pv)} style={{ display: 'inline-flex' }}><PrivacyIcon p={pv} size={18} /></span><span className="badge neutro">{typeBadge(w)}</span></span>
                       </div>
-                      <span className="s row" style={{ gap: 6, flexWrap: 'wrap' }}><span>{dayMon(w.date)}{w.terrain ? ' · ' + noEmoji(w.terrain) : ''}{w.temp != null ? ' · ' + Math.round(w.temp) + ' °C' : ''}</span>{origem(w) ? <span className="badge origem">{origem(w)}</span> : null}</span>
+                      <span className="s row" style={{ gap: 8, flexWrap: 'wrap' }}><span>{dayMon(w.date)}{w.terrain ? ' · ' + noEmoji(w.terrain) : ''}{w.temp != null ? ' · ' + Math.round(w.temp) + ' °C' : ''}</span>{origem(w) ? <span className="badge origem">{origem(w)}</span> : null}</span>
                       <span className="s tn">{dur(w.durationSec)}{ef != null ? ' · EF ' + dec(ef * 1000, 1) : ''}{dc != null ? ' · deriva ' + signed(dc, 1) + '%' : ''}{E.isBike(w) && tr != null ? ' · TRIMP ' + Math.round(tr) : ''}</span>
-                      <div className="row tn" style={{ gap: 14 }}>
+                      <div className="row tn" style={{ gap: 16 }}>
                         {nums.map((n, i) => <span key={i} title={n.l}><b style={{ fontWeight: 500, fontSize: 16 }}>{n.v}</b>{n.u ? <small className="muted"> {n.u}</small> : null}</span>)}
                       </div>
                     </div>

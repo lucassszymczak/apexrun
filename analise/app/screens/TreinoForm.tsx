@@ -154,9 +154,9 @@ export function TreinoForm({ id = null, prefill = null, fromFit = false, onCance
         <div className="stack" style={{ gap: 2 }}><h2 className="lead">Percepção e recuperação</h2><p className="apoio muted">Só você sabe; o relógio não grava.</p></div>
         <div className="field">
           <span className="lab" id="rpe-l">Esforço (RPE){pelaFala.rpe ? <span className="pela-fala-tag"> · pela fala</span> : null}</span>
-          <div className={'row' + (pelaFala.rpe ? ' pela-fala' : '')} style={{ gap: 4, flexWrap: 'wrap' }} role="group" aria-labelledby="rpe-l">
+          <div className={'row' + (pelaFala.rpe ? ' pela-fala' : '')} style={{ gap: 8, flexWrap: 'wrap' }} role="group" aria-labelledby="rpe-l">
             {Array.from({ length: 11 }, (_, i) => String(i)).map((n) => (
-              <button key={n} type="button" className="chip" style={{ minWidth: 44, justifyContent: 'center', padding: '6px 0' }} aria-pressed={f.rpe === n} onClick={() => set('rpe', f.rpe === n ? '' : n)}>{n}</button>
+              <button key={n} type="button" className="chip" style={{ minWidth: 44, justifyContent: 'center', padding: '8px 0' }} aria-pressed={f.rpe === n} onClick={() => set('rpe', f.rpe === n ? '' : n)}>{n}</button>
             ))}
           </div>
           <div className="row between help"><span>muito leve</span><span>máximo</span></div>
@@ -186,7 +186,7 @@ export function TreinoForm({ id = null, prefill = null, fromFit = false, onCance
         <div className="seg" role="group" aria-label="Modalidade" style={{ alignSelf: 'flex-start' }}>
           {[['corrida', 'Corrida'], ['bike', 'Bike']].map(([k, l]) => <button key={k} type="button" aria-pressed={f.modal === k} onClick={() => { set('modal', k); set('type', k === 'bike' ? 'bike' : 'facil'); setGear(padraoPara(k, st.athlete && st.athlete.equipamentos, st.workouts) || ''); }}>{l}</button>)}
         </div>
-        <div className="row wrap" style={{ gap: 6 }} role="group" aria-label="Tipo">
+        <div className="row wrap" style={{ gap: 8 }} role="group" aria-label="Tipo">
           {types.map(([k, l]) => <button key={k} type="button" className="chip" aria-pressed={f.type === k} onClick={() => set('type', k)}>{l}</button>)}
         </div>
         {isBk ? <label className="switch"><span>Bike indoor (sem distância)</span><input type="checkbox" role="switch" checked={!!f.indoor} onChange={(e) => set('indoor', e.target.checked)} /></label> : null}
@@ -211,13 +211,13 @@ export function TreinoForm({ id = null, prefill = null, fromFit = false, onCance
         <Card>
           <div className="row between" style={{ alignItems: 'flex-start' }}>
             <div className="stack" style={{ gap: 2 }}><h2 className="lead">Fotos do percurso</h2><p className="apoio muted">{track ? 'Encaixadas no mapa pelo horário' : 'Sem trajeto: ficam em Fora do percurso'}</p></div>
-            <button type="button" className="btn" style={{ minHeight: 44 }} onClick={() => photoInput.current?.click()} disabled={reading}><IconPhotoPlus size={18} stroke={1.75} aria-hidden="true" />{reading ? 'Lendo…' : 'Adicionar'}</button>
+            <button type="button" className="btn" style={{ minHeight: 48 }} onClick={() => photoInput.current?.click()} disabled={reading}><IconPhotoPlus size={18} stroke={1.75} aria-hidden="true" />{reading ? 'Lendo…' : 'Adicionar'}</button>
           </div>
           <input ref={photoInput} type="file" accept="image/*" multiple className="sr-only" tabIndex={-1} aria-hidden="true" onChange={(e) => { addPend(e.target.files); e.target.value = ''; }} />
           {pend.length ? <div className="photos-row">{pend.map((p, k) => (
             <figure key={p.id} className="photo-fig">
               <button type="button" onClick={() => { URL.revokeObjectURL(p.url); setPend(pend.filter((x) => x.id !== p.id)); }} aria-label={'Tirar a foto ' + (k + 1) + ' (' + where(p) + ')'} style={{ position: 'relative' }}>
-                <img src={p.url} alt="" /><IconX size={16} stroke={2} aria-hidden="true" style={{ position: 'absolute', top: 4, right: 4, color: 'var(--texto)', background: 'var(--painel-mapa)', borderRadius: 999 }} />
+                <img src={p.url} alt="" /><IconX size={16} stroke={2} aria-hidden="true" style={{ position: 'absolute', top: 4, right: 4, color: 'var(--texto)', background: 'var(--painel-mapa)', borderRadius: 24 }} />
               </button>
               <figcaption>{where(p)}</figcaption>
             </figure>))}</div> : <p className="hint">Opcional. A hora da foto encontra o ponto do trajeto; fotos a mais de {OFF_ROUTE_SEC / 60} min do treino vão para Fora do percurso.</p>}
@@ -253,7 +253,7 @@ export function TreinoForm({ id = null, prefill = null, fromFit = false, onCance
       <Card className="priv-row">
         <PrivacyIcon p={priv} size={22} />
         <div className="stack grow" style={{ gap: 0 }}><span>Privacidade</span><span className="apoio muted">{privacyLabel(priv)}</span></div>
-        <button type="button" className="btn quiet" style={{ minHeight: 44 }} onClick={() => setPrivOpen(true)}>Alterar</button>
+        <button type="button" className="btn quiet" style={{ minHeight: 48 }} onClick={() => setPrivOpen(true)}>Alterar</button>
       </Card>
 
       {err ? <Card className="alert" role="alert"><IconAlertTriangle size={20} stroke={1.75} color="var(--alerta)" aria-hidden="true" /><span>{err}</span></Card> : null}

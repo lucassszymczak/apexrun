@@ -148,7 +148,7 @@ export function RetroCardHoje() {
   if (!mostraCardHoje(st.race, hojeEm())) return null;
   return (
     <Card as="a" href={href('mais', 'retrospectiva')} className="retro-hoje" style={{ color: 'var(--texto)', textDecoration: 'none' }}>
-      <div className="row" style={{ gap: 10 }}>
+      <div className="row" style={{ gap: 8 }}>
         <IconHistory size={22} stroke={1.75} color="var(--ciano)" aria-hidden="true" />
         <div className="stack grow" style={{ gap: 2 }}><b>Sua retrospectiva do ciclo está pronta</b><span className="apoio muted">{noEmoji((st.race && st.race.name) || 'Ciclo de prova')}: volume, consistência, recordes e a prova.</span></div>
         <span className="link">Ver retrospectiva</span>

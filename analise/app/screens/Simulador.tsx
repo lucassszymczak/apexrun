@@ -82,7 +82,7 @@ export function Simulador() {
     <PageHead title="Simulador de meta" sub={noEmoji(race.name || 'Prova') + ' · ' + dec(race.distKm, 3).replace(/,?0+$/, '') + ' km'} back={href('mais', 'maratona')} />
     <Card>
       <span className="cap">Hoje, seu tempo realista é de</span>
-      <div className="big tn" style={{ fontSize: 40, lineHeight: '44px' }}>{metaTxt(sim.rapidoS)} a {metaTxt(sim.lentoS)}</div>
+      <div className="big tn" style={{ fontSize: 28, lineHeight: '32px' }}>{metaTxt(sim.rapidoS)} a {metaTxt(sim.lentoS)}</div>
       <div className="regua" role="img" aria-label={'Faixa realista de ' + metaTxt(sim.rapidoS) + ' a ' + metaTxt(sim.lentoS) + '; meta de ' + metaTxt(alvo)}>
         <i className="faixa" style={{ left: X(sim.rapidoS) + '%', width: X(sim.lentoS) - X(sim.rapidoS) + '%' }} />
         <i className="meta" style={{ left: X(alvo) + '%' }} />

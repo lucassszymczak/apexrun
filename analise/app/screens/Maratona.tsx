@@ -9,7 +9,7 @@ import * as E from '../../engine.mjs';
 import { useApex, commit, getState, toast } from '../store';
 import { href } from '../route';
 import { PageHead } from '../Shell';
-import { Card, CardH, Bar, StateBadge, Kpi, IC } from '../ui';
+import { Card, CardH, Bar, StateBadge, Kpi, IC, Heroi } from '../ui';
 import { BarChart, ZONE_COLORS } from '../charts';
 import { dec, km, workoutTitle, noEmoji } from '../fmt';
 import { records } from './Progresso';
@@ -72,7 +72,7 @@ function SessForm({ mode, draft: d0, onSave, onCancel }: { mode: 'add' | 'edit';
   };
   const clock = (s: number | null) => E.mClock(s);
   const segRow = (g: any, onChange: (g: any) => void, onRemove?: () => void, key?: string) => (
-    <div key={key} className="form-grid" style={{ gridTemplateColumns: 'minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) auto', gap: 6, alignItems: 'end' }}>
+    <div key={key} className="form-grid" style={{ gridTemplateColumns: 'minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) auto', gap: 8, alignItems: 'end' }}>
       <div className="field"><label>Segmento</label><input value={g.label || ''} onChange={(e) => onChange({ ...g, label: e.target.value })} placeholder="Ex.: Forte" /></div>
       <div className="field"><label>mm:ss</label><input defaultValue={clock(g.durSec)} onBlur={(e) => onChange({ ...g, durSec: E.mParseClock(e.target.value) })} inputMode="numeric" /></div>
       <div className="field"><label>km</label><input type="number" step="0.1" value={g.distKm != null ? g.distKm : ''} onChange={(e) => { const k = parseFloat(e.target.value); onChange({ ...g, distKm: isNaN(k) ? null : k }); }} /></div>
@@ -108,7 +108,7 @@ function SessForm({ mode, draft: d0, onSave, onCancel }: { mode: 'add' | 'edit';
         <div className="stack">
           <span className="cap">Estrutura do treino</span>
           {steps.map((st: any, i: number) => st.rep ? (
-            <div key={i} className="card" style={{ padding: 11 }}>
+            <div key={i} className="card" style={{ padding: 16 }}>
               <div className="row between"><div className="field" style={{ width: 120 }}><label>Repetir (vezes)</label><input type="number" min={1} value={st.times || 1} onChange={(e) => { const s = steps.slice(); s[i] = { ...st, times: parseInt(e.target.value, 10) || 1 }; setSteps(s); }} /></div>
                 <button type="button" className="iconbtn" onClick={() => setSteps(steps.filter((_: any, j: number) => j !== i))} aria-label="Remover bloco"><IconTrash size={18} stroke={1.75} /></button></div>
               {(st.segs || []).map((g: any, j: number) => segRow(g, (ng) => { const s = steps.slice(); const segs = st.segs.slice(); segs[j] = ng; s[i] = { ...st, segs }; setSteps(s); }, st.segs.length > 1 ? () => { const s = steps.slice(); s[i] = { ...st, segs: st.segs.filter((_: any, k: number) => k !== j) }; setSteps(s); } : undefined, i + '-' + j))}
@@ -147,10 +147,10 @@ function Anteriores() {
         {arr.map((it: any, idx: number) => {
           const r = it.race || {}, s = it.summary || {}, t = E.RACE_TYPES[E.raceTypeOf(r)];
           return (
-            <div key={idx} className="stack" style={{ padding: '12px 0', gap: 6 }}>
+            <div key={idx} className="stack" style={{ padding: '16px 0', gap: 8 }}>
               <div className="row between wrap"><b>{noEmoji(r.name || 'Ciclo')}</b><span className="badge neutro">{t ? t.label : 'Prova'}</span></div>
               <span className="apoio muted">{dateBR(r.startDate)} → {dateBR(r.date)} · {km(r.distKm)} km{r.objective ? ' · objetivo: ' + noEmoji(r.objective) : ''}</span>
-              <div className="row wrap tn apoio" style={{ gap: 14 }}>
+              <div className="row wrap tn apoio" style={{ gap: 16 }}>
                 <span>Volume <b>{km(s.totalKm || 0)} km</b></span><span>Longão <b>{km(s.maxLong || 0)} km</b></span>
                 {s.efDelta != null ? <span>EF <b>{(s.efDelta >= 0 ? '+' : '') + Math.round(s.efDelta)}%</b></span> : null}
                 {s.ctlEnd != null ? <span>Forma <b>{Math.round(s.ctlEnd)}</b></span> : null}
@@ -254,12 +254,14 @@ export function Maratona() {
   const stDot: Record<string, string> = { done: 'ok', adapted: 'ciano', missed: 'alerta', planned: 'neutro' };
   return (<>
     <PageHead title={noEmoji(race.name || 'Ciclo de prova')} sub={(E.RACE_TYPES[E.raceTypeOf(race)] || {}).label || 'Prova'} back={href('mais')}
-      right={<a className="iconbtn" aria-label="Editar ciclo" href={href('mais', 'ciclo')}><IconSettings size={22} stroke={1.75} /></a>} />
+      right={<a className="iconbtn" aria-label="Editar ciclo" href={href('mais', 'ciclo')}><IconSettings size={22} stroke={1.75} /></a>} heroi={!!(blk && blk.days >= 0)} />
+    {/* Atmosfera: número principal = dias até a prova (sem ciclo ou prova encerrada: sem 72) */}
+    {blk && blk.days >= 0 ? <Heroi rotulo="Até a prova" valor={blk.days} unidade={blk.days === 1 ? 'dia' : 'dias'} frase={blk.wkToGo + ' semanas · ' + dateBR(race.date)} /> : null}
     <Card>
       <span className="cap">Missão · {noEmoji(race.name || 'Prova')}</span>
-      <div className="row" style={{ alignItems: 'baseline', gap: 8 }}><span className="big" style={{ fontSize: 48, lineHeight: '52px', color: 'var(--magenta)' }}>{blk ? (blk.days >= 0 ? blk.days : 0) : '—'}</span><span className="lead">{blk && blk.days < 0 ? 'prova encerrada' : 'dias'}</span></div>
+      {blk && blk.days < 0 ? <span className="lead">Prova encerrada</span> : null}
       <span className="apoio muted">{blk ? blk.wkToGo + ' semanas · ' : ''}<b>{dateBR(race.date)}</b> · {km(race.distKm)} km</span>
-      <div className="row wrap" style={{ gap: 6 }}><span className="badge ciano">{race.goal === 'time' && race.targetSec ? 'Tempo-alvo ' + metaTxt(race.targetSec) : race.goal === 'finish' || !race.goal ? 'Terminar bem' : race.goal}</span>{race.goal !== 'time' ? <span className="badge neutro">por zonas de FC</span> : null}{race.strategy ? <span className="badge neutro">{race.strategy === 'negativa' ? 'segunda metade mais rápida' : 'esforço constante'}</span> : null}{race.startTime ? <span className="badge neutro">largada {race.startTime}</span> : null}</div>
+      <div className="row wrap" style={{ gap: 8 }}><span className="badge ciano">{race.goal === 'time' && race.targetSec ? 'Tempo-alvo ' + metaTxt(race.targetSec) : race.goal === 'finish' || !race.goal ? 'Terminar bem' : race.goal}</span>{race.goal !== 'time' ? <span className="badge neutro">por zonas de FC</span> : null}{race.strategy ? <span className="badge neutro">{race.strategy === 'negativa' ? 'segunda metade mais rápida' : 'esforço constante'}</span> : null}{race.startTime ? <span className="badge neutro">largada {race.startTime}</span> : null}</div>
       <a className="item-row opcao-link" href={href('mais', race.course ? 'percurso' : 'ciclo')}><IconRoute size={20} stroke={1.75} color="var(--ciano)" aria-hidden="true" /><span className="grow">{race.course ? 'Percurso: ' + FONTE_ROTULO[race.course.fonte].toLowerCase() + ' · D+ ' + resumo(race.course).dMais + ' m' : 'Sem percurso: adicione em Editar ciclo'}</span><span className="link">{race.course ? 'Ver' : 'Editar'}</span></a>
       <a className="item-row opcao-link" href={href('mais', 'retrospectiva')}><IconHistory size={20} stroke={1.75} color="var(--ciano)" aria-hidden="true" /><span className="grow">{blk && blk.days < 0 ? 'Retrospectiva do ciclo' : 'Retrospectiva até agora'}</span><span className="link">Ver</span></a>
       <a className="btn" href={href('mais', 'plano')} style={{ alignSelf: 'flex-start' }}>Ver plano de prova</a>
@@ -272,8 +274,8 @@ export function Maratona() {
     {blk && phase ? (
       <Card>
         <div className="row between"><h2 className="lead">Fase atual</h2><span className="apoio tn">Semana <b>{blk.cur}</b> de {blk.N}</span></div>
-        <div className="row" style={{ gap: 4 }} role="img" aria-label={`Fase ${phase.idx + 1} de 4: ${phase.name}`}>
-          {['Base', 'Construção', 'Pico', 'Taper'].map((n, i) => <div key={n} style={{ flex: Math.max(1, Math.round(phase.fracs[i] * 100)), minWidth: 0 }} className="stack"><i style={{ display: 'block', height: 6, borderRadius: 3, background: i === phase.idx ? 'var(--magenta)' : i < phase.idx ? 'var(--texto-3)' : 'var(--barra-neutra)' }} /><span className="cap" style={{ fontSize: 11, color: i === phase.idx ? 'var(--texto)' : undefined }}>{n} · ~{Math.max(1, Math.round(phase.fracs[i] * blk.N))} sem</span></div>)}
+        <div className="row" style={{ gap: 8 }} role="img" aria-label={`Fase ${phase.idx + 1} de 4: ${phase.name}`}>
+          {['Base', 'Construção', 'Pico', 'Taper'].map((n, i) => <div key={n} style={{ flex: Math.max(1, Math.round(phase.fracs[i] * 100)), minWidth: 0 }} className="stack"><i style={{ display: 'block', height: 6, borderRadius: 8, background: i === phase.idx ? 'var(--magenta)' : i < phase.idx ? 'var(--texto-3)' : 'var(--barra-neutra)' }} /><span className="cap" style={{ fontSize: 13, color: i === phase.idx ? 'var(--texto)' : undefined }}>{n} · ~{Math.max(1, Math.round(phase.fracs[i] * blk.N))} sem</span></div>)}
         </div>
         <p className="apoio"><b>{phase.name}</b> — {phase.desc}</p>
       </Card>
@@ -288,7 +290,7 @@ export function Maratona() {
       </div>
       <p className="hint">Soma de <b>tudo que você já registrou neste ciclo</b> ({dateBR(race.startDate)} → hoje) — não zera a cada semana. O volume desta semana, abaixo, é só a semana corrente, para comparar com a meta de pico.</p>
     </Card>
-    <div className="grid-2" style={{ gap: 12 }}>
+    <div className="grid-2" style={{ gap: 8 }}>
       <Card><span className="cap">Longão</span><span className="val">{km(maxLong)}<small>km</small></span><Bar pct={maxLong / longTarget * 100} /><span className="apoio muted">meta <b>{longTarget} km</b></span></Card>
       <Card><span className="cap">Volume · esta semana</span><span className="val">{km(curKm)}<small>km</small></span><Bar pct={curKm / peakTarget * 100} /><span className="apoio muted">pico <b>~{peakTarget} km</b>/sem</span></Card>
       <Card><span className="cap">Forma (CTL)</span><Kpi doc="form" value={ctl != null ? Math.round(ctl) : '—'}><span className="val">{ctl != null ? Math.round(ctl) : '—'}{ctlArrow ? <small>{ctlArrow}</small> : null}</span></Kpi><span className="apoio muted">{cycleAgeDays < 42 ? 'deste ciclo · ainda formando' : 'condicionamento deste ciclo'}</span></Card>
@@ -298,7 +300,7 @@ export function Maratona() {
     <Card>
       <div className="row between wrap">
         <h2 className="lead">Treinos da semana</h2>
-        <div className="row" style={{ gap: 4 }}>
+        <div className="row" style={{ gap: 8 }}>
           <button type="button" className="iconbtn" disabled={!canPrev} onClick={() => { setOffset(off - 1); setForm(null); }} aria-label="Semana anterior"><IconChevronLeft size={22} stroke={1.75} /></button>
           <div className="stack" style={{ gap: 0, alignItems: 'center', minWidth: 140 }}><b className="tn">{viewWkNum != null ? 'Semana ' + viewWkNum + ' de ' + blk!.N : 'Semana'}</b><span className="apoio muted">{E.mWeekRange(info)}{off === 0 ? ' · esta semana' : ''}</span></div>
           <button type="button" className="iconbtn" disabled={!canNext} onClick={() => { setOffset(off + 1); setForm(null); }} aria-label="Próxima semana"><IconChevronRight size={22} stroke={1.75} /></button>
@@ -316,7 +318,7 @@ export function Maratona() {
                 <div className="grow stack" style={{ gap: 2 }}>
                   <b style={{ fontWeight: 500 }}>{t.label}{s.title ? ' · ' + s.title : ''}</b>
                   {sum ? <span className="s">{sum}</span> : null}
-                  {an ? <span className="s"><span className={'dot ' + (an.cls === 'done' ? 'ok' : an.cls === 'adapt' ? 'ciano' : an.cls === 'miss' ? 'alerta' : an.cls === 'partial' ? 'atencao' : '')} style={{ display: 'inline-block', margin: '0 6px 1px 0' }} />{noEmoji(an.label)}{an.txt ? ' — ' + an.txt : ''}</span> : null}
+                  {an ? <span className="s"><span className={'dot ' + (an.cls === 'done' ? 'ok' : an.cls === 'adapt' ? 'ciano' : an.cls === 'miss' ? 'alerta' : an.cls === 'partial' ? 'atencao' : '')} style={{ display: 'inline-block', margin: '0 8px 1px 0' }} />{noEmoji(an.label)}{an.txt ? ' — ' + an.txt : ''}</span> : null}
                   <span className="sr-only">Estado: {stt}</span>
                 </div>
                 <span className="badge" style={{ color: 'var(--texto)', borderColor: zColor(pzz) }}>{E.M_ZONES.indexOf(pzz) >= 0 ? pzz : (t.structured ? 'estruturado' : '—')}</span>
@@ -333,7 +335,7 @@ export function Maratona() {
       {form ? <SessForm key={form.id || 'new'} mode={form.mode} draft={form.draft} onSave={saveSess} onCancel={() => setForm(null)} />
         : <button type="button" className="btn-primary" onClick={() => setForm({ mode: 'add', draft: newDraft() })}><IconPlus size={18} stroke={2.25} aria-hidden="true" />Lançar treinos da semana</button>}
       <p className="hint">Realizado nesta semana (importado): <b>{wkRuns.length}</b> corrida(s) · <b>{km(realKm)} km</b>. Ao importar, o app vincula ao treino do mesmo dia e analisa a adesão.</p>
-      <div className="legend">{Object.keys(stDot).map((k) => <span key={k}><span className={'dot ' + stDot[k]} style={{ display: 'inline-block', margin: '0 4px 1px 0' }} />{({ done: 'cumprido', adapted: 'adaptado', missed: 'não cumprido', planned: 'programado' } as any)[k]}</span>)}</div>
+      <div className="legend">{Object.keys(stDot).map((k) => <span key={k}><span className={'dot ' + stDot[k]} style={{ display: 'inline-block', margin: '0 8px 1px 0' }} />{({ done: 'cumprido', adapted: 'adaptado', missed: 'não cumprido', planned: 'programado' } as any)[k]}</span>)}</div>
     </Card>
 
     <div className="cols">
@@ -342,7 +344,7 @@ export function Maratona() {
         {pz ? (<>
           <div className="list">
             {pz.zones.filter((z: any) => z.z !== 'Z1' && z.z !== 'Z5').map((z: any) => (
-              <div key={z.z} className="item-row" style={{ minHeight: 44 }}>
+              <div key={z.z} className="item-row" style={{ minHeight: 48 }}>
                 <span className="badge" style={{ color: 'var(--texto)', borderColor: zColor(z.z) }}>{z.z}</span>
                 <span className="grow tn apoio">{z.lo}–{z.hi} bpm</span>
                 <b className="tn">{z.pace ? E.paceStr(z.pace) + '/km' : '—'}{z.extrap ? <small className="muted"> ~est</small> : null}</b>
@@ -357,10 +359,10 @@ export function Maratona() {
       <Card>
         <CardH title="Zonas de FC da semana" />
         {mix ? (<>
-          <div className="row" style={{ gap: 2, height: 10, borderRadius: 5, overflow: 'hidden' }} role="img" aria-label={E.M_ZONES.map((z: string) => z + ' ' + mix[z] + '%').join(', ')}>
+          <div className="row" style={{ gap: 2, height: 8, borderRadius: 8, overflow: 'hidden' }} role="img" aria-label={E.M_ZONES.map((z: string) => z + ' ' + mix[z] + '%').join(', ')}>
             {E.M_ZONES.map((z: string) => mix[z] > 0 ? <span key={z} style={{ flex: mix[z], background: zColor(z), height: '100%' }} /> : null)}
           </div>
-          <div className="list">{E.M_ZONES.map((z: string) => <div key={z} className="item-row" style={{ minHeight: 36, padding: '6px 0' }}><i style={{ width: 10, height: 10, borderRadius: 2, background: zColor(z) }} /><span className="grow apoio"><b>{z}</b> · {E.M_ZDESC[z]}</span><b className="tn">{mix[z]}%</b></div>)}</div>
+          <div className="list">{E.M_ZONES.map((z: string) => <div key={z} className="item-row" style={{ minHeight: 48, padding: '8px 0' }}><i style={{ width: 10, height: 8, borderRadius: 2, background: zColor(z) }} /><span className="grow apoio"><b>{z}</b> · {E.M_ZDESC[z]}</span><b className="tn">{mix[z]}%</b></div>)}</div>
           <p className="hint">Calculado a partir dos treinos que você lançou, ponderado pela duração.</p>
         </>) : <p className="hint">Lance treinos com zona de FC na semana para ver a distribuição aqui.</p>}
       </Card>
@@ -376,7 +378,7 @@ export function Maratona() {
         <CardH title="Tempo realista" right={<span className="badge neutro">Riegel</span>} />
         {faixa ? (
           <a className="item-row opcao-link" href={href('mais', 'simulador')}>
-            <span className="grow stack" style={{ gap: 0 }}><span className="s">Hoje, seu tempo realista é de</span><b className="tn" style={{ fontWeight: 500, fontSize: 20 }}>{metaTxt(faixa.rapidoS)} a {metaTxt(faixa.lentoS)}</b></span>
+            <span className="grow stack" style={{ gap: 0 }}><span className="s">Hoje, seu tempo realista é de</span><b className="tn" style={{ fontWeight: 500, fontSize: 28, lineHeight: '32px' }}>{metaTxt(faixa.rapidoS)} a {metaTxt(faixa.lentoS)}</b></span>
             <span className="link">Simular meta</span>
           </a>
         ) : null}
@@ -391,7 +393,7 @@ export function Maratona() {
 
     <Card>
       <CardH title="Recordes do ciclo" />
-      <div className="list">{records(cRuns).map((r) => <div key={r.lab} className="item-row"><div className="grow stack" style={{ gap: 0 }}><b style={{ fontWeight: 500 }}>{r.lab}</b><span className="s">{r.sub}</span></div><span className="val" style={{ fontSize: 17 }}>{r.val}</span></div>)}</div>
+      <div className="list">{records(cRuns).map((r) => <div key={r.lab} className="item-row"><div className="grow stack" style={{ gap: 0 }}><b style={{ fontWeight: 500 }}>{r.lab}</b><span className="s">{r.sub}</span></div><span className="val" style={{ fontSize: 16 }}>{r.val}</span></div>)}</div>
       <p className="hint">Melhores marcas <b>deste ciclo</b> ({dateBR(race.startDate)} → {dateBR(race.date)}). Preenche automaticamente conforme você registra as atividades.</p>
     </Card>
     <Anteriores />

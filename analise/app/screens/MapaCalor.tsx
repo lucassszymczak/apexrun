@@ -123,7 +123,7 @@ export function MapaCalor() {
         {semGarmin.length && garminReady() ? <button type="button" className="link mc-ver" disabled={gs.rodando} onClick={buscar}>{gs.rodando ? 'Buscando ' + gs.feito + ' de ' + gs.total + '…' : 'Buscar trajetos antigos'}</button> : null}
       </div>) : null}
     {falhou && fundo ? <p className="hint">Sem as ruas no fundo: {falhou}.</p> : null}
-    <p className="hint"><IconLock size={14} stroke={1.75} aria-hidden="true" style={{ verticalAlign: '-2px', marginRight: 4 }} />Só você vê. O mapa é calculado neste aparelho e não vai para cards, compartilhamento nem sincronização.</p>
+    <p className="hint"><IconLock size={14} stroke={1.75} aria-hidden="true" style={{ verticalAlign: '-2px', marginRight: 8 }} />Só você vê. O mapa é calculado neste aparelho e não vai para cards, compartilhamento nem sincronização.</p>
     <Kpi doc="mapa-calor" className="link-kpi" label="Sobre o mapa de calor">Como o mapa de calor é calculado</Kpi>
   </>);
 

@@ -127,7 +127,7 @@ export function treinoBlocks(w: any, st: any) {
     hidr = (
       <Card>
         <CardH icon={<IconDroplet {...IC} />} title="Hidratação" />
-        <div className="row wrap" style={{ alignItems: 'baseline', gap: 10 }}>
+        <div className="row wrap" style={{ alignItems: 'baseline', gap: 8 }}>
           <Kpi doc="hidratacao" value={(rate != null ? Math.round(rate) : '—') + ' ml/h'} band={ds.label}><span className="big">{rate != null ? Math.round(rate) : '—'}<small>ml/h · durante</small></span></Kpi>
           <StateBadge tone={toneOfVar(ds.c)}>{ds.label}</StateBadge>
         </div>

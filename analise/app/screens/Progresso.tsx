@@ -20,7 +20,7 @@ import { EsforcosProgresso, CurvaSubida } from './Leitura';
 // mini-tendência (sparkline) — só desenho, sem número novo
 function Spark({ ys, color = 'var(--ciano)' }: { ys: number[]; color?: string }) {
   const v = ys.filter((y) => isFinite(y)).slice(-12);
-  if (v.length < 2) return <span style={{ width: 72, height: 28 }} />;
+  if (v.length < 2) return <span style={{ width: 72, height: 32 }} />;
   const lo = Math.min(...v), hi = Math.max(...v), W = 72, H = 28;
   const d = v.map((y, i) => (i ? 'L' : 'M') + ((i / (v.length - 1)) * (W - 4) + 2).toFixed(1) + ' ' + (H - 3 - ((y - lo) / (hi - lo || 1)) * (H - 6)).toFixed(1)).join(' ');
   return <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} aria-hidden="true"><path d={d} fill="none" stroke={color} strokeWidth={1.75} strokeLinejoin="round" /></svg>;

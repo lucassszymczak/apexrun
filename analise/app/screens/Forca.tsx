@@ -46,9 +46,9 @@ export function Forca() {
       <Seg value={fase} onChange={setFase} label="Fase" options={[['1', 'Fase 1 · sem 1–4'], ['2', 'Fase 2 · sem 5+']]} />
       <div className="grid-4" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(84px, 1fr))' }}>
         {days.map((d: any) => (
-          <div key={d.dow} className="stat" style={{ alignItems: 'flex-start', textAlign: 'left', gap: 4 }}>
+          <div key={d.dow} className="stat" style={{ alignItems: 'flex-start', textAlign: 'left', gap: 8 }}>
             <b>{d.dow}</b>
-            {d.tags.map((t: any, i: number) => <span key={i} className="apoio row" style={{ gap: 6 }}><i style={{ width: 8, height: 8, borderRadius: 2, background: TAG_COLOR[t.kind] }} aria-hidden="true" />{t.t}</span>)}
+            {d.tags.map((t: any, i: number) => <span key={i} className="apoio row" style={{ gap: 8 }}><i style={{ width: 8, height: 8, borderRadius: 2, background: TAG_COLOR[t.kind] }} aria-hidden="true" />{t.t}</span>)}
             {d.sub ? <span className="l">{d.sub}</span> : null}
           </div>
         ))}
@@ -69,7 +69,7 @@ export function Forca() {
     </Sec>
     <Sec n="04" title="Como progredir">
       <p className="hint">Carga fixa vira sub-estímulo em 3–4 semanas. Ao completar todas as séries com a última rep ainda com boa técnica, suba um degrau — nesta ordem:</p>
-      <ol className="apoio" style={{ margin: 0, paddingLeft: 20 }}><li>Mais repetições (3×8 → 3×10 → 3×12)</li><li>Elástico mais forte (leve → médio → forte)</li><li>Dificuldade (bipodal → unipodal → degrau)</li></ol>
+      <ol className="apoio" style={{ margin: 0, paddingLeft: 16 }}><li>Mais repetições (3×8 → 3×10 → 3×12)</li><li>Elástico mais forte (leve → médio → forte)</li><li>Dificuldade (bipodal → unipodal → degrau)</li></ol>
       <p className="apoio"><b>A canela tem regra própria:</b> só progride quando a palpação melhorar; até lá, leve e bipodal.</p>
     </Sec>
     <Sec n="05" title="Como saber que está funcionando">

@@ -122,15 +122,15 @@
 .f-apoio { font: 400 13px/16px var(--font-brand); }
 
 /* Estilos de texto antigos (saem na Etapa 4, quando nada mais os usar) */
-.display { font: 500 48px/52px var(--font-brand); letter-spacing: -0.5px; }
-.titulo-1 { font: 500 32px/38px var(--font-brand); }
-.titulo-2 { font: 500 20px/26px var(--font-brand); }
-.subtitulo { font: 500 16px/22px var(--font-brand); }
-.corpo { font: 400 15px/22px var(--font-brand); }
-.apoio { font: 400 13px/18px var(--font-brand); }
-.legenda { font: 500 11px/14px var(--font-brand); letter-spacing: 0.4px; }
-.numero-grande { font: 500 40px/44px var(--font-brand); font-variant-numeric: tabular-nums; }
-.numero { font: 500 20px/24px var(--font-brand); font-variant-numeric: tabular-nums; }
+.display { font: 500 72px/72px var(--font-brand); letter-spacing: -2px; }
+.titulo-1 { font: 500 28px/32px var(--font-brand); }
+.titulo-2 { font: 500 28px/32px var(--font-brand); }
+.subtitulo { font: 500 16px/24px var(--font-brand); }
+.corpo { font: 400 16px/24px var(--font-brand); }
+.apoio { font: 400 13px/16px var(--font-brand); }
+.legenda { font: 500 13px/16px var(--font-brand); }
+.numero-grande { font: 500 28px/32px var(--font-brand); font-variant-numeric: tabular-nums; }
+.numero { font: 500 28px/32px var(--font-brand); font-variant-numeric: tabular-nums; }
 
 /* fundo: uma camada fixa atrás de tudo (a textura fica parada enquanto o conteúdo rola) */
 html { background-color: var(--fundo); }

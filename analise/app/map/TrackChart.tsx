@@ -66,7 +66,7 @@ export function TrackChart({ tr, cursor, onCursor, height = 120, bike, label = '
         <path d={line(data.spd, data.rs, 4, H * 0.62)} fill="none" stroke="var(--magenta)" strokeWidth={1.6} vectorEffect="non-scaling-stroke" />
         {cx != null ? <line x1={cx} x2={cx} y1={0} y2={H} stroke="var(--texto)" strokeWidth={1} strokeDasharray="3 3" vectorEffect="non-scaling-stroke" /> : null}
       </svg>
-      <div className="row between wrap legend" style={{ marginTop: 4 }}>
+      <div className="row between wrap legend" style={{ marginTop: 8 }}>
         <span><span style={{ color: 'var(--magenta)' }}>—</span> {bike ? 'velocidade' : 'pace'} · <span style={{ color: 'var(--ciano)' }}>—</span> FC · área: elevação{deriva ? <> · <span style={{ color: 'var(--atencao)' }}>|</span> a deriva começa · km {deriva.km}</> : null}</span>
         <span className="tn" aria-live="polite">{readout}</span>
       </div>

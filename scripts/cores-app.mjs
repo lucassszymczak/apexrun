@@ -168,13 +168,13 @@ try {
         const camadas = m.getStyle().layers, fundo = camadas.find((l) => l.type === 'background'), rua = camadas.find((l) => l.type === 'line' && /road|street|highway|path/.test(l.id));
         const nrm = (c) => { const d = document.createElement('div'); d.style.color = String(c); document.body.appendChild(d); const r = getComputedStyle(d).color; d.remove(); return r; };
         const painel = getComputedStyle(document.querySelector('.seg.on-map, .chip.on-map, .mapzoom button') || document.body).backgroundColor;
-        return { fundoOk: nrm(m.getPaintProperty(fundo.id, 'background-color')) === nrm(v('--superficie')), ruaOk: !!rua && nrm(m.getPaintProperty(rua.id, 'line-color')) === nrm(v('--rua-mapa')), rota: !!m.getLayer('rota') && !!m.getLayer('base'), painel };
+        return { fundoOk: nrm(m.getPaintProperty(fundo.id, 'background-color')) === nrm(v('--mapa-terra')), ruaOk: !!rua && nrm(m.getPaintProperty(rua.id, 'line-color')) === nrm(v('--rua-mapa')), rota: !!m.getLayer('rota') && !!m.getLayer('base'), painel };
       });
       const e1 = await estado();
       await page.screenshot({ path: resolve(out, 'tema-mapa-1-escuro.png') });
       await page.evaluate(async () => { const T = await import('/analise/app/theme.ts'); T.setThemePref ? T.setThemePref('light') : T.applyTheme('light'); });
       const t0 = Date.now();
-      const trocou = await page.waitForFunction(() => { const m = window.__apexMapa; if (!m || !m.isStyleLoaded() || !m.getLayer('rota')) return false; const f = m.getStyle().layers.find((l) => l.type === 'background'); return String(m.getPaintProperty(f.id, 'background-color')).replace(/\s/g, '').toLowerCase() === getComputedStyle(document.documentElement).getPropertyValue('--superficie').trim().toLowerCase(); }, null, { timeout: 15000 }).then(() => true).catch(() => false);
+      const trocou = await page.waitForFunction(() => { const m = window.__apexMapa; if (!m || !m.isStyleLoaded() || !m.getLayer('rota')) return false; const f = m.getStyle().layers.find((l) => l.type === 'background'); return String(m.getPaintProperty(f.id, 'background-color')).replace(/\s/g, '').toLowerCase() === getComputedStyle(document.documentElement).getPropertyValue('--mapa-terra').trim().toLowerCase(); }, null, { timeout: 15000 }).then(() => true).catch(() => false);
       await page.waitForTimeout(800);
       const e2 = await estado();
       await page.screenshot({ path: resolve(out, 'tema-mapa-2-claro.png') });

@@ -94,7 +94,7 @@ export function DigaComoFoi({ equipamentos, onFill }: { equipamentos: any[]; onF
     <section className="card diga" aria-labelledby="h-diga">
       <h2 id="h-diga" className="lead">Diga como foi</h2>
       <div className="field">
-        <label htmlFor="diga-frase" className="row" style={{ gap: 6 }}><IconMicrophone size={16} stroke={1.75} aria-hidden="true" />Toque no microfone do teclado e fale</label>
+        <label htmlFor="diga-frase" className="row" style={{ gap: 8 }}><IconMicrophone size={16} stroke={1.75} aria-hidden="true" />Toque no microfone do teclado e fale</label>
         <textarea id="diga-frase" rows={2} value={frase} onChange={(e) => setFrase(e.target.value)} placeholder="Ex.: RPE 7, dormi 7 e meia, canela esquerda 3" />
       </div>
       <button type="button" className="btn quiet" onClick={preencher} disabled={!frase.trim()}>Preencher pela frase</button>
@@ -113,7 +113,7 @@ export function Pendencias({ pend, onLado, onSel }: { pend: Pendente[]; onLado: 
   return (
     <div className="diga-pends" role="group" aria-label="Regiões para completar">
       {pend.map((p, i) => (
-        <div key={i} className="row wrap" style={{ gap: 6, alignItems: 'center' }}>
+        <div key={i} className="row wrap" style={{ gap: 8, alignItems: 'center' }}>
           <span className="apoio grow">{textoPendente(p)}</span>
           {p.falta === 'lado'
             ? (['e', 'd'] as const).map((l) => <button key={l} type="button" className="chip" onClick={() => onLado(p, l)}>{l === 'e' ? 'Esquerda' : 'Direita'}</button>)
@@ -146,7 +146,7 @@ export function ProgressoCorpo() {
     <div className="seg full" role="radiogroup" aria-label="Período">
       {([['30d', '30 dias'], ['90d', '90 dias'], ...(temCiclo ? [['ciclo', 'Ciclo']] : [])] as [PerC, string][]).map(([k, l]) => <button key={k} type="button" role="radio" aria-checked={per === k} onClick={() => setPer(k)}>{l}</button>)}
     </div>
-    <div className="stack" style={{ gap: 4 }}>
+    <div className="stack" style={{ gap: 8 }}>
       <span className="apoio muted tn">{subPer} · {C.treinos} {C.treinos === 1 ? 'treino registrado' : 'treinos registrados'}</span>
       <h2 className="titulo-2">{titulo}</h2>
     </div>

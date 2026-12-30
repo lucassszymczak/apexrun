@@ -6,7 +6,7 @@ import * as E from '../../engine.mjs';
 import { useApex, commit, getState, toast } from '../store';
 import { href } from '../route';
 import { PageHead } from '../Shell';
-import { Card, CardH, Ring, StateBadge, Stat, Kpi, Scale, Bar, IC } from '../ui';
+import { Card, CardH, Heroi, StateBadge, Stat, Kpi, Scale, IC } from '../ui';
 import { LineChart } from '../charts';
 import { dec, signed, dayMon, readyTone, recoveryPt, recoveryTone } from '../fmt';
 
@@ -54,6 +54,7 @@ export function Recuperacao() {
 
   // estado atual (mesmas contas)
   let estado = null;
+  let heroi = null;
   if (daily.length) {
     const refDate = daily[daily.length - 1].date;
     const restTr = E.metricTrend(daily, 'restingHR', refDate), hrvTr = E.metricTrend(daily, 'hrv', refDate), sleepL = E.sleepLatest(null);
@@ -62,10 +63,12 @@ export function Recuperacao() {
       const pts = daily.filter((e: any) => e[key] != null).map((e: any) => ({ label: dayMon(e.date), y: e[key] }));
       return <Card key={key}><CardH title={title} />{pts.length ? <LineChart label={title} series={[{ name: title, points: pts, color }]} yfmt={yfmt} /> : <p className="muted">Sem dados de {title} ainda.</p>}</Card>;
     };
+    // Atmosfera: número principal = pontuação de recuperação
+    heroi = <Heroi rotulo={'Recuperação · ' + dayMon(refDate)} valor={rec.score} unidade="de 100" doc="recovery" band={recoveryPt(rec.label)} tone={recoveryTone(rec.score)} estado={recoveryPt(rec.label)} />;
     estado = (<>
       <h2 className="section-title">Estado atual ({dayMon(refDate)})</h2>
-      <div className="grid-2 grid-3" style={{ gap: 12 }}>
-        <Card><span className="cap">Recuperação</span><Kpi doc="recovery" value={rec.score} band={recoveryPt(rec.label)}><span className="val">{recoveryPt(rec.label)}</span></Kpi><span className="apoio muted tn">score {rec.score}</span><Bar pct={rec.score} color={`var(--${recoveryTone(rec.score)})`} /></Card>
+      <div className="grid-2 grid-3" style={{ gap: 8 }}>
+        {/* a pontuação de recuperação virou o número principal da tela (no topo) */}
         <Card><span className="cap">Sono (última noite)</span><span className="val">{sleepL ? dec(sleepL.value, 1) : '—'}<small>h</small></span><span className="apoio muted">{sleepL ? dayMon(sleepL.date) : '—'}</span></Card>
         <Card><span className="cap">FC de repouso</span><Kpi doc="fcrep" value={(restTr ? restTr.latest : '—') + ' bpm'}><span className="val">{restTr ? restTr.latest : '—'}<small>bpm</small></span></Kpi>
           <span className="apoio muted tn">{restTr && restTr.deltaAbs != null ? (restTr.deltaAbs <= 0 ? '▼ ' + Math.abs(restTr.deltaAbs).toFixed(0) + ' vs base (bom)' : '▲ ' + restTr.deltaAbs.toFixed(0) + ' vs base') : '—'}</span></Card>
@@ -98,12 +101,13 @@ export function Recuperacao() {
   );
 
   return (<>
-    <PageHead title="Recuperação" sub="Sono, FC de repouso, HRV e VO₂máx" back={href('mais')} />
+    <PageHead heroi={!!heroi} title="Recuperação" sub="Sono, FC de repouso, HRV e VO₂máx" back={href('mais')} />
+    {heroi}
     {wr ? (
       <Card>
         <CardH icon={<IconBolt {...IC} />} title="Prontidão da semana" />
-        <div className="row" style={{ gap: 16 }}>
-          <Ring value={wr.score} tone={readyTone(wr.score).tone} label="de 100" />
+        <div className="row" style={{ gap: 16, alignItems: 'center' }}>
+          <span className="big tn">{wr.score}<small> de 100</small></span>
           <div className="stack">
             <StateBadge tone={readyTone(wr.score).tone}>{readyTone(wr.score).label}</StateBadge>
             <span className="apoio muted tn">variou {wr.min}–{wr.max} em {wr.n} dia{wr.n === 1 ? '' : 's'}</span>

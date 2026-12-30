@@ -9,11 +9,11 @@ import { segundaDe } from '../../consistencia.mjs';
 import { useApex } from '../store';
 import { href } from '../route';
 import { PageHead } from '../Shell';
-import { Card, CardH, Rich, Empty, IC } from '../ui';
+import { Card, CardH, Rich, Empty, IC, Heroi } from '../ui';
 import { dec, dur, dayMon, workoutTitle } from '../fmt';
 
 function RCard({ l, v, d }: { l: string; v: string; d: string }) {
-  return <div className="stat" style={{ alignItems: 'flex-start', textAlign: 'left', padding: 12 }}><span className="l">{l}</span><span className="v" style={{ fontSize: 18 }}>{v}</span><span className="l">{d}</span></div>;
+  return <div className="stat" style={{ alignItems: 'flex-start', textAlign: 'left', padding: 16 }}><span className="l">{l}</span><span className="v" style={{ fontSize: 28, lineHeight: '32px' }}>{v}</span><span className="l">{d}</span></div>;
 }
 
 export function Relatorio() {
@@ -26,8 +26,13 @@ export function Relatorio() {
   const pctAct = hm.total ? Math.round(hm.active / hm.total * 100) : 0;
   const byWeek: Record<string, any[]> = {}; ws.forEach((w: any) => { const k = E.isoWeekKey(w.date); (byWeek[k] = byWeek[k] || []).push(w); });
   const keys = Object.keys(byWeek).sort().reverse();
+  // Atmosfera: número principal = km da semana mais recente da lista (mesma conta do card da semana)
+  const w0 = keys.length ? E.runsOnly(byWeek[keys[0]]) : [];
+  const km0 = w0.reduce((s: number, w: any) => s + (w.distKm || 0), 0);
+  const d0 = keys.length ? byWeek[keys[0]].map((w: any) => w.date).sort() : [];
   return (<>
-    <PageHead title="Relatório semanal" sub="Um card por semana: números, motor e a lição da semana" back={href('mais')} right={<PeriodoSel />} />
+    <PageHead heroi={!!w0.length} title="Relatório semanal" sub="Um card por semana: números, motor e a lição da semana" back={href('mais')} right={<PeriodoSel />} />
+    {w0.length ? <Heroi rotulo={'Semana ' + keys[0].split('-W')[1]} valor={dec(km0, 1)} unidade="km" frase={w0.length + ' corrida(s) · ' + dayMon(d0[0]) + ' – ' + dayMon(d0[d0.length - 1])} /> : null}
     <Card>
       <CardH icon={<IconCalendarStats {...IC} />} title="Consistência" right={<span className="badge ciano">{hm.active} dias ativos</span>} />
       <div className="heat" role="img" aria-label={`Treinou em ${hm.active} de ${hm.total} dias nas últimas 18 semanas`}>

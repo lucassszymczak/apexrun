@@ -186,7 +186,7 @@ export function Compartilhar({ id }: { id: string }) {
           </div>
         ) : null}
         <div className="field"><span className="lab" id="sh-nums">Números (até 3)</span>
-          <div className="row wrap" style={{ gap: 6 }} role="group" aria-labelledby="sh-nums">
+          <div className="row wrap" style={{ gap: 8 }} role="group" aria-labelledby="sh-nums">
             {defs.map((d) => <button key={d.key} type="button" className="chip" aria-pressed={nums.includes(d.key)} onClick={() => toggleNum(d.key)} disabled={!nums.includes(d.key) && nums.length >= 3}>{d.label}</button>)}
           </div>
         </div>

@@ -56,7 +56,7 @@ function Motor({ c }: { c: any }) {
       {curEff ? (
         <Card>
           <CardH title="Árvore da Eficiência · decomposição do EF" right={<Conf level="média" />} />
-          <p className="tn"><b style={{ fontSize: 17 }}>{dec(curEff.mPerBeat, 3)}</b> m/batimento = <b>{dec(curEff.stepsPerBeat, 3)}</b> passos/bat × <b>{dec(curEff.mPerStep, 3)}</b> m/passo</p>
+          <p className="tn"><b style={{ fontSize: 16 }}>{dec(curEff.mPerBeat, 3)}</b> m/batimento = <b>{dec(curEff.stepsPerBeat, 3)}</b> passos/bat × <b>{dec(curEff.mPerStep, 3)}</b> m/passo</p>
           <p className="apoio muted tn">EF = {dec(curEff.mPerBeat / 60, 4)} · cadência {Math.round(curEff.spmMean)} spm · FC {Math.round(curEff.hrMean)} bpm</p>
           {tree && tree.dln ? (<>
             <span className="badge ciano">{tree.label}</span>
@@ -89,7 +89,7 @@ function Motor({ c }: { c: any }) {
     </div>
     <Card>
       <CardH title="Athlete Performance Score" right={<span className="badge neutro">provisório</span>} />
-      <div className="row wrap" style={{ gap: 20, alignItems: 'center' }}>
+      <div className="row wrap" style={{ gap: 16, alignItems: 'center' }}>
         <Kpi doc="performance score" value={score.overall}><span className="big">{score.overall}</span></Kpi>
         <div className="stack grow" style={{ minWidth: 220 }}>
           {Object.keys(score.parts).map((k) => <div key={k} className="subbar"><span>{k}</span><Bar pct={score.parts[k]} /><b>{score.parts[k]}</b></div>)}
@@ -232,7 +232,7 @@ function Carga({ c }: { c: any }) {
   const aud = c.runs.filter((w: any) => w.quality).sort((x: any, y: any) => (x.date < y.date ? 1 : x.date > y.date ? -1 : 0));
   const zbars = (t: any) => t.zones.map((sec: number, i: number) => ({ label: 'Z' + (i + 1), y: Math.round(sec / 60), color: ZONE_COLORS[i] }));
   return (<>
-    <div className="grid-2 grid-3" style={{ gap: 12 }}>
+    <div className="grid-2 grid-3" style={{ gap: 8 }}>
       <Card><span className="cap">Volume 7 dias</span><span className="val">{c.weeklyKm ? Math.round(c.weeklyKm) : '—'}<small>{c.weeklyKm ? 'km' : ''}</small></span><span className="apoio muted">média 4 sem {c.avgWeeklyKm ? Math.round(c.avgWeeklyKm) + ' km' : '—'}</span></Card>
       <Card><span className="cap">Razão aguda:crônica</span>
         <Kpi doc="ac" value={ac ? dec(ac.ratio, 2) : '—'} band={ac ? ZONE_PT[ac.zone] : 'acumula ~4 semanas'}><span className="val">{ac ? dec(ac.ratio, 2) : '—'}</span></Kpi>
@@ -347,7 +347,7 @@ function Hidr({ c }: { c: any }) {
     depois = { stat: pStat, read: pRead };
   }
   const phase = (title: string, val: number | null, target: number, p: any) => (
-    <div className="stack" style={{ gap: 4, padding: '10px 0', borderTop: '1px solid var(--linha)' }}>
+    <div className="stack" style={{ gap: 8, padding: '8px 0', borderTop: '1px solid var(--linha)' }}>
       <div className="row between wrap"><b>{title}</b><span className="tn">{val != null ? val + ' ml' : '—'}<span className="muted"> / meta ~{target}</span></span><StateBadge tone={toneOfVar(p.stat.c)}>{p.stat.label}</StateBadge></div>
       <Rich as="p" className="apoio muted" html={p.read} />
     </div>
@@ -385,7 +385,7 @@ function Recup({ c }: { c: any }) {
         <div className="stack grow">
           <span className="lead" style={{ color: toneColor(sug.c) }}>{sug.type}</span>
           <span className="apoio muted">{sug.detail}</span>
-          <div className="row wrap" style={{ gap: 6 }}>
+          <div className="row wrap" style={{ gap: 8 }}>
             <StateBadge tone={rt.tone}>{rd.score} · {bandPt(rd.band)}</StateBadge>
             {dctx.sleepH != null ? <span className="badge neutro">sono {dec(dctx.sleepH, 1)} h</span> : null}
             {tsb != null ? <span className="badge neutro">forma {signed(tsb, 0)}</span> : null}
@@ -397,7 +397,7 @@ function Recup({ c }: { c: any }) {
       <Rich as="p" html={sug.read} />
       <p className="hint">Sugestão esportiva a partir dos seus dados — você decide. Não é prescrição médica.</p>
     </Card>
-    <div className="grid-2 grid-3" style={{ gap: 12 }}>
+    <div className="grid-2 grid-3" style={{ gap: 8 }}>
       <Card><span className="cap">Recuperação</span><Kpi doc="recovery" value={recov.score} band={recoveryPt(recov.label)}><span className="val">{recoveryPt(recov.label)}</span></Kpi>
         <span className="apoio muted tn">score {recov.score} · sono/FC repouso/HRV</span><Bar pct={recov.score} color={recov.score >= 75 ? 'var(--ok)' : recov.score >= 55 ? 'var(--atencao)' : 'var(--alerta)'} />
         <p className="hint">{dailyArr.length ? 'Do diário/Apple Watch.' : 'Preencha o diário para ativar.'}</p></Card>

@@ -163,7 +163,7 @@ function Mapa() {
       <CardH icon={<IconMap {...IC} />} title="Mapa" />
       <p className="apoio muted">Como o treino abre. “Só trajeto” desenha o percurso sem mapa de ruas e funciona sem internet.</p>
       <Seg value={m} onChange={(v) => { setM(v); save(v, c); }} label="Fundo padrão do mapa" options={[['ruas', 'Ruas'], ['trajeto', 'Só trajeto']]} />
-      <div className="row wrap" style={{ gap: 6 }} role="group" aria-label="Cor padrão do trajeto">
+      <div className="row wrap" style={{ gap: 8 }} role="group" aria-label="Cor padrão do trajeto">
         {([['fc', 'FC'], ['pace', 'Pace'], ['zona', 'Zona'], ['grade', 'Inclinação']] as const).map(([k, l]) => <button key={k} type="button" className="chip" aria-pressed={c === k} onClick={() => { setC(k); save(m, k); }}>{l}</button>)}
       </div>
     </Card>
@@ -271,7 +271,7 @@ function Sync() {
     <Card>
       <CardH icon={<IconRefresh {...IC} />} title="Sincronizar entre aparelhos" right={badge} />
       <p className="apoio muted">Este aparelho está sincronizado. No outro aparelho, vá em Mais › Configurações › Sincronizar e use “Já ativou em outro aparelho?” com o código abaixo.</p>
-      <div className="row wrap"><code className="tn" style={{ fontSize: 16, fontWeight: 500, padding: '8px 12px', borderRadius: 8, background: 'var(--superficie-2)', color: 'var(--ciano)' }}>{c}</code>
+      <div className="row wrap"><code className="tn" style={{ fontSize: 16, fontWeight: 500, padding: '8px 16px', borderRadius: 8, background: 'var(--superficie-2)', color: 'var(--ciano)' }}>{c}</code>
         <button type="button" className="btn quiet" onClick={() => { try { navigator.clipboard.writeText(c); toast('Código copiado'); } catch { prompt('Copie seu código:', c); } }}><IconCopy size={18} stroke={1.75} aria-hidden="true" />Copiar</button></div>
       <div className="row wrap">
         <button type="button" className="btn" onClick={() => syncNow(false)}>Sincronizar agora</button>
@@ -319,7 +319,7 @@ function Dados() {
         <input ref={fileRef} type="file" accept=".json,application/json" className="sr-only" id="importFile" aria-label="Escolher o arquivo JSON para importar" onChange={(e) => { importData(e.target.files && e.target.files[0]); e.target.value = ''; }} />
       </div>
       <hr className="divider" />
-      <h3 className="lead" style={{ fontSize: 15 }}>Backup automático</h3>
+      <h3 className="lead">Backup automático</h3>
       <p className="apoio muted">Antes de a versão nova gravar qualquer coisa, guardei uma cópia exata dos seus dados (com data) neste aparelho, e guardo mais uma por dia de uso (as 7 mais recentes). O arquivo baixado pode ser lido por “Importar JSON”.</p>
       {!backupStatus.ok && backupStatus.error ? <p className="apoio" style={{ color: 'var(--alerta)' }}>Backup automático indisponível neste navegador: {backupStatus.error}</p> : null}
       {err ? <p className="apoio" style={{ color: 'var(--alerta)' }}>{err}</p> : null}

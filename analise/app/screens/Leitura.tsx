@@ -88,7 +88,7 @@ export function HistoriaCard({ w, st, titulo }: { w: any; st: any; titulo?: stri
 // ---------------- título de seção da leitura ----------------
 function SecH({ tema, titulo, icon }: { tema: string; titulo: string; icon?: any }) {
   return (<div className="stack" style={{ gap: 2 }}>
-    <span className="cap row" style={{ gap: 6 }}>{icon}{tema}</span>
+    <span className="cap row" style={{ gap: 8 }}>{icon}{tema}</span>
     <h2 className="lead">{titulo}</h2>
   </div>);
 }
@@ -305,7 +305,7 @@ export function EsforcosProgresso({ runs, todas, recorte, st }: { runs: any[]; t
   const buscar = async () => { setBusy(true); try { const r = await buscarTrajetos(runs.map((w) => w.id)); toast(r && r.ok ? r.ok + ' trajeto' + (r.ok === 1 ? '' : 's') + ' adicionado' + (r.ok === 1 ? '' : 's') + '.' : 'Não deu para buscar agora. Tente de novo mais tarde.'); } finally { setBusy(false); } };
   return (<>
     <div className="stack" style={{ gap: 2 }}>
-      <span className="cap row" style={{ gap: 6 }}><IconTrophy size={14} stroke={1.75} aria-hidden="true" />Melhores esforços</span>
+      <span className="cap row" style={{ gap: 8 }}><IconTrophy size={14} stroke={1.75} aria-hidden="true" />Melhores esforços</span>
       <h2 className="lead">{ks.length ? 'Seus trechos mais rápidos no período' : 'Sem melhores esforços no período'}</h2>
     </div>
     {ks.length ? (
@@ -335,7 +335,7 @@ export function CurvaSubida({ runs }: { runs: any[] }) {
   const max = Math.max(1, ...c.map((x) => Math.abs(x.custoSkm || 0)));
   return (<>
     <div className="stack" style={{ gap: 2 }}>
-      <span className="cap row" style={{ gap: 6 }}><IconMountain size={14} stroke={1.75} aria-hidden="true" />Custo da subida · sua curva</span>
+      <span className="cap row" style={{ gap: 8 }}><IconMountain size={14} stroke={1.75} aria-hidden="true" />Custo da subida · sua curva</span>
       <h2 className="lead">{titulo}</h2>
     </div>
     <div className="list" role="list">

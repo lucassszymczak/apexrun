@@ -264,7 +264,7 @@ export function Treino({ id }: { id: string }) {
       {!rm ? <button type="button" className="tv-play" onClick={toggle} aria-label={playing ? 'Pausar o replay' : 'Reproduzir o trajeto'}>{playing ? <IconPlayerPauseFilled size={20} /> : <IconPlayerPlayFilled size={20} />}</button> : null}
       <div className="stack grow" style={{ gap: 2, minWidth: 0 }}>
         <input type="range" min={0} max={Math.max(1, Math.round(total))} step={1} value={Math.round(t)} onChange={(e) => { setPlaying(false); setT(+e.target.value); }} aria-label="Posição do replay" aria-valuetext={(kmNow != null ? 'km ' + kmNow.toFixed(1).replace('.', ',') + ', ' : '') + E.hms(t)} />
-        <div className="row between tn apoio muted" style={{ fontSize: 11, lineHeight: '14px' }}><span>{kmNow != null ? 'km ' + kmNow.toFixed(1).replace('.', ',') : ''}</span><span>{E.hms(t)} / {E.hms(total)}</span></div>
+        <div className="row between tn apoio muted" style={{ fontSize: 13, lineHeight: '16px' }}><span>{kmNow != null ? 'km ' + kmNow.toFixed(1).replace('.', ',') : ''}</span><span>{E.hms(t)} / {E.hms(total)}</span></div>
       </div>
       {!rm ? <Seg value={speed} onChange={setSpeed} label="Velocidade do replay" options={[['1', '1×'], ['2', '2×'], ['4', '4×']]} /> : null}
     </div>
@@ -330,7 +330,7 @@ export function Treino({ id }: { id: string }) {
   const top = (
     <div className="tv-top">
       <a className="iconbtn" href={href('treinos')} aria-label="Voltar aos treinos"><IconChevronLeft size={24} stroke={1.75} /></a>
-      <div className="stack grow" style={{ gap: 0, minWidth: 0 }}><h1 className="tv-title">{workoutTitle(w)}</h1><span className="apoio muted" style={{ fontSize: 11, lineHeight: '14px' }}>{sub}</span></div>
+      <div className="stack grow" style={{ gap: 0, minWidth: 0 }}><h1 className="tv-title">{workoutTitle(w)}</h1><span className="apoio muted" style={{ fontSize: 13, lineHeight: '16px' }}>{sub}</span></div>
       <button type="button" className="iconbtn priv only-mob" aria-label={'Privacidade deste treino: ' + privacyLabel(priv)} aria-haspopup="dialog" onClick={() => setPrivOpen(true)}><PrivacyIcon p={priv} size={22} /></button>
       <button type="button" className="iconbtn only-mob" aria-label="Mais opções do treino" aria-haspopup="dialog" onClick={() => setMenu(true)}><IconDotsVertical size={22} stroke={1.75} /></button>
     </div>
@@ -340,12 +340,12 @@ export function Treino({ id }: { id: string }) {
     <Card className="tv-fotos">
       <div className="row between" style={{ alignItems: 'flex-start' }}>
         <div className="stack" style={{ gap: 2 }}><h2 className="lead">Fotos do percurso</h2><p className="apoio muted">{tr ? 'Encaixadas no mapa pelo horário' : 'Sem trajeto salvo: as fotos ficam em Fora do percurso'}</p></div>
-        <button type="button" className="btn" style={{ minHeight: 44 }} onClick={() => photoRef.current?.click()} disabled={!!busy}><IconPhotoPlus size={18} stroke={1.75} aria-hidden="true" />Adicionar</button>
+        <button type="button" className="btn" style={{ minHeight: 48 }} onClick={() => photoRef.current?.click()} disabled={!!busy}><IconPhotoPlus size={18} stroke={1.75} aria-hidden="true" />Adicionar</button>
       </div>
       {onRoute.length ? <div className="photos-row">{onRoute.map((p, k) => (
         <figure key={p.id} className="photo-fig"><button type="button" onClick={() => setPhotoOpen(p.id)} aria-label={'Abrir a foto ' + (k + 1) + ', ' + photoWhere(tr, p)}><img src={p.url} alt="" /></button><figcaption>{photoWhere(tr, p)}</figcaption></figure>))}</div> : null}
       {offRoute.length ? (<>
-        <h3 className="cap" style={{ marginTop: 4 }}>Fora do percurso</h3>
+        <h3 className="cap" style={{ marginTop: 8 }}>Fora do percurso</h3>
         <div className="photos-row">{offRoute.map((p, k) => (
           <figure key={p.id} className="photo-fig"><button type="button" onClick={() => setPhotoOpen(p.id)} aria-label={'Abrir a foto ' + (k + 1) + ' fora do percurso'}><img src={p.url} alt="" /></button><figcaption>{p.taken ? p.taken.slice(11, 16) : 'sem horário'}</figcaption></figure>))}</div>
         <p className="hint">Tiradas a mais de 10 min do treino ou sem horário. Abra a foto para posicioná-la no trajeto.</p>
