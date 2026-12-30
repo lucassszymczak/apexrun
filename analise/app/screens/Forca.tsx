@@ -8,7 +8,7 @@ import { href } from '../route';
 import { PageHead } from '../Shell';
 import { Card, CardH, Seg, IC } from '../ui';
 
-const TAG_COLOR: Record<string, string> = { corrida: 'var(--ciano)', forcaA: 'var(--magenta)', forcaB: 'var(--zona-3)', canela: 'var(--texto-3)', descanso: 'var(--linha)' };
+const TAG_COLOR: Record<string, string> = { corrida: 'var(--ciano)', forcaA: 'var(--magenta)', forcaB: 'var(--zona-3)', canela: 'var(--texto-3)', descanso: 'var(--barra-neutra)' };
 
 function Ex({ ex }: { ex: any }) {
   return (

@@ -9,7 +9,7 @@ export type Cores = { corpo: string; borda: string; luz: string; roda: string };
 export function coresDoTema(el: Element = document.documentElement): Cores {
   const cs = getComputedStyle(el), v = (k: string, r: string) => cs.getPropertyValue(k).trim() || r;
   const corpo = v('--magenta', '#E8459A');
-  return { corpo, borda: v('--noite', '#0D0F1A'), luz: clareia(corpo, 0.45), roda: v('--texto', '#F2F2F7') };
+  return { corpo, borda: v('--noite', '#07080F'), luz: clareia(corpo, 0.45), roda: v('--texto', '#F2F2F7') };
 }
 // mistura a cor com branco (k = 0..1 de branco), em hex: funciona também dentro de imagem SVG
 export function clareia(hex: string, k: number): string {
@@ -107,7 +107,7 @@ const vira = (v: Vista, svg: string) => (v === 'lado-esq' ? `<g transform="scale
 
 // bandeira quadriculada da chegada (pé do mastro em 0,0)
 export function bandeira(C: Cores): string {
-  let q = ''; for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) if ((r + c) % 2 === 0) q += `<rect x="${1 + c * 3.5}" y="${-34 + r * 3.5}" width="3.5" height="3.5" fill="#0D0F1A"/>`;
+  let q = ''; for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) if ((r + c) % 2 === 0) q += `<rect x="${1 + c * 3.5}" y="${-34 + r * 3.5}" width="3.5" height="3.5" fill="#0D0F1A"/>`; // bandeira quadriculada: preto fixo
   return `<line x1="0" y1="0" x2="0" y2="-35" stroke="${C.roda}" stroke-width="1.6"/><rect x="1" y="-34" width="14" height="10.5" fill="#fff" stroke="${C.borda}" stroke-width="0.8"/>${q}`;
 }
 

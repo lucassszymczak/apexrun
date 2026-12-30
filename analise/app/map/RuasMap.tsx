@@ -1,5 +1,5 @@
 // "RUAS": MapLibre + estilo do OpenFreeMap (gratuito, sem chave), com água, terra e ruas
-// recoloridas pelos tokens (--noite, --superficie, --superficie-2). Carregado só aqui
+// recoloridas pelos tokens (--noite, --superficie, --rua-mapa). Carregado só aqui
 // (import dinâmico). Sem rede ou com erro no estilo, avisa e a tela volta ao "Só trajeto".
 import { useEffect, useMemo, useRef } from 'react';
 import { type Track, coloredRuns, cortaRuns, kmMarks, PALETTE } from '../track';
@@ -13,8 +13,8 @@ export const cssVar = (n: string) => getComputedStyle(document.documentElement).
 export const resolve = (c: string) => (c.startsWith('var(') ? cssVar(c.slice(4, -1)) : c);
 
 // recolore água, terra e ruas do estilo com os tokens (também usado pelo mapa de calor)
-export function recolore(map: any) {
-  const water = cssVar('--noite'), land = cssVar('--superficie'), road = cssVar('--superficie-2');
+export function recolore(map: any, fixo?: { water: string; land: string; road: string }) {
+  const water = fixo ? fixo.water : cssVar('--noite'), land = fixo ? fixo.land : cssVar('--superficie'), road = fixo ? fixo.road : cssVar('--rua-mapa');
   for (const l of map.getStyle().layers || []) {
     const id = String(l.id).toLowerCase();
     try {
@@ -25,6 +25,22 @@ export function recolore(map: any) {
       else if (l.type === 'line' && /road|street|highway|path|track|transport|bridge|tunnel/.test(id)) map.setPaintProperty(l.id, 'line-color', road);
     } catch { /* camada sem a propriedade */ }
   }
+}
+
+// Troca de tema com o mapa aberto: troca o estilo-base, recolore e devolve as camadas do app
+// (refaz). Os marcadores são HTML e já seguem as variáveis do tema sozinhos.
+export const temaAtual = () => (document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
+export function seguirTema(map: any, refaz: () => void): () => void {
+  let tema = temaAtual();
+  const mo = new MutationObserver(() => {
+    const t = temaAtual(); if (t === tema) return; tema = t;
+    try {
+      map.once('style.load', () => { recolore(map); refaz(); });
+      map.setStyle(STYLE[t], { diff: false });
+    } catch { /* mapa já removido */ }
+  });
+  mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  return () => mo.disconnect();
 }
 
 function markerEl(cls: string, text?: string, label?: string) {
@@ -59,7 +75,7 @@ export function RuasMap({ tr, band, bandKey, cursor, onPick, onFail, photos, onP
 
   // cria o mapa uma vez
   useEffect(() => {
-    let dead = false, timer: any, ro: ResizeObserver | null = null;
+    let dead = false, timer: any, ro: ResizeObserver | null = null, paraTema: (() => void) | null = null;
     (async () => {
       let ml: any;
       try {
@@ -88,15 +104,9 @@ export function RuasMap({ tr, band, bandKey, cursor, onPick, onFail, photos, onP
         if (!S.current) return;
         S.current.ready = true; clearTimeout(timer);
         recolore(map);
-        map.addSource('rota', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
-        map.addSource('base', { type: 'geojson', data: { type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: tr.draw.filter((i) => tr.lat[i] != null).map((i) => [tr.lon[i], tr.lat[i]]) } } });
-        map.addLayer({ id: 'base-borda', type: 'line', source: 'base', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': cssVar('--noite'), 'line-width': 8 } });
-        map.addLayer({ id: 'base', type: 'line', source: 'base', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': cssVar('--linha'), 'line-width': 4.5 } });
-        map.addSource('dest', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
-        map.addLayer({ id: 'dest', type: 'line', source: 'dest', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': cssVar('--ciano'), 'line-opacity': 0.45, 'line-width': 14 } });
-        map.addLayer({ id: 'rota-borda', type: 'line', source: 'rota', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': cssVar('--noite'), 'line-width': 8 } });
-        map.addLayer({ id: 'rota', type: 'line', source: 'rota', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': ['get', 'cor'], 'line-width': 4.5 } });
+        camadas(map);
         draw(); drawMarks(); drawPhotos(); drawDest();
+        paraTema = seguirTema(map, () => { camadas(map); draw(); drawDest(); });
         map.on('zoomend', drawMarks);
         map.on('click', (e: any) => {
           // ponto com GPS mais perto do toque (até ~40 px)
@@ -109,8 +119,20 @@ export function RuasMap({ tr, band, bandKey, cursor, onPick, onFail, photos, onP
         box.current?.querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show');
       });
     })();
-    return () => { dead = true; clearTimeout(timer); ro?.disconnect(); if (S.current) { try { S.current.map.remove(); } catch { /* */ } } S.current = null; };
+    return () => { dead = true; clearTimeout(timer); ro?.disconnect(); paraTema?.(); if (S.current) { try { S.current.map.remove(); } catch { /* */ } } S.current = null; };
   }, [tr]);
+
+  // trajeto (apagado e colorido) e trecho em destaque, por cima do estilo-base
+  function camadas(map: any) {
+    map.addSource('rota', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+    map.addSource('base', { type: 'geojson', data: { type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: tr.draw.filter((i) => tr.lat[i] != null).map((i) => [tr.lon[i], tr.lat[i]]) } } });
+    map.addLayer({ id: 'base-borda', type: 'line', source: 'base', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': cssVar('--noite'), 'line-width': 8 } });
+    map.addLayer({ id: 'base', type: 'line', source: 'base', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': cssVar('--linha'), 'line-width': 4.5 } });
+    map.addSource('dest', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+    map.addLayer({ id: 'dest', type: 'line', source: 'dest', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': cssVar('--ciano'), 'line-opacity': 0.45, 'line-width': 14 } });
+    map.addLayer({ id: 'rota-borda', type: 'line', source: 'rota', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': cssVar('--noite'), 'line-width': 8 } });
+    map.addLayer({ id: 'rota', type: 'line', source: 'rota', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': ['get', 'cor'], 'line-width': 4.5 } });
+  }
 
   function draw() {
     const s = S.current; if (!s || !s.ready) return;

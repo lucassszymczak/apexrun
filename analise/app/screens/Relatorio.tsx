@@ -72,7 +72,7 @@ export function Relatorio() {
             {sleepVals.length || restVals.length ? <RCard l="Recuperação" v={sleepVals.length ? dec(E.mean(sleepVals), 1) + ' h' : '—'} d={'sono médio' + (restVals.length ? ' · FC repouso ' + Math.round(E.mean(restVals)) + ' bpm' : '')} /> : null}
           </div>
           <div className="card" style={{ background: 'var(--superficie-2)' }}>
-            <span className="cap" style={{ color: 'var(--ciano)' }}>A lição e a decisão</span>
+            <span className="cap" style={{ color: 'var(--ciano-forte)' }}>A lição e a decisão</span>
             <Rich as="p" className="apoio" html={E.weeklyLesson(wk, a, wkDaily)} />
           </div>
         </Card>

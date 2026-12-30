@@ -2,14 +2,15 @@
 
 :root,
 [data-theme="dark"] {
-  --noite: #0d0f1a;
-  --superficie: #161a26;
-  --superficie-2: #1f2433;
-  --linha: #2a3042;
+  --noite: #07080f;
+  --superficie: #1e2436;
+  --superficie-2: #2b334b;
+  --linha: #3a4360;
   --texto: #f2f2f7;
   --texto-2: #a3a9b8;
-  --texto-3: #80879a;
+  --texto-3: #949bae;
   --magenta: #e8459a;
+  --magenta-texto: #f062ac; /* magenta em texto com menos de 24 px (nunca sobre --superficie-2) */
   --on-magenta: #0d0f1a;
   --ciano: #22d3ee;
   --ciano-forte: #22d3ee; /* controle ativo com texto pequeno (segmentados, chips, links) */
@@ -25,34 +26,41 @@
   --ok: #34d399;
   --atencao: #fbbf24;
   --alerta: #f87171;
-  --painel-mapa: rgba(13, 15, 26, 0.86);
+  --barra-neutra: #465072; /* barras neutras de gráfico */
+  --rua-mapa: #3a4360;     /* ruas do mapa */
+  --painel-mapa: rgba(30, 36, 54, 0.92);
+  --marca-noite: #0d0f1a;  /* fixo: fundo das imagens compartilhadas */
   color-scheme: dark;
 }
 
 [data-theme="light"] {
-  --noite: #f6f7fb;
+  --noite: #e1e5ee;
   --superficie: #ffffff;
   --superficie-2: #eef0f5;
-  --linha: #dadde6;
+  --linha: #bcc3d4;
   --texto: #0d0f1a;
   --texto-2: #4b5263;
-  --texto-3: #6b7182;
+  --texto-3: #5b6173;
   --magenta: #c42a7c;
+  --magenta-texto: #b0226c;
   --on-magenta: #ffffff;
-  --ciano: #0891b2;
-  --ciano-forte: #0e7490; /* 5,4:1 sobre branco · 4,7:1 sobre #EEF0F5 */
-  --on-ciano: #ffffff;    /* 5,4:1 sobre #0E7490 */
+  --ciano: #07829f;
+  --ciano-forte: #0b647d; /* 6,7:1 sobre branco · 5,9:1 sobre #EEF0F5 */
+  --on-ciano: #ffffff;    /* 6,7:1 sobre #0B647D */
   --violeta: #5b3fd0;
   --on-violeta: #ffffff; /* 6,9:1 */
-  --zona-1: #0891b2;
+  --zona-1: #07829f;
   --zona-2: #4c67d6;
   --zona-3: #6d4bd8;
   --zona-4: #9a3dbd;
   --zona-5: #b0226c;
-  --ok: #047857;
-  --atencao: #b45309;
+  --ok: #036249;
+  --atencao: #92400e;
   --alerta: #b91c1c;
+  --barra-neutra: #bcc3d4;
+  --rua-mapa: #bcc3d4;
   --painel-mapa: rgba(246, 247, 251, 0.9);
+  --marca-noite: #0d0f1a;
   color-scheme: light;
 }
 
@@ -80,7 +88,7 @@
   --safe-right: env(safe-area-inset-right, 0px);
   /* faixa sob a barra de status no app instalado: escura nos dois temas, porque o
      texto do relógio/bateria é branco (apple-mobile-web-app-status-bar-style = black-translucent) */
-  --barra-status: #0d0f1a;
+  --barra-status: #07080f;
 }
 
 /* Estilos de texto (tamanho / altura de linha / peso) */

@@ -58,7 +58,7 @@ export function LineChart({ series, reverseY, ...o }: Common & { series: Series[
         onPointerMove={(e) => { const r = (e.currentTarget as SVGSVGElement).getBoundingClientRect(); const x = ((e.clientX - r.left) / r.width) * W; let k = Math.round(((x - PADL) / (W - PADL - PADR)) * (n - 1)); k = Math.max(0, Math.min(n - 1, isFinite(k) ? k : 0)); setI(k); }}
         onPointerLeave={() => setI(null)}>
         {sc.ticks.map((t) => <g key={t}><line className="grid" x1={PADL} x2={W - PADR} y1={Y(t)} y2={Y(t)} /><text x={PADL - 6} y={Y(t) + 4} textAnchor="end">{fmt(t)}</text></g>)}
-        {o.target ? <g><line x1={PADL} x2={W - PADR} y1={Y(o.target.y)} y2={Y(o.target.y)} stroke="var(--magenta)" strokeDasharray="4 4" /><text x={W - PADR} y={Y(o.target.y) - 4} textAnchor="end" style={{ fill: 'var(--magenta)' }}>{o.target.label}</text></g> : null}
+        {o.target ? <g><line x1={PADL} x2={W - PADR} y1={Y(o.target.y)} y2={Y(o.target.y)} stroke="var(--magenta)" strokeDasharray="4 4" /><text x={W - PADR} y={Y(o.target.y) - 4} textAnchor="end" style={{ fill: 'var(--magenta-texto)' }}>{o.target.label}</text></g> : null}
         {series.map((s, si) => {
           const col = s.color || SERIES_COLORS[si % SERIES_COLORS.length];
           const d = s.points.map((p, k) => (k ? 'L' : 'M') + X(k).toFixed(1) + ' ' + Y(p.y).toFixed(1)).join(' ');

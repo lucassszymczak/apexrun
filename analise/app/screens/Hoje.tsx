@@ -133,7 +133,7 @@ export function Hoje() {
     <Card as="a" href={href('mais', 'maratona')} style={{ color: 'var(--texto)', textDecoration: 'none' }} aria-label={'Abrir ' + (race.name || 'o ciclo de prova')}>
       <div className="row between" style={{ alignItems: 'baseline' }}>
         <h2 className="lead">{noEmoji(race.name || 'Prova')}</h2>
-        {blk ? <span className="tn" style={{ color: 'var(--magenta)', fontWeight: 500, fontSize: 15 }}>{blk.days >= 0 ? 'faltam ' + blk.days + ' dias' : 'prova há ' + (-blk.days) + ' dias'}</span> : null}
+        {blk ? <span className="tn" style={{ color: 'var(--magenta-texto)', fontWeight: 500, fontSize: 15 }}>{blk.days >= 0 ? 'faltam ' + blk.days + ' dias' : 'prova há ' + (-blk.days) + ' dias'}</span> : null}
       </div>
       {phase ? <div className="phases" role="img" aria-label={`Fase ${phase.idx + 1} de 4: ${phase.name}`}>{[0, 1, 2, 3].map((k) => <i key={k} className={k === phase.idx ? 'on' : k < phase.idx ? 'done' : ''} />)}</div> : null}
       <span className="apoio muted">{phase ? phase.name + ' · ' : ''}{blk ? 'semana ' + blk.cur + ' de ' + blk.N : ''}</span>

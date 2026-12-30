@@ -112,7 +112,7 @@ export function Treinos() {
             <span className="apoio muted tn">{g.ws.length} treino{g.ws.length > 1 ? 's' : ''} · {km(g.km)} km · {dur(g.sec)}</span>
           </div>
           {yearOpen[g.key] ? <p className="apoio muted tn" style={{ padding: '0 4px 8px' }}>{g.key.slice(0, 4)}: {yearAgg[g.key.slice(0, 4)].n} treino{yearAgg[g.key.slice(0, 4)].n > 1 ? 's' : ''} · {dec(yearAgg[g.key.slice(0, 4)].km, 1)} km no ano</p> : null}
-          <Card style={{ paddingTop: 4, paddingBottom: 4 }}>
+          <Card style={{ paddingTop: 3, paddingBottom: 3 }}>
             <div className="list">
               {g.ws.map((w) => {
                 const nums = threeNumbers(w, a);

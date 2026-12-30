@@ -80,7 +80,7 @@ export function Recuperacao() {
         <div className="col">{trend('HRV (SDNN)', 'hrv', 'var(--magenta)', (x) => String(Math.round(x)))}{trend('VO₂máx', 'vo2', 'var(--ok)', (x) => dec(x, 1))}</div>
       </div>
       <h2 className="section-title">Diário</h2>
-      <Card style={{ padding: 0 }}>
+      <Card style={{ padding: 0, border: 0, outline: '1px solid var(--linha)', outlineOffset: -1 }}>
         <div className="tbl-wrap"><table>
           <thead><tr><th scope="col">Data</th><th scope="col" className="n">Sono</th><th scope="col" className="n">FC rep</th><th scope="col" className="n">HRV</th><th scope="col" className="n">VO₂</th><th scope="col">Ânimo / nota</th><th scope="col"><span className="sr-only">Ações</span></th></tr></thead>
           <tbody>{daily.slice().reverse().map((e: any) => (

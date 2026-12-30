@@ -49,7 +49,7 @@ export function Ring({ value, tone, label, size = 92, stroke = 8, lg }: { value:
   return (
     <div className={'ring' + (lg ? ' lg' : '')} style={lg ? undefined : { width: size, height: size }}>
       <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} role="img" aria-label={`${label} ${value} de 100`}>
-        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--superficie-2)" strokeWidth={stroke} />
+        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--barra-neutra)" strokeWidth={stroke} />
         <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke={col} strokeWidth={stroke} strokeLinecap="round"
           strokeDasharray={`${c * p} ${c}`} transform={`rotate(-90 ${size / 2} ${size / 2})`} />
       </svg>

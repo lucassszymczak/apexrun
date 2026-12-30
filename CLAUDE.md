@@ -89,32 +89,52 @@ O tema escuro é o padrão. Use sempre a variável CSS (`var(--magenta)`), nunca
 
 | Token | Escuro | Claro | Uso |
 |---|---|---|---|
-| `--noite` | #0D0F1A | #F6F7FB | Fundo da página e do mapa-base |
-| `--superficie` | #161A26 | #FFFFFF | Cards, gaveta, painel lateral |
-| `--superficie-2` | #1F2433 | #EEF0F5 | Campos, chips, linhas, ruas do mapa |
-| `--linha` | #2A3042 | #DADDE6 | Bordas e divisórias |
+| `--noite` | #07080F | #E1E5EE | Fundo da página e do mapa-base |
+| `--superficie` | #1E2436 | #FFFFFF | Cards, gaveta, painel lateral |
+| `--superficie-2` | #2B334B | #EEF0F5 | Campos, chips, linhas, blocos dentro de card |
+| `--linha` | #3A4360 | #BCC3D4 | Bordas e divisórias |
 | `--texto` | #F2F2F7 | #0D0F1A | Texto principal |
 | `--texto-2` | #A3A9B8 | #4B5263 | Texto de apoio |
-| `--texto-3` | #80879A | #6B7182 | Legendas e unidades (nunca sobre `--superficie-2`) |
-| `--magenta` | #E8459A | #C42A7C | Ação principal (uma por tela), aba ativa, número em destaque |
+| `--texto-3` | #949BAE | #5B6173 | Legendas e unidades |
+| `--magenta` | #E8459A | #C42A7C | Ação principal (uma por tela), preenchimentos e número em destaque de 24 px ou mais |
+| `--magenta-texto` | #F062AC | #B0226C | Texto e número magenta com menos de 24 px (aba ativa, "faltam N dias", links magenta); nunca sobre `--superficie-2` |
 | `--on-magenta` | #0D0F1A | #FFFFFF | Texto e ícone sobre magenta |
-| `--ciano` | #22D3EE | #0891B2 | Seleção, controles grandes e ícones (play, ponto do replay), traços, foco |
-| `--ciano-forte` | #22D3EE | #0E7490 | Controle ativo com texto pequeno: segmentado, chip, link, botão secundário |
+| `--ciano` | #22D3EE | #07829F | Seleção, controles grandes e ícones (play, ponto do replay), traços, foco |
+| `--ciano-forte` | #22D3EE | #0B647D | Controle ativo com texto pequeno: segmentado, chip, link, botão secundário |
 | `--on-ciano` | #0D0F1A | #FFFFFF | Texto e ícone sobre `--ciano-forte` |
 | `--violeta` | #5B3FD0 | #5B3FD0 | Pico do símbolo e selo "Recorde pessoal" (o pico é o seu melhor) |
 | `--on-violeta` | #F2F2F7 | #FFFFFF | Texto e ícone sobre violeta (6,1:1 e 6,9:1) |
-| `--zona-1` | #A5F3FC | #0891B2 | FC Z1 |
+| `--zona-1` | #A5F3FC | #07829F | FC Z1 |
 | `--zona-2` | #22D3EE | #4C67D6 | FC Z2 |
 | `--zona-3` | #8B7CF6 | #6D4BD8 | FC Z3 |
 | `--zona-4` | #C24FC8 | #9A3DBD | FC Z4 |
 | `--zona-5` | #E0337F | #B0226C | FC Z5 |
-| `--ok` | #34D399 | #047857 | Estado bom |
-| `--atencao` | #FBBF24 | #B45309 | Cautela |
+| `--ok` | #34D399 | #036249 | Estado bom |
+| `--atencao` | #FBBF24 | #92400E | Cautela |
 | `--alerta` | #F87171 | #B91C1C | Risco |
+| `--barra-neutra` | #465072 | #BCC3D4 | Barras neutras de gráfico (trilhos, fundo de barra, fases, anel) |
+| `--rua-mapa` | #3A4360 | #BCC3D4 | Ruas do mapa |
+| `--painel-mapa` | rgba(30,36,54,0.92) | rgba(246,247,251,0.9) | Painéis e botões sobre o mapa |
+| `--marca-noite` | #0D0F1A | #0D0F1A | Fixo: fundo das imagens compartilhadas |
 
-Contrastes do tema claro: `#0E7490` sobre branco 5,4:1 e sobre `#EEF0F5` 4,7:1; branco sobre `#0E7490` 5,4:1. No escuro, `#0D0F1A` sobre `#22D3EE` 10,6:1. O `--ciano` claro (`#0891B2`) não passa de 4,5:1 com texto pequeno: por isso existe o `--ciano-forte`.
+Paleta de superfícies (29/12/2026): card contra fundo 1,30:1 no escuro e 1,26:1 no claro. Todos os textos (`--texto`, `--texto-2`, `--texto-3`) passam de 4,5:1 sobre `--noite`, `--superficie` e `--superficie-2`; `--ciano-forte`, `--ok`, `--atencao` e `--alerta` também. `--magenta-texto` passa de 4,5:1 sobre `--noite` e `--superficie`. `--ciano` e as zonas passam de 3:1 sobre fundo e card. No claro, `#0B647D` sobre branco 6,7:1, sobre `#EEF0F5` 5,9:1 e branco sobre ele 6,7:1. O `--ciano` claro (`#07829F`) não chega a 4,5:1 com texto pequeno sobre `--superficie-2`: por isso existe o `--ciano-forte`. `tests/contraste.test.ts` confere tudo isso direto no `tokens.css`.
 
-`design/tokens.css` já traz tudo isso pronto, nos dois temas (`[data-theme="dark"]` e `[data-theme="light"]`). Na Fase 2, acrescente `--on-violeta` aos dois temas.
+`design/tokens.css` já traz tudo isso pronto, nos dois temas (`[data-theme="dark"]` e `[data-theme="light"]`).
+
+As telas de `design/telas*/` valem para layout, tamanhos e textos. As cores vêm sempre do `tokens.css`: onde a tela de design e o `tokens.css` divergirem, vale o `tokens.css`.
+
+### Regras de uso das cores
+
+1. **Magenta em texto:** texto e número magenta com menos de 24 px usam `--magenta-texto`. De 24 px para cima, e em todo preenchimento, `--magenta`. Nunca `--magenta-texto` sobre `--superficie-2` (onde o card é `--superficie-2`, como no painel do Treino, a linha em magenta ganha fundo `--superficie`).
+2. **Marca fixa:** tudo que é desenhado em imagem ou canvas para compartilhar (Stories, Feed, plano de prova, retrospectiva e vídeo) usa `--marca-noite` e os tons de antes da troca de paleta, fixos em `share/card.ts` (`MARCA_FIXA`) e `share/video-treino.ts` (`VIDEO_FIXO`), cada um com comentário. Os PNGs não mudam com a paleta do app.
+3. **Mapa:** água em `--noite`, terra em `--superficie` e ruas em `--rua-mapa` (o "Só trajeto" não tem ruas: fundo `--noite`). O MapLibre recebe as cores por JavaScript (`recolore`); ao trocar o tema com o mapa aberto, `seguirTema` refaz o estilo, as ruas e o trajeto na hora.
+4. **Painéis sobre o mapa:** fundo `--painel-mapa` e borda `--linha`. É a única transparência permitida.
+5. **Barras neutras de gráfico:** `--barra-neutra`. A barra em destaque continua `--ciano`; as de outras cores ficam como estão.
+6. **Todo card com borda:** card em `--superficie` tem 1 px em `--linha`, descontado do espaço interno (o tamanho não muda).
+7. **Superfície dentro de superfície:** bloco interno de um card usa `--superficie-2`, nunca `--noite`. `--superficie` direto dentro de `--superficie` só com borda.
+8. **Fundos tingidos** (verde, âmbar ou vermelho a 10% a 16%) só dentro de cards, nunca direto sobre o fundo da página.
+9. **Foco:** anel em `--ciano`, 2 px, afastado 2 px.
+10. **Violeta:** cor da marca; sempre com a palavra ao lado. Não muda.
 
 ### Tipografia
 
@@ -141,7 +161,7 @@ Contrastes do tema claro: `#0E7490` sobre branco 5,4:1 e sobre `#EEF0F5` 4,7:1; 
   - 16: cards grandes e cards de compartilhamento
   - 22: topo da gaveta do mapa
   - 999: seletores segmentados
-- Superfícies se separam por tom e por `--linha`, sem sombra. A única transparência permitida é a dos painéis sobre o mapa: `rgba(13,15,26,0.86)` + borda `--linha`.
+- Superfícies se separam por tom e por `--linha`, sem sombra. A única transparência permitida é a dos painéis sobre o mapa: `--painel-mapa` + borda `--linha`.
 
 ### Ícones
 
@@ -155,7 +175,7 @@ Contrastes do tema claro: `#0E7490` sobre branco 5,4:1 e sobre `#EEF0F5` 4,7:1; 
 - **Seletor segmentado** (Ruas / Só trajeto, Stories / Feed, Corrida / Bike): trilho `--superficie` com borda `--linha` e raio 999. A opção ativa fica em `--ciano-forte` com texto `--on-ciano`. Quando é escolha única, é `role="radiogroup"` com `aria-checked`.
 - **Chip de filtro** (cor do trajeto, tipo de treino): raio 999 ou 8. Ativo = fundo `--texto` e texto `--noite`, ou borda e texto `--ciano-forte` sobre `--superficie-2` (inativo: borda `--linha` sobre `--superficie`). Alvo de toque de 44 px mesmo quando o desenho é menor.
 - **Filtros da lista de Treinos:** três grupos que não se confundem. Primeiro, a busca com o botão de período ao lado (menu: Tudo, 30 dias, 90 dias, 12 meses). Depois, a modalidade em seletor segmentado. Por último, o rótulo "Tipo de treino" e uma linha única de chips com rolagem horizontal. Sem card em volta; 14 a 16 px entre os grupos e 6 a 8 px dentro deles.
-- **Card:** `--superficie`, raio 12 a 16, padding 16 a 20, sem sombra.
+- **Card:** `--superficie`, borda 1 px `--linha`, raio 12 a 16, padding 16 a 20 (contando a borda), sem sombra.
 - **Gaveta do Treino (celular):** 3 alturas (recolhida, média e expandida), arrastável, com puxador de 36×4 em `--linha`. No computador, vira um painel fixo de 380 a 440 px à direita.
 - **Folha do KPI:** abre ao tocar em qualquer número. Mostra nome, o que significa (1 linha), seu valor e faixa, confiança e "Ver no Livro de fórmulas".
 - **Legenda de zonas:** sempre os 5 tons + os rótulos Z1 e Z5 (ou "lento/rápido", "descida/subida", "a favor/contra"). A cor nunca aparece sozinha.
@@ -199,7 +219,7 @@ Contrastes do tema claro: `#0E7490` sobre branco 5,4:1 e sobre `#EEF0F5` 4,7:1; 
 - **Passagens:** 3 cards (Meia, km 30, Chegada); a chegada em `--magenta`.
 - **Blocos de 5 km:** sanfona com `<button aria-expanded>` e chevron `--ciano`. O km em subida tem o pace em `--atencao`, e a inclinação aparece escrita ao lado.
 - **Imagem 9:16 do plano** (1080×1920):
-  - fundo `--noite`;
+  - fundo `--marca-noite`;
   - os 34% de cima ficam livres (relógio da tela de bloqueio) e os 12% de baixo também (botões do iPhone);
   - tabela de blocos com números grandes;
   - símbolo e nome da marca no pé.
@@ -255,7 +275,7 @@ Contrastes do tema claro: `#0E7490` sobre branco 5,4:1 e sobre `#EEF0F5` 4,7:1; 
   - linhas com ícone num círculo de 32 px: losango violeta (seu melhor), check `--ok` (semana consistente), seta `--ciano` (equipamento);
   - só entram as mudanças reais.
 - **Retrospectiva:** blocos com rótulo em caixa alta pequena e título-conclusão. Os gráficos seguem as regras de sempre (barras do zero, destaque em `--ciano`).
-- **Stories da retrospectiva:** cards 9:16 em `--noite`, com um número grande por card e a marca no pé. Nenhum mapa.
+- **Stories da retrospectiva:** cards 9:16 em `--marca-noite`, com um número grande por card e a marca no pé. Nenhum mapa.
 
 ## Área segura do iPhone
 
@@ -266,9 +286,9 @@ Contrastes do tema claro: `#0E7490` sobre branco 5,4:1 e sobre `#EEF0F5` 4,7:1; 
 - **Folhas e modais:** `--safe-bottom` embaixo, e a altura máxima desconta `--safe-top`.
 - **Paisagem:** `padding-left/right` com `--safe-left` e `--safe-right`.
 - **Barra de status:**
-  - `apple-mobile-web-app-status-bar-style` = `black-translucent`: o app instalado desenha por baixo da barra, com texto branco. Por isso, no app instalado, a faixa sob a barra usa `--barra-status` (`#0D0F1A`) nos dois temas.
+  - `apple-mobile-web-app-status-bar-style` = `black-translucent`: o app instalado desenha por baixo da barra, com texto branco. Por isso, no app instalado, a faixa sob a barra usa `--barra-status` (`#07080F`) nos dois temas.
   - O mapa escuro do Treino fica sem a faixa.
-  - `theme-color` tem duas metas com `media`: escuro `#0D0F1A` e claro `#F6F7FB`. O JS (`app/theme.ts`) troca as duas quando o tema é escolhido à mão.
+  - `theme-color` tem duas metas com `media`: escuro `#07080F` e claro `#E1E5EE`. O manifest não muda. O JS (`app/theme.ts`) troca as duas quando o tema é escolhido à mão.
 
 ## Acessibilidade
 
