@@ -112,7 +112,7 @@ export function setTemaPref(p: TemaPref) {
   // a chave antiga só recebe os valores que a página antiga entende
   if (p === 'claro') gravar(LEGADO, 'light'); else if (p === 'escuro') gravar(LEGADO, 'dark'); else if (p === 'celular') gravar(LEGADO, 'auto');
   const t = temaResolvido(p);
-  troca(t, true);
+  troca(t, false); // escolha à mão: troca na hora (a passagem de 300 ms é da troca automática pelo sol)
   pintaBarra(t, p);
 }
 

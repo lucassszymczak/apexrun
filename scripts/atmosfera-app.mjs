@@ -20,7 +20,7 @@ const { chromium } = require('playwright');
 const out = resolve(process.argv[2] || 'atmosfera'); mkdirSync(out, { recursive: true });
 const payload = readFileSync(resolve(root, 'analise/golden/sintetico.state.json'), 'utf8');
 const PORT = +(process.env.PORTA || 5198);
-const ROTAS = process.env.ROTAS ? process.env.ROTAS.split(',') : ['hoje', 'mais/config'];
+const ROTAS = process.env.ROTAS ? process.env.ROTAS.split(',') : ['hoje', 'treinos', 'progresso', 'treino/syn22', 'treino/synBike2', 'mais/config'];
 const TAMS = { pequeno: { width: 360, height: 780 }, celular: { width: 390, height: 844 }, computador: { width: 1440, height: 900 } };
 const tams = (process.env.TAMANHOS || 'pequeno,celular,computador').split(',');
 
@@ -45,7 +45,7 @@ function checa() {
   const nav = document.querySelector('.bottomnav');
   const navTop = nav && vis(nav) ? nav.getBoundingClientRect().top : innerHeight;
   // fim da rolagem: o último conteúdo tem de terminar acima da barra
-  const main = document.querySelector('.main');
+  const main = document.querySelector('.tv') ? null : document.querySelector('.main'); // Treino: a gaveta rola por dentro
   let ultimo = 0;
   if (main) for (const el of main.querySelectorAll('*')) { if (!vis(el) || getComputedStyle(el).position === 'fixed') continue; const r = el.getBoundingClientRect(); if (r.bottom > ultimo) ultimo = r.bottom; }
   const vaza = document.documentElement.scrollWidth > innerWidth + 1;
@@ -53,7 +53,7 @@ function checa() {
   const blur = [...document.querySelectorAll('body *')].filter((el) => { const f = getComputedStyle(el).backdropFilter || getComputedStyle(el).webkitBackdropFilter; return f && f !== 'none' && vis(el) && emTela(el); }).length
     + (getComputedStyle(document.querySelector('.app') || document.body, '::before').backdropFilter !== 'none' && parseFloat(getComputedStyle(document.querySelector('.app') || document.body, '::before').height) > 0 ? 1 : 0);
   const blurTotal = [...document.querySelectorAll('body *')].filter((el) => { const f = getComputedStyle(el).backdropFilter; return f && f !== 'none'; }).length;
-  const textura = getComputedStyle(document.body, '::before').backgroundImage;
+  const bb = getComputedStyle(document.body, '::before'); const textura = bb.display === 'none' ? 'none' : bb.backgroundImage;
   return { herois, navTop, ultimo, vaza, blur, blurTotal, textura };
 }
 
@@ -97,7 +97,21 @@ try {
       const c2 = await page.evaluate(checa);
       ok(`${r}: nada atrás da barra inferior no fim da rolagem`, c2.ultimo <= c2.navTop + 0.5, Math.round(c2.ultimo) + ' ≤ ' + Math.round(c2.navTop));
       ok(`${r}: até 6 desfoques visíveis (fim)`, c2.blur <= 6, c2.blur);
-      ok(`${r}: textura do tema`, new RegExp(tema === 'escuro' ? 'escuro' : 'claro').test(c2.textura), c2.textura.slice(0, 60));
+      if (/^treino\//.test(r) && dev !== 'computador') {
+        // gaveta: média e expandida, e o meio da rolagem dela
+        const h = page.locator('.tv-handle');
+        await h.click(); await page.waitForTimeout(350); await page.screenshot({ path: resolve(out, nome + '-3.png') });
+        await h.click(); await page.waitForTimeout(350);
+        await page.evaluate(() => { const el = document.querySelector('.tv-panel-in'); el.scrollTop = el.scrollHeight * 0.35; });
+        await page.waitForTimeout(200); await page.screenshot({ path: resolve(out, nome + '-4.png') });
+        await page.evaluate(() => { const el = document.querySelector('.tv-panel-in'); el.scrollTop = el.scrollHeight * 0.7; });
+        await page.waitForTimeout(200); await page.screenshot({ path: resolve(out, nome + '-5.png') });
+        const cb = await page.evaluate(checa);
+        ok(`${r}: até 6 desfoques visíveis (gaveta aberta)`, cb.blur <= 6, cb.blur);
+        await h.click(); await page.waitForTimeout(300);
+      }
+      if (/^treino\//.test(r)) ok(`${r}: o mapa é o fundo (sem textura)`, c2.textura === 'none', c2.textura.slice(0, 60));
+      else ok(`${r}: textura do tema`, new RegExp(tema === 'escuro' ? 'escuro' : 'claro').test(c2.textura), c2.textura.slice(0, 60));
     }
     // Reduzir transparência (critério 11)
     if (dev === 'celular') {

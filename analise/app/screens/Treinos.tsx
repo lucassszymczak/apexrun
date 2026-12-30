@@ -7,7 +7,7 @@ import * as E from '../../engine.mjs';
 import { useApex } from '../store';
 import { href } from '../route';
 import { PageHead } from '../Shell';
-import { Card, Empty, IC } from '../ui';
+import { Card, Empty, IC, Heroi } from '../ui';
 import { privacyOf, privacyLabel } from '../privacy';
 import { PrivacyIcon } from './Privacidade';
 import { garminLocal, haQuantoSync, useGarminSync } from '../garmin-sync';
@@ -69,6 +69,14 @@ export function Treinos() {
   const yearOpen: Record<string, boolean> = {}; const seenY: Record<string, boolean> = {};
   groups.forEach((g) => { const y = g.key.slice(0, 4); if (!seenY[y]) { seenY[y] = true; yearOpen[g.key] = true; } });
 
+  // Atmosfera: número principal = km do mês atual (o mesmo total que o cabeçalho do mês já mostra)
+  const hoje = new Date();
+  const mesAtual = hoje.getFullYear() + '-' + String(hoje.getMonth() + 1).padStart(2, '0');
+  const gMes = groups.find((g) => g.key === mesAtual);
+  const nomeMes = monthYear(mesAtual + '-01').split(' ')[0];
+  const heroi = gMes ? <Heroi rotulo={nomeMes} valor={km(gMes.km)} unidade="km"
+    frase={gMes.ws.length + ' treino' + (gMes.ws.length > 1 ? 's' : '') + ' · ' + dur(gMes.sec)} /> : null;
+
   useGarminSync();
   const gl = garminLocal();
   const gSync = gl.status && gl.status.conectado ? haQuantoSync(gl.lastRun) : null;
@@ -80,7 +88,8 @@ export function Treinos() {
   ) : 'Importe pelo +';
 
   return (<>
-    <PageHead title="Treinos" sub={sub} />
+    <PageHead heroi={!!heroi} title="Treinos" sub={sub} />
+    {heroi}
     {!st.workouts.length ? (
       <Card><Empty icon={<IconRoute size={32} stroke={1.75} />}><b>Nenhum treino ainda.</b><br />Importe um ou vários .FIT do relógio, ou registre à mão.</Empty>
         <a className="btn" href={href('importar')}><IconPlus size={18} stroke={2} aria-hidden="true" />Importar treino</a></Card>
@@ -112,7 +121,7 @@ export function Treinos() {
             <span className="apoio muted tn">{g.ws.length} treino{g.ws.length > 1 ? 's' : ''} · {km(g.km)} km · {dur(g.sec)}</span>
           </div>
           {yearOpen[g.key] ? <p className="apoio muted tn" style={{ padding: '0 4px 8px' }}>{g.key.slice(0, 4)}: {yearAgg[g.key.slice(0, 4)].n} treino{yearAgg[g.key.slice(0, 4)].n > 1 ? 's' : ''} · {dec(yearAgg[g.key.slice(0, 4)].km, 1)} km no ano</p> : null}
-          <Card style={{ paddingTop: 3, paddingBottom: 3 }}>
+          <Card style={{ paddingTop: 8, paddingBottom: 8 }}>
             <div className="list">
               {g.ws.map((w) => {
                 const nums = threeNumbers(w, a);

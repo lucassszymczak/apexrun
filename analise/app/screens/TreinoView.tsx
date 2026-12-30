@@ -8,7 +8,7 @@ import { IconChevronLeft, IconDotsVertical, IconPencil, IconTrash, IconPlayerPla
 import * as E from '../../engine.mjs';
 import { useApex, toast, getState, commit } from '../store';
 import { href, go } from '../route';
-import { Card, Kpi, Sheet, Seg, Empty, IC } from '../ui';
+import { Card, Kpi, Sheet, Seg, Empty, IC, Heroi } from '../ui';
 import { dec, signed, pace, dayMon, workoutTitle, noEmoji, dur as hShort } from '../fmt';
 import { deleteWorkout, reimportFit, setWorkoutPrivacy } from '../actions';
 import { getTrack, onTrackChange } from '../db';
@@ -67,6 +67,8 @@ export function Treino({ id }: { id: string }) {
   const fp = useMemo(paramsFantasma, [id]);
   const [t, setT] = useState(() => fp.v0 || 0);
   const [playing, setPlaying] = useState(false);
+  // outro treino na mesma tela: a gaveta volta ao topo
+  useEffect(() => { const el = drawer.current?.querySelector('.tv-panel-in'); if (el) el.scrollTop = 0; }, [id]);
   // o tema conforme o sol não troca no meio do replay (theme.ts espera parar)
   useEffect(() => { const h = document.documentElement; if (playing) h.dataset.replay = 'on'; else delete h.dataset.replay; return () => { delete h.dataset.replay; }; }, [playing]);
   const [replayAtivo, setReplayAtivo] = useState(false); // o play foi apertado (o mapa se preenche)
@@ -220,14 +222,20 @@ export function Treino({ id }: { id: string }) {
 
   // ---------------- números do topo da gaveta ----------------
   const kmNow = cursor != null && tr && tr.dist[cursor] != null ? (tr.dist[cursor]! / 1000) : null;
-  const nums = (
+  // Atmosfera: o número principal do Treino é a distância (72 px), na gaveta, sobre o mapa;
+  // sem distância, a duração. Embaixo, três números de 28 px (mesmos valores de antes).
+  const temDist = !!(w.distKm > 0);
+  const nums = (<>
+    <Heroi className="tv-heroi" rotulo={temDist ? 'Distância' : 'Duração'} doc={temDist ? 'gap' : 'trimp'}
+      valor={temDist ? dec(w.distKm, 2) : hShort(w.durationSec)} unidade={temDist ? 'km' : undefined}
+      frase={temDist && w.gainM ? 'D+ ' + Math.round(w.gainM) + ' m' : undefined} />
     <div className="tv-nums">
-      <Kpi doc="gap" value={dec(w.distKm, 2) + ' km'} className="block" label="Distância"><span className="tv-n">{w.distKm ? dec(w.distKm, 2) : '—'}</span><span className="tv-l">km{w.gainM ? ' · D+ ' + Math.round(w.gainM) + ' m' : ''}</span></Kpi>
-      {bk ? <Kpi doc="trimp" value={E.kmH(w) != null ? dec(E.kmH(w), 1) + ' km/h' : hShort(w.durationSec)} className="block" label="Velocidade"><span className="tv-n" style={{ color: 'var(--magenta-texto)' }}>{E.kmH(w) != null ? dec(E.kmH(w), 1) : hShort(w.durationSec)}</span><span className="tv-l">{E.kmH(w) != null ? 'km/h · ' + hShort(w.durationSec) : 'tempo'}</span></Kpi>
-        : <Kpi doc="gap" value={w.distKm ? pace(w.durationSec / w.distKm) + '/km' : '—'} band={g0 && g0.gapPace ? 'GAP ' + pace(g0.gapPace) + '/km' : undefined} conf={g0 ? g0.confidence : null} className="block" label="Pace"><span className="tv-n" style={{ color: 'var(--magenta-texto)' }}>{w.distKm ? pace(w.durationSec / w.distKm) : '—'}</span><span className="tv-l">/km{g0 && g0.gapPace ? ' · GAP ' + pace(g0.gapPace) : ''}</span></Kpi>}
+      {bk ? (E.kmH(w) != null ? <Kpi doc="trimp" value={dec(E.kmH(w), 1) + ' km/h'} className="block" label="Velocidade"><span className="tv-n">{dec(E.kmH(w), 1)}</span><span className="tv-l">km/h</span></Kpi> : null)
+        : <Kpi doc="gap" value={w.distKm ? pace(w.durationSec / w.distKm) + '/km' : '—'} band={g0 && g0.gapPace ? 'GAP ' + pace(g0.gapPace) + '/km' : undefined} conf={g0 ? g0.confidence : null} className="block" label="Pace"><span className="tv-n">{w.distKm ? pace(w.durationSec / w.distKm) : '—'}</span><span className="tv-l">/km{g0 && g0.gapPace ? ' · GAP ' + pace(g0.gapPace) : ''}</span></Kpi>}
+      {temDist ? <Kpi doc="trimp" value={hShort(w.durationSec)} className="block" label="Tempo"><span className="tv-n">{hShort(w.durationSec)}</span><span className="tv-l">tempo</span></Kpi> : null}
       <Kpi doc="trimp" value={(w.hrAvg || '—') + ' bpm'} className="block" label="FC média"><span className="tv-n">{w.hrAvg || '—'}</span><span className="tv-l">bpm{w.hrMax ? ' · pico ' + w.hrMax : ''}</span></Kpi>
     </div>
-  );
+  </>);
   const deriva = dc != null ? (
     <Kpi doc="decoupling" value={signed(dc, 1) + '%'} className="block tv-chip" label="Deriva">
       <span><b style={{ color: dc < 5 ? 'var(--ok)' : dc <= 8 ? 'var(--atencao)' : 'var(--alerta)', fontWeight: 500 }}>Deriva {signed(dc, 1)}%</b> · {dc < 5 ? 'base sólida até o fim' : dc <= 8 ? 'limítrofe' : 'alta — revise combustível, calor e pacing'}</span>
@@ -349,11 +357,11 @@ export function Treino({ id }: { id: string }) {
   // conteúdo da gaveta / painel
   const panel = (<>
     <div className="tv-actions only-desk">{share}<button type="button" className="iconbtn bordered" aria-label={'Privacidade deste treino: ' + privacyLabel(priv)} onClick={() => setPrivOpen(true)}><PrivacyIcon p={priv} /></button><button type="button" className="iconbtn bordered plain" aria-label="Mais opções do treino" aria-haspopup="dialog" onClick={() => setMenu(true)}><IconDotsVertical size={20} stroke={1.75} /></button></div>
+    {nums}
     {legend}
     {replay}
     {vistaUi ? <div className="only-mob">{vistaUi}</div> : null}
     {fantasmaUi ? <div className="only-mob">{fantasmaUi}</div> : null}
-    {nums}
     {climaP}
     {deriva}
     {derivaIni}

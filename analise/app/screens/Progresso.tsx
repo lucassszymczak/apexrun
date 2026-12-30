@@ -12,7 +12,7 @@ import { useConsistencia } from './Consistencia';
 import { useApex } from '../store';
 import { href } from '../route';
 import { PageHead } from '../Shell';
-import { Card, CardH, Kpi, Empty, IC } from '../ui';
+import { Card, CardH, Kpi, Empty, IC, Heroi } from '../ui';
 import { dec, signed, km, dur, pace, dayMon, workoutTitle, noEmoji, recoveryPt, typeName } from '../fmt';
 import { SysDetail, SYS } from './ProgressoSys';
 import { EsforcosProgresso, CurvaSubida } from './Leitura';
@@ -65,7 +65,7 @@ function Recordes({ runs, todasCorridas, recorte }: { runs: any[]; todasCorridas
         const diff = recorte && best && best.id !== x.id && best.val !== '—';
         const body = <><div className="grow stack" style={{ gap: 0 }}><b style={{ fontWeight: 500 }}>{x.lab}</b><span className="s">{x.sub}</span>
           {diff ? <span className="s">seu melhor: <b className="tn" style={{ fontWeight: 500 }}>{best.val}</b>{ano(best.id) ? ' em ' + ano(best.id) : ''}</span> : null}</div>
-          <span className="val" style={{ fontSize: 17 }}>{x.val}</span></>;
+          <span className="val">{x.val}</span></>;
         return x.id ? <a key={x.lab} className="item-row" href={href('treino', x.id)}>{body}</a> : <div key={x.lab} className="item-row">{body}</div>;
       })}
     </div>
@@ -137,16 +137,27 @@ export function Progresso({ sys }: { sys: string | null }) {
       band: c.recov ? (c.recov.score >= 75 ? 'g' : c.recov.score >= 55 ? 'w' : 'c') : 'n', spark: c.dailyArr.filter((d: any) => d.restingHR != null).map((d: any) => -d.restingHR) },
   ];
 
+  // Atmosfera: número principal = economia de corrida no bloco (c.efDelta); sem ele, a forma (TSB); sem os dois, nenhum.
+  const ed = c.efDelta;
+  const heroi = ed != null
+    ? <Heroi rotulo="Economia de corrida no bloco" valor={signed(ed, 0) + '%'} doc="efficiency"
+        tone={ed > 2 ? 'ok' : ed < -2 ? 'atencao' : undefined}
+        estado={ed > 2 ? 'Mesmo ritmo, menos esforço' : ed < -2 ? 'Mais esforço no mesmo ritmo' : 'Economia estável'} />
+    : c.tsb != null
+      ? <Heroi rotulo="Forma (TSB)" valor={signed(Math.round(c.tsb), 0)} doc="form" estado={E.tsbState(c.tsb)} />
+      : null;
+
   const f = focoAtual(runs, a, ws);
   const timeline = ws.slice().sort((x: any, y: any) => (x.date < y.date ? 1 : -1)).slice(0, 6);
 
   return (<>
-    <PageHead title="Progresso" sub="Para onde a sua forma está indo" right={<PeriodoSel />} />
+    <PageHead heroi={!!heroi} title="Progresso" sub="Para onde a sua forma está indo" right={<PeriodoSel />} />
     {a.alert ? <Card className="alert" role="alert"><IconAlertTriangle size={20} stroke={1.75} color="var(--alerta)" aria-hidden="true" /><span className="apoio">{noEmoji(a.alert)}</span></Card> : null}
+    {heroi}
     <div className="cols">
       <Card>
         <CardH icon={<IconUser {...IC} />} title="Seu perfil" />
-        <div className="row wrap" style={{ gap: 6 }}>
+        <div className="row wrap" style={{ gap: 8 }}>
           {[['Nível', nivel], ['Ponto forte', ponto], ['Foco', foco], ['Estilo', closerSess >= 2 ? 'closer (negative split)' : 'em análise'], ['Tendência', trend ? ARROW[trend.arrow] || trend.arrow : 'estável']].map(([l, v]) => (
             <span key={l} className="chip" style={{ cursor: 'default' }}>{l} <b style={{ color: 'var(--texto)' }}>{v}</b></span>
           ))}
@@ -162,52 +173,50 @@ export function Progresso({ sys }: { sys: string | null }) {
       </Card>
     </div>
 
-    <a className="card" href={href('progresso', 'consistencia')} style={{ color: 'var(--texto)', textDecoration: 'none', gap: 6 }}>
+    <a className="card" href={href('progresso', 'consistencia')} style={{ color: 'var(--texto)', textDecoration: 'none', gap: 8 }}>
       <div className="row between">
-        <span className="row" style={{ gap: 8 }}><IconCalendarCheck size={20} stroke={1.75} color="var(--ciano)" aria-hidden="true" /><b className="lead" style={{ fontSize: 15 }}>Consistência</b></span>
+        <span className="row" style={{ gap: 8 }}><IconCalendarCheck size={20} stroke={1.75} color="var(--ciano)" aria-hidden="true" /><b className="lead">Consistência</b></span>
         <IconChevronRight size={18} stroke={1.75} className="faint" aria-hidden="true" />
       </div>
       <span className="lead">{cst.atual > 0 ? cst.atual + (cst.atual === 1 ? ' semana consistente' : ' semanas consistentes seguidas') : 'Nenhuma semana consistente seguida agora'}</span>
       <span className="apoio muted">{cst.consistentes} das últimas {cst.de} semanas · maior sequência {cst.maior}</span>
     </a>
 
-    <a className="card" href={href('progresso', 'segmentos')} style={{ color: 'var(--texto)', textDecoration: 'none', gap: 6 }}>
+    <a className="card" href={href('progresso', 'segmentos')} style={{ color: 'var(--texto)', textDecoration: 'none', gap: 8 }}>
       <div className="row between">
-        <span className="row" style={{ gap: 8 }}><IconRoute size={20} stroke={1.75} color="var(--ciano)" aria-hidden="true" /><b className="lead" style={{ fontSize: 15 }}>Segmentos</b></span>
+        <span className="row" style={{ gap: 8 }}><IconRoute size={20} stroke={1.75} color="var(--ciano)" aria-hidden="true" /><b className="lead">Segmentos</b></span>
         <IconChevronRight size={18} stroke={1.75} className="faint" aria-hidden="true" />
       </div>
       <span className="apoio muted">{nSeg ? nSeg + (nSeg === 1 ? ' trecho que você repete' : ' trechos que você repete') + ', com o seu melhor e a tendência' : 'Trechos que você repete, encontrados pelo app'}</span>
     </a>
 
-    <a className="card" href={href('progresso', 'corpo')} style={{ color: 'var(--texto)', textDecoration: 'none', gap: 6 }}>
+    <a className="card" href={href('progresso', 'corpo')} style={{ color: 'var(--texto)', textDecoration: 'none', gap: 8 }}>
       <div className="row between">
-        <span className="row" style={{ gap: 8 }}><IconBodyScan size={20} stroke={1.75} color="var(--ciano)" aria-hidden="true" /><b className="lead" style={{ fontSize: 15 }}>Corpo</b></span>
+        <span className="row" style={{ gap: 8 }}><IconBodyScan size={20} stroke={1.75} color="var(--ciano)" aria-hidden="true" /><b className="lead">Corpo</b></span>
         <IconChevronRight size={18} stroke={1.75} className="faint" aria-hidden="true" />
       </div>
       <span className="apoio muted">Onde doeu nos dias de treino, pela frequência</span>
     </a>
 
-    <a className="card" href={href('progresso', 'calor')} style={{ color: 'var(--texto)', textDecoration: 'none', gap: 6 }}>
+    <a className="card" href={href('progresso', 'calor')} style={{ color: 'var(--texto)', textDecoration: 'none', gap: 8 }}>
       <div className="row between">
-        <span className="row" style={{ gap: 8 }}><IconFlame size={20} stroke={1.75} color="var(--ciano)" aria-hidden="true" /><b className="lead" style={{ fontSize: 15 }}>Mapa de calor</b></span>
-        <span className="row" style={{ gap: 6 }}><span className="mc-priv" style={{ margin: 0 }}><IconLock size={14} stroke={1.75} aria-hidden="true" />Só você vê</span><IconChevronRight size={18} stroke={1.75} className="faint" aria-hidden="true" /></span>
+        <span className="row" style={{ gap: 8 }}><IconFlame size={20} stroke={1.75} color="var(--ciano)" aria-hidden="true" /><b className="lead">Mapa de calor</b></span>
+        <span className="row" style={{ gap: 8 }}><span className="mc-priv" style={{ margin: 0 }}><IconLock size={14} stroke={1.75} aria-hidden="true" />Só você vê</span><IconChevronRight size={18} stroke={1.75} className="faint" aria-hidden="true" /></span>
       </div>
       <span className="apoio muted">As ruas por onde você treinou, pela frequência</span>
     </a>
 
     <h2 className="section-title">Sistemas</h2>
-    <div className="grid-2 grid-3" style={{ gap: 12 }}>
+    <div className="card sis-lista">
       {cards.map((s) => (
-        <a key={s.k} className="card" href={href('progresso', s.k)} style={{ color: 'var(--texto)', textDecoration: 'none', gap: 6 }} aria-label={`${s.name}: ${s.val} ${s.unit}, ${BAND_WORD[s.band]}. Abrir detalhe`}>
-          <div className="row between">
-            <span className="row" style={{ gap: 8 }}><s.Ic size={20} stroke={1.75} color="var(--ciano)" aria-hidden="true" /><b className="lead" style={{ fontSize: 15 }}>{s.name}</b></span>
-            <IconChevronRight size={18} stroke={1.75} className="faint" aria-hidden="true" />
-          </div>
-          <div className="row between" style={{ alignItems: 'flex-end' }}>
-            <span className="val">{s.val}<small>{s.unit}</small></span>
-            <Spark ys={s.spark} color={BAND_TONE[s.band] === 'var(--texto-3)' ? 'var(--ciano)' : BAND_TONE[s.band]} />
-          </div>
-          <span className="apoio muted"><span className="dot" style={{ display: 'inline-block', margin: '0 6px 1px 0', background: BAND_TONE[s.band] }} aria-hidden="true" />{s.sub}</span>
+        <a key={s.k} className="sis-row" href={href('progresso', s.k)} aria-label={`${s.name}: ${s.val} ${s.unit}, ${BAND_WORD[s.band]}. Abrir detalhe`}>
+          <s.Ic size={24} stroke={1.75} color="var(--ciano)" aria-hidden="true" />
+          <span className="grow stack" style={{ gap: 0, minWidth: 0 }}>
+            <b className="sis-nome">{s.name}</b>
+            <span className="sis-sub"><span className="dot" style={{ background: BAND_TONE[s.band] }} aria-hidden="true" />{s.sub}</span>
+          </span>
+          <Spark ys={s.spark} color={BAND_TONE[s.band] === 'var(--texto-3)' ? 'var(--ciano)' : BAND_TONE[s.band]} />
+          <span className="sis-val"><b className="tn">{s.val}</b><small>{s.unit}</small></span>
         </a>
       ))}
     </div>
