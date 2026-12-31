@@ -79,7 +79,7 @@ export function EditarCiclo() {
       {f.goal === 'time' ? (
         <div className="row" style={{ alignItems: 'flex-end', gap: 8 }}>
           <div className="field" style={{ width: 120 }}><label htmlFor="c_alvo">Tempo-alvo (h:mm)</label><input id="c_alvo" inputMode="numeric" placeholder="h:mm" value={f.alvo} onChange={(e) => set('alvo', e.target.value)} className="tn" /></div>
-          <span className="stack apoio tn" aria-live="polite" style={{ paddingBottom: 2, gap: 0 }}>
+          <span className="stack f-apoio tn" aria-live="polite" style={{ paddingBottom: 2, gap: 0 }}>
             <span>{paceMedio ? 'pace médio ' + paceMedio + '/km' : f.alvo ? 'use h:mm' : ''}</span>
             {faixa ? <span style={{ color: alvoSec && (alvoSec < faixa.rapidoS) ? 'var(--atencao)' : 'var(--texto-2)' }}>realista hoje: {metaTxt(faixa.rapidoS)} a {metaTxt(faixa.lentoS)}</span> : null}
           </span>
@@ -95,7 +95,7 @@ export function EditarCiclo() {
         ['negativa', 'Segunda metade mais rápida', 'Começa mais contido e acelera depois da metade, no mesmo tempo final.']] as const).map(([k, t, d]) => (
         <label key={k} className={'opcao' + (f.strategy === k ? ' on' : '')}>
           <input type="radio" name="estrategia" checked={f.strategy === k} onChange={() => set('strategy', k)} />
-          <span className="stack" style={{ gap: 2 }}><span className="t">{t}</span><span className="apoio muted">{d}</span></span>
+          <span className="stack" style={{ gap: 2 }}><span className="t">{t}</span><span className="f-apoio muted">{d}</span></span>
         </label>
       ))}
     </fieldset>
@@ -188,8 +188,8 @@ function PercursoEscolha({ race, onCancel, onDone }: { race: any; onCancel: (() 
     <PageHead title="Percurso da prova" back={href('mais', 'ciclo')} />
     <input ref={fileRef} type="file" className="sr-only" tabIndex={-1} aria-hidden="true" accept={fonte === 'gpx' ? '.gpx,application/gpx+xml' : '.fit,.FIT,.gpx,application/octet-stream,application/gpx+xml'} multiple={fonte === 'gravacao'} onChange={(e) => { ler(e.target.files); e.target.value = ''; }} />
     <div className="stack" style={{ gap: 8 }}>
-      <h2 className="titulo-2">Com o percurso, o plano ajusta o pace a cada subida.</h2>
-      <p className="apoio muted">Escolha de onde ele vem. Quanto mais confiável a fonte, melhor o plano.</p>
+      <h2 className="f-titulo">Com o percurso, o plano ajusta o pace a cada subida.</h2>
+      <p className="f-apoio muted">Escolha de onde ele vem. Quanto mais confiável a fonte, melhor o plano.</p>
     </div>
     <fieldset className="grupo" role="radiogroup" aria-label="Fonte do percurso">
       <legend className="sr-only">Fonte do percurso</legend>
@@ -198,7 +198,7 @@ function PercursoEscolha({ race, onCancel, onDone }: { race: any; onCancel: (() 
           <input type="radio" name="fonte" checked={fonte === k} onChange={() => setFonte(k)} />
           <span className="stack grow" style={{ gap: 8 }}>
             <span className="row between" style={{ alignItems: 'baseline', gap: 8 }}><span className="t">{t}</span><Conf c={c} /></span>
-            <span className="apoio muted">{d}</span>
+            <span className="f-apoio muted">{d}</span>
           </span>
         </label>
       ))}
@@ -232,8 +232,8 @@ function RevisaoPartes({ p, kmOf, onOrdem, onCancel, onOk, perg, onPerg }: { p: 
             </span> : null}
           </li>); })}
       </ol>
-      <p className="apoio tn">Total gravado: <b>{kmTxt(tr.kmTotal)} km</b>{kmOf ? <> · oficial: {kmTxt(kmOf, 3)} km ({pct(cmp.diffPct)})</> : null}</p>
-      {tr.avisoSalto ? <p className="apoio" style={{ color: 'var(--atencao)' }}><IconAlertCircle size={16} stroke={1.75} aria-hidden="true" style={{ verticalAlign: -3 }} /> Há um buraco de mais de {SALTO_AVISO_M} m entre as partes ({tr.saltos.map((s: any) => s.m + ' m').join(', ')}). O app liga em linha reta.</p> : null}
+      <p className="f-apoio tn">Total gravado: <b>{kmTxt(tr.kmTotal)} km</b>{kmOf ? <> · oficial: {kmTxt(kmOf, 3)} km ({pct(cmp.diffPct)})</> : null}</p>
+      {tr.avisoSalto ? <p className="f-apoio" style={{ color: 'var(--atencao)' }}><IconAlertCircle size={16} stroke={1.75} aria-hidden="true" style={{ verticalAlign: -3 }} /> Há um buraco de mais de {SALTO_AVISO_M} m entre as partes ({tr.saltos.map((s: any) => s.m + ' m').join(', ')}). O app liga em linha reta.</p> : null}
       {p.fonte === 'gravacao' ? <p className="hint">Confiança: <b>{baro ? 'moderada' : 'baixa'}</b> ({baro ? 'altitude do altímetro barométrico' : 'altitude só do GPS'}).</p> : null}
     </Card>
     <div className="stack" style={{ gap: 8 }}>
@@ -242,7 +242,7 @@ function RevisaoPartes({ p, kmOf, onOrdem, onCancel, onOk, perg, onPerg }: { p: 
     </div>
     {perg ? (
       <Sheet title="Distância diferente da oficial" onClose={() => onPerg(null)}>
-        <p className="apoio">O percurso gravado tem <b className="tn">{kmTxt(tr.kmTotal)} km</b> e a prova tem <b className="tn">{kmTxt(kmOf || 0, 3)} km</b>: uma diferença de <b className="tn">{dec(Math.abs(perg.diffPct), 1)}%</b>, acima dos 2% de tolerância.</p>
+        <p className="f-apoio">O percurso gravado tem <b className="tn">{kmTxt(tr.kmTotal)} km</b> e a prova tem <b className="tn">{kmTxt(kmOf || 0, 3)} km</b>: uma diferença de <b className="tn">{dec(Math.abs(perg.diffPct), 1)}%</b>, acima dos 2% de tolerância.</p>
         <p className="hint">Ajustar estica ou encolhe todo o percurso por igual até a distância oficial. As subidas ficam no mesmo lugar, proporcionalmente.</p>
         <button type="button" className="btn" onClick={() => perg.salvar(true)}>Ajustar mesmo assim</button>
         <button type="button" className="btn quiet" onClick={() => { onPerg(null); onCancel(); }}>Trocar arquivo</button>
@@ -352,7 +352,7 @@ function PercursoImportado({ race, onTrocar }: { race: any; onTrocar: () => void
     </Card>
     <Card className="fonte-box">
       <div className="row between" style={{ alignItems: 'baseline' }}><b style={{ fontWeight: 500 }}>{FONTE_ROTULO[course.fonte]}</b><Conf c={course.confianca} /></div>
-      <p className="apoio muted tn">{nota}</p>
+      <p className="f-apoio muted tn">{nota}</p>
       {course.fonte === 'gravacao' && course.partes && course.partes.length ? <ul className="list">{course.partes.map((p: any, k: number) => (
         <li key={k} className="item-row"><span className="grow">Parte {k + 1}{p.data ? ' · ' + p.data.split('-').reverse().slice(0, 2).join('/') : ''} · {p.esporte}</span><b className="tn">{kmTxt(p.km)} km</b></li>))}</ul> : null}
     </Card>

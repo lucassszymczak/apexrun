@@ -80,8 +80,8 @@ export function Hoje() {
       <div className="row between wrap">
         <div className="stack" style={{ gap: 0 }}>
           <h2 className="lead">Plano da semana</h2>
-          {!sessions.length ? <span className="apoio muted">Nenhum treino programado nesta semana.</span>
-            : <span className="apoio muted"><b className="tn">{okN} de {trainS.length}</b> cumpridos</span>}
+          {!sessions.length ? <span className="f-apoio muted">Nenhum treino programado nesta semana.</span>
+            : <span className="f-apoio muted"><b className="tn">{okN} de {trainS.length}</b> cumpridos</span>}
         </div>
         <a className="btn" href={href('mais', 'maratona')}><IconCalendarEvent size={18} stroke={1.75} aria-hidden="true" />{sessions.length ? 'Ver semana' : 'Lançar treinos'}</a>
       </div>
@@ -105,10 +105,10 @@ export function Hoje() {
         <div className="stack grow" style={{ gap: 0, flex: 1, minWidth: 0 }}>
           <div className="row between" style={{ gap: 8 }}>
             <span className="lead lastw-t">{workoutTitle(last)}</span>
-            <span className="apoio muted" style={{ flexShrink: 0 }}>{dayMon(last.date)}</span>
+            <span className="f-apoio muted" style={{ flexShrink: 0 }}>{dayMon(last.date)}</span>
           </div>
-          <span className="apoio muted tn">{[last.distKm ? km(last.distKm) + ' km' : '', last.durationSec ? dur(last.durationSec) : '', last.hrAvg ? last.hrAvg + ' bpm' : ''].filter(Boolean).join(' · ')}</span>
-          <span className="apoio muted tn">{[isBk ? 'bike' : typeName(last.type).toLowerCase(),
+          <span className="f-apoio muted tn">{[last.distKm ? km(last.distKm) + ' km' : '', last.durationSec ? dur(last.durationSec) : '', last.hrAvg ? last.hrAvg + ' bpm' : ''].filter(Boolean).join(' · ')}</span>
+          <span className="f-apoio muted tn">{[isBk ? 'bike' : typeName(last.type).toLowerCase(),
             !isBk && last.distKm && last.durationSec ? E.paceStr(last.durationSec / last.distKm) + '/km' : '',
             ef != null ? 'EF ' + dec(ef * 1000, 1) : '', dec_ != null ? 'deriva ' + dec(dec_, 1) + '%' : '',
             trimp != null ? 'TRIMP ' + Math.round(trimp) : '', last.temp != null ? Math.round(last.temp) + ' °C' : ''].filter(Boolean).join(' · ')}</span>
@@ -125,8 +125,8 @@ export function Hoje() {
         {blk ? <span className="tn" style={{ color: 'var(--magenta-texto)', fontWeight: 500, fontSize: 16 }}>{blk.days >= 0 ? 'faltam ' + blk.days + ' dias' : 'prova há ' + (-blk.days) + ' dias'}</span> : null}
       </div>
       {phase ? <div className="phases" role="img" aria-label={`Fase ${phase.idx + 1} de 4: ${phase.name}`}>{[0, 1, 2, 3].map((k) => <i key={k} className={k === phase.idx ? 'on' : k < phase.idx ? 'done' : ''} />)}</div> : null}
-      <span className="apoio muted">{phase ? phase.name + ' · ' : ''}{blk ? 'semana ' + blk.cur + ' de ' + blk.N : ''}</span>
-      <span className="apoio muted"><b className="tn">{ccRuns.length}</b> corrida{ccRuns.length === 1 ? '' : 's'} e <b className="tn">{km(ccKm)} km</b> acumulados no ciclo</span>
+      <span className="f-apoio muted">{phase ? phase.name + ' · ' : ''}{blk ? 'semana ' + blk.cur + ' de ' + blk.N : ''}</span>
+      <span className="f-apoio muted"><b className="tn">{ccRuns.length}</b> corrida{ccRuns.length === 1 ? '' : 's'} e <b className="tn">{km(ccKm)} km</b> acumulados no ciclo</span>
     </Card>
   ) : null;
   const planoLinha = race ? <PlanoLinha /> : null;
@@ -136,7 +136,7 @@ export function Hoje() {
       <div className="row between">
         <div className="stack" style={{ gap: 0 }}>
           <h2 className="lead">Recuperação</h2>
-          <span className="apoio muted">{recoveryPt(cx.recov.label)}{cx.sleepLast ? ' · sono de ' + dec(cx.sleepLast.value, 1) + ' h' : ''}</span>
+          <span className="f-apoio muted">{recoveryPt(cx.recov.label)}{cx.sleepLast ? ' · sono de ' + dec(cx.sleepLast.value, 1) + ' h' : ''}</span>
         </div>
         <span className="tn" style={{ fontSize: 28, lineHeight: '32px', fontWeight: 500, color: `var(--${recoveryTone(cx.recov.score)})` }}>{cx.recov.score}</span>
       </div>
@@ -153,7 +153,7 @@ export function Hoje() {
         <IconAlertTriangle size={24} stroke={1.75} color="var(--alerta)" style={{ flexShrink: 0 }} aria-hidden="true" />
         <div className="stack" style={{ gap: 0 }}>
           <span className="t">{alertHead}</span>
-          {alertRest.length ? <span className="apoio muted">{alertRest.join(' · ')}</span> : null}
+          {alertRest.length ? <span className="f-apoio muted">{alertRest.join(' · ')}</span> : null}
         </div>
       </Card>
     ) : null}

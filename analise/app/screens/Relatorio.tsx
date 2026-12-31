@@ -62,7 +62,7 @@ export function Relatorio() {
       return (
         <Card key={k}>
           <div className="row between wrap">
-            <div className="stack" style={{ gap: 0 }}><h2 className="lead">Semana {k.split('-W')[1]} · {a.cycleName}</h2><span className="apoio muted">{dayMon(dates[0])} – {dayMon(dates[dates.length - 1])}</span></div>
+            <div className="stack" style={{ gap: 0 }}><h2 className="lead">Semana {k.split('-W')[1]} · {a.cycleName}</h2><span className="f-apoio muted">{dayMon(dates[0])} – {dayMon(dates[dates.length - 1])}</span></div>
             {(() => { const lr = linhaRelatorio(cons, segundaDe(dates[0])); return lr ? <a className={'cons-linha ' + lr.tom} href={href('progresso', 'consistencia')}>{lr.texto}</a> : null; })()}
             <span className="badge neutro">{runs} corrida(s){wkBikes.length ? ' · ' + wkBikes.length + ' bike(s)' : ''} · {dec(totKm, 1)} km</span>
           </div>
@@ -78,7 +78,7 @@ export function Relatorio() {
           </div>
           <div className="card" style={{ background: 'var(--superficie-2)' }}>
             <span className="cap" style={{ color: 'var(--ciano-forte)' }}>A lição e a decisão</span>
-            <Rich as="p" className="apoio" html={E.weeklyLesson(wk, a, wkDaily)} />
+            <Rich as="p" className="f-apoio" html={E.weeklyLesson(wk, a, wkDaily)} />
           </div>
         </Card>
       );

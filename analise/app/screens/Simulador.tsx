@@ -89,7 +89,7 @@ export function Simulador() {
         <span className="meta-l tn" style={{ left: X(alvo) + '%' }}>meta {metaTxt(alvo)}</span>
       </div>
       <p className="veredito" aria-live="polite" style={{ color: `var(--${v.tom})` }}>{v.tom === 'ok' ? <IconCircleCheck size={20} stroke={1.75} aria-hidden="true" /> : <IconAlertTriangle size={20} stroke={1.75} aria-hidden="true" />}<span>{v.texto}</span></p>
-      <div className="row wrap" style={{ gap: 8 }}><Conf level={r.confianca} />{r.ancora.type !== 'prova' && r.ancora.type !== 'teste' ? <span className="apoio muted">Sem prova ou teste marcado: a base é o seu treino mais recente.</span> : null}</div>
+      <div className="row wrap" style={{ gap: 8 }}><Conf level={r.confianca} />{r.ancora.type !== 'prova' && r.ancora.type !== 'teste' ? <span className="f-apoio muted">Sem prova ou teste marcado: a base é o seu treino mais recente.</span> : null}</div>
     </Card>
 
     <fieldset className="grupo">
@@ -98,7 +98,7 @@ export function Simulador() {
         <button type="button" className="iconbtn bordered" aria-label="Menos 5 minutos" onClick={() => setAlvo(Math.max(PASSO_ALVO_S, alvo - PASSO_ALVO_S))}><IconMinus size={20} stroke={1.75} /></button>
         <output className="tn" aria-live="polite">{metaTxt(alvo)}</output>
         <button type="button" className="iconbtn bordered" aria-label="Mais 5 minutos" onClick={() => setAlvo(alvo + PASSO_ALVO_S)}><IconPlus size={20} stroke={1.75} /></button>
-        <span className="apoio muted tn">{E.paceStr(alvo / race.distKm)}/km</span>
+        <span className="f-apoio muted tn">{E.paceStr(alvo / race.distKm)}/km</span>
       </div>
     </fieldset>
     <fieldset className="grupo">

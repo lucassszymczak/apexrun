@@ -155,7 +155,7 @@ export function Compartilhar({ id }: { id: string }) {
           {mapAllowed ? (
             <Card className="share-priv">
               <label className="switch">
-                <span className="stack" style={{ gap: 0 }}><span>Ocultar início e fim</span><span className="apoio muted">Raio de {raio >= 1000 ? '1 km' : raio + ' m'}, para não mostrar onde você mora</span></span>
+                <span className="stack" style={{ gap: 0 }}><span>Ocultar início e fim</span><span className="f-apoio muted">Raio de {raio >= 1000 ? '1 km' : raio + ' m'}, para não mostrar onde você mora</span></span>
                 <input type="checkbox" role="switch" checked={ocultar} onChange={(e) => setOcultar(e.target.checked)} disabled={prog != null} />
               </label>
             </Card>) : null}
@@ -193,7 +193,7 @@ export function Compartilhar({ id }: { id: string }) {
         {mapAllowed && m !== 'numeros' ? (
           <Card className="share-priv">
             <label className="switch">
-              <span className="stack" style={{ gap: 0 }}><span>Ocultar início e fim</span><span className="apoio muted">Raio de {raio >= 1000 ? '1 km' : raio + ' m'}, para não mostrar onde você mora</span></span>
+              <span className="stack" style={{ gap: 0 }}><span>Ocultar início e fim</span><span className="f-apoio muted">Raio de {raio >= 1000 ? '1 km' : raio + ' m'}, para não mostrar onde você mora</span></span>
               <input type="checkbox" role="switch" checked={ocultar} onChange={(e) => setOcultar(e.target.checked)} />
             </label>
           </Card>

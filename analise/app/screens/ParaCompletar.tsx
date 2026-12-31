@@ -38,12 +38,12 @@ export function ParaCompletarCard() {
         <a className="link" href={href('mais', 'garmin')}>{aviso.tom === 'alerta' ? 'Renovar chave' : 'Ver'}</a>
       </Card>
     ) : null}
-    {sync.rodando && sync.total ? <p className="apoio muted row" style={{ gap: 8 }} role="status"><IconRefresh size={16} stroke={1.75} aria-hidden="true" />Baixando do Garmin: {sync.feito} de {sync.total}</p> : null}
+    {sync.rodando && sync.total ? <p className="f-apoio muted row" style={{ gap: 8 }} role="status"><IconRefresh size={16} stroke={1.75} aria-hidden="true" />Baixando do Garmin: {sync.feito} de {sync.total}</p> : null}
     {fila.length ? (
       <Card className="pc" aria-labelledby="pc-titulo">
         <div className="stack" style={{ gap: 2 }}>
           <div className="row" style={{ gap: 8 }}><IconDeviceWatch size={20} stroke={1.75} color="var(--atencao)" aria-hidden="true" /><h2 id="pc-titulo" className="lead">Para completar · {fila.length} do Garmin</h2></div>
-          <span className="apoio muted">Falta só o que o relógio não grava: sono e dor. O RPE já veio do Garmin.</span>
+          <span className="f-apoio muted">Falta só o que o relógio não grava: sono e dor. O RPE já veio do Garmin.</span>
         </div>
         <div className="list">
           {fila.slice(0, 5).map((q) => { const l = linha(q); return (
@@ -64,8 +64,8 @@ export function ParaCompletarCard() {
 export function Completar({ id }: { id: string }) {
   const [it, setIt] = useState<QueueItem | null | undefined>(undefined);
   useEffect(() => { queueGet(id).then(setIt); }, [id]);
-  if (it === undefined) return <Card><p className="apoio muted" aria-busy="true">Abrindo…</p></Card>;
-  if (!it) return (<Card><p className="apoio">Este treino já foi completado (talvez no outro aparelho).</p><a className="btn" href={href('hoje')}>Voltar ao Hoje</a></Card>);
+  if (it === undefined) return <Card><p className="f-apoio muted" aria-busy="true">Abrindo…</p></Card>;
+  if (!it) return (<Card><p className="f-apoio">Este treino já foi completado (talvez no outro aparelho).</p><a className="btn" href={href('hoje')}>Voltar ao Hoje</a></Card>);
   return (
     <TreinoForm key={it.id} prefill={it.w} track={it.track} fromFit hideResumo={false}
       step={'Do Garmin · ' + (E.isBike(it.w) ? 'pedal' : typeName(it.w.type).toLowerCase())}

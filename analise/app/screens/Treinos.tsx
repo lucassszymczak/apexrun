@@ -118,9 +118,9 @@ export function Treinos() {
         <section key={g.key} aria-label={monthYear(g.key + '-01')}>
           <div className="row between" style={{ padding: '8px 8px' }}>
             <h2 className="lead">{monthYear(g.key + '-01')}</h2>
-            <span className="apoio muted tn">{g.ws.length} treino{g.ws.length > 1 ? 's' : ''} · {km(g.km)} km · {dur(g.sec)}</span>
+            <span className="f-apoio muted tn">{g.ws.length} treino{g.ws.length > 1 ? 's' : ''} · {km(g.km)} km · {dur(g.sec)}</span>
           </div>
-          {yearOpen[g.key] ? <p className="apoio muted tn" style={{ padding: '0 8px 8px' }}>{g.key.slice(0, 4)}: {yearAgg[g.key.slice(0, 4)].n} treino{yearAgg[g.key.slice(0, 4)].n > 1 ? 's' : ''} · {dec(yearAgg[g.key.slice(0, 4)].km, 1)} km no ano</p> : null}
+          {yearOpen[g.key] ? <p className="f-apoio muted tn" style={{ padding: '0 8px 8px' }}>{g.key.slice(0, 4)}: {yearAgg[g.key.slice(0, 4)].n} treino{yearAgg[g.key.slice(0, 4)].n > 1 ? 's' : ''} · {dec(yearAgg[g.key.slice(0, 4)].km, 1)} km no ano</p> : null}
           <Card style={{ paddingTop: 8, paddingBottom: 8 }}>
             <div className="list">
               {g.ws.map((w) => {

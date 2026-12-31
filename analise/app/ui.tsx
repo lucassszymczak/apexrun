@@ -222,7 +222,7 @@ export function Scale({ min, max, val, valText, segs }: { min: number; max: numb
         <b className="scale-mk" style={{ left: pos(val) + '%' }} />
       </div>
       <div className="scale-labels">{segs.map((s, i) => <span key={i} style={{ color: s === cur ? 'var(--texto)' : undefined, fontWeight: s === cur ? 500 : 400 }}>{s.label}</span>)}</div>
-      <span className="apoio muted">você · <b className="tn" style={{ color: 'var(--texto)' }}>{valText}</b> · {cur.label.toLowerCase()}</span>
+      <span className="f-apoio muted">você · <b className="tn" style={{ color: 'var(--texto)' }}>{valText}</b> · {cur.label.toLowerCase()}</span>
     </div>
   );
 }

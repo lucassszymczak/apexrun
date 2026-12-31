@@ -58,7 +58,7 @@ function Recordes({ runs, todasCorridas, recorte }: { runs: any[]; todasCorridas
   const ano = (id: string | undefined) => { const w = id ? todasCorridas.find((x: any) => x.id === id) : null; return w ? String(w.date).slice(0, 4) : ''; };
   return (<>
     <h2 className="lead row" style={{ gap: 8 }}><IconTrophy {...IC} color="var(--ciano)" aria-hidden="true" />Recordes</h2>
-    {!runs.length ? <p className="apoio muted">Nenhuma corrida neste período.</p> : null}
+    {!runs.length ? <p className="f-apoio muted">Nenhuma corrida neste período.</p> : null}
     <div className="list">
       {aqui.map((x, i) => {
         const best = todos[i];
@@ -152,7 +152,7 @@ export function Progresso({ sys }: { sys: string | null }) {
 
   return (<>
     <PageHead heroi={!!heroi} title="Progresso" sub="Para onde a sua forma está indo" right={<PeriodoSel />} />
-    {a.alert ? <Card className="alert" role="alert"><IconAlertTriangle size={20} stroke={1.75} color="var(--alerta)" aria-hidden="true" /><span className="apoio">{noEmoji(a.alert)}</span></Card> : null}
+    {a.alert ? <Card className="alert" role="alert"><IconAlertTriangle size={20} stroke={1.75} color="var(--alerta)" aria-hidden="true" /><span className="f-apoio">{noEmoji(a.alert)}</span></Card> : null}
     {heroi}
     <div className="cols">
       <Card>
@@ -179,7 +179,7 @@ export function Progresso({ sys }: { sys: string | null }) {
         <IconChevronRight size={18} stroke={1.75} className="faint" aria-hidden="true" />
       </div>
       <span className="lead">{cst.atual > 0 ? cst.atual + (cst.atual === 1 ? ' semana consistente' : ' semanas consistentes seguidas') : 'Nenhuma semana consistente seguida agora'}</span>
-      <span className="apoio muted">{cst.consistentes} das últimas {cst.de} semanas · maior sequência {cst.maior}</span>
+      <span className="f-apoio muted">{cst.consistentes} das últimas {cst.de} semanas · maior sequência {cst.maior}</span>
     </a>
 
     <a className="card" href={href('progresso', 'segmentos')} style={{ color: 'var(--texto)', textDecoration: 'none', gap: 8 }}>
@@ -187,7 +187,7 @@ export function Progresso({ sys }: { sys: string | null }) {
         <span className="row" style={{ gap: 8 }}><IconRoute size={20} stroke={1.75} color="var(--ciano)" aria-hidden="true" /><b className="lead">Segmentos</b></span>
         <IconChevronRight size={18} stroke={1.75} className="faint" aria-hidden="true" />
       </div>
-      <span className="apoio muted">{nSeg ? nSeg + (nSeg === 1 ? ' trecho que você repete' : ' trechos que você repete') + ', com o seu melhor e a tendência' : 'Trechos que você repete, encontrados pelo app'}</span>
+      <span className="f-apoio muted">{nSeg ? nSeg + (nSeg === 1 ? ' trecho que você repete' : ' trechos que você repete') + ', com o seu melhor e a tendência' : 'Trechos que você repete, encontrados pelo app'}</span>
     </a>
 
     <a className="card" href={href('progresso', 'corpo')} style={{ color: 'var(--texto)', textDecoration: 'none', gap: 8 }}>
@@ -195,7 +195,7 @@ export function Progresso({ sys }: { sys: string | null }) {
         <span className="row" style={{ gap: 8 }}><IconBodyScan size={20} stroke={1.75} color="var(--ciano)" aria-hidden="true" /><b className="lead">Corpo</b></span>
         <IconChevronRight size={18} stroke={1.75} className="faint" aria-hidden="true" />
       </div>
-      <span className="apoio muted">Onde doeu nos dias de treino, pela frequência</span>
+      <span className="f-apoio muted">Onde doeu nos dias de treino, pela frequência</span>
     </a>
 
     <a className="card" href={href('progresso', 'calor')} style={{ color: 'var(--texto)', textDecoration: 'none', gap: 8 }}>
@@ -203,7 +203,7 @@ export function Progresso({ sys }: { sys: string | null }) {
         <span className="row" style={{ gap: 8 }}><IconFlame size={20} stroke={1.75} color="var(--ciano)" aria-hidden="true" /><b className="lead">Mapa de calor</b></span>
         <span className="row" style={{ gap: 8 }}><span className="mc-priv" style={{ margin: 0 }}><IconLock size={14} stroke={1.75} aria-hidden="true" />Só você vê</span><IconChevronRight size={18} stroke={1.75} className="faint" aria-hidden="true" /></span>
       </div>
-      <span className="apoio muted">As ruas por onde você treinou, pela frequência</span>
+      <span className="f-apoio muted">As ruas por onde você treinou, pela frequência</span>
     </a>
 
     <h2 className="section-title">Sistemas</h2>

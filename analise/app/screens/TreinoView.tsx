@@ -264,7 +264,7 @@ export function Treino({ id }: { id: string }) {
       {!rm ? <button type="button" className="tv-play" onClick={toggle} aria-label={playing ? 'Pausar o replay' : 'Reproduzir o trajeto'}>{playing ? <IconPlayerPauseFilled size={20} /> : <IconPlayerPlayFilled size={20} />}</button> : null}
       <div className="stack grow" style={{ gap: 2, minWidth: 0 }}>
         <input type="range" min={0} max={Math.max(1, Math.round(total))} step={1} value={Math.round(t)} onChange={(e) => { setPlaying(false); setT(+e.target.value); }} aria-label="Posição do replay" aria-valuetext={(kmNow != null ? 'km ' + kmNow.toFixed(1).replace('.', ',') + ', ' : '') + E.hms(t)} />
-        <div className="row between tn apoio muted" style={{ fontSize: 13, lineHeight: '16px' }}><span>{kmNow != null ? 'km ' + kmNow.toFixed(1).replace('.', ',') : ''}</span><span>{E.hms(t)} / {E.hms(total)}</span></div>
+        <div className="row between tn f-apoio muted" style={{ fontSize: 13, lineHeight: '16px' }}><span>{kmNow != null ? 'km ' + kmNow.toFixed(1).replace('.', ',') : ''}</span><span>{E.hms(t)} / {E.hms(total)}</span></div>
       </div>
       {!rm ? <Seg value={speed} onChange={setSpeed} label="Velocidade do replay" options={[['1', '1×'], ['2', '2×'], ['4', '4×']]} /> : null}
     </div>
@@ -299,7 +299,7 @@ export function Treino({ id }: { id: string }) {
       <div className="trackmap tv-empty">
         <div className="card" style={{ margin: 'auto', maxWidth: 560, width: 'calc(100% - 32px)' }}>
           <div className="row"><IconMapOff size={22} stroke={1.75} color="var(--texto-2)" aria-hidden="true" /><b>Treino sem GPS{w.indoor ? ' (indoor)' : ''}</b></div>
-          {tr ? <TrackChart tr={tr} cursor={cursor} onCursor={pickIdx} height={170} bike={bk} label="FC e ritmo ao longo do treino (sem GPS)" /> : (B.splits || <p className="apoio muted">Sem trajeto: os números do treino estão abaixo.</p>)}
+          {tr ? <TrackChart tr={tr} cursor={cursor} onCursor={pickIdx} height={170} bike={bk} label="FC e ritmo ao longo do treino (sem GPS)" /> : (B.splits || <p className="f-apoio muted">Sem trajeto: os números do treino estão abaixo.</p>)}
         </div>
       </div>
     );
@@ -308,7 +308,7 @@ export function Treino({ id }: { id: string }) {
       <div className="trackmap tv-empty">
         <div className="card" style={{ margin: 'auto', maxWidth: 480, width: 'calc(100% - 32px)', alignItems: 'flex-start' }}>
           <div className="row"><IconRoute size={22} stroke={1.75} color="var(--ciano)" aria-hidden="true" /><b>Mapa indisponível para este treino</b></div>
-          <p className="apoio muted">Reimporte o .FIT para ver o mapa; nada nas análises muda.</p>
+          <p className="f-apoio muted">Reimporte o .FIT para ver o mapa; nada nas análises muda.</p>
           <button type="button" className="btn" onClick={() => fileRef.current?.click()} disabled={!!busy}><IconFileUpload size={18} stroke={1.75} aria-hidden="true" />{busy || 'Reimportar .FIT'}</button>
         </div>
       </div>
@@ -330,7 +330,7 @@ export function Treino({ id }: { id: string }) {
   const top = (
     <div className="tv-top">
       <a className="iconbtn" href={href('treinos')} aria-label="Voltar aos treinos"><IconChevronLeft size={24} stroke={1.75} /></a>
-      <div className="stack grow" style={{ gap: 0, minWidth: 0 }}><h1 className="tv-title">{workoutTitle(w)}</h1><span className="apoio muted" style={{ fontSize: 13, lineHeight: '16px' }}>{sub}</span></div>
+      <div className="stack grow" style={{ gap: 0, minWidth: 0 }}><h1 className="tv-title">{workoutTitle(w)}</h1><span className="f-apoio muted" style={{ fontSize: 13, lineHeight: '16px' }}>{sub}</span></div>
       <button type="button" className="iconbtn priv only-mob" aria-label={'Privacidade deste treino: ' + privacyLabel(priv)} aria-haspopup="dialog" onClick={() => setPrivOpen(true)}><PrivacyIcon p={priv} size={22} /></button>
       <button type="button" className="iconbtn only-mob" aria-label="Mais opções do treino" aria-haspopup="dialog" onClick={() => setMenu(true)}><IconDotsVertical size={22} stroke={1.75} /></button>
     </div>
@@ -339,7 +339,7 @@ export function Treino({ id }: { id: string }) {
   const fotos = (
     <Card className="tv-fotos">
       <div className="row between" style={{ alignItems: 'flex-start' }}>
-        <div className="stack" style={{ gap: 2 }}><h2 className="lead">Fotos do percurso</h2><p className="apoio muted">{tr ? 'Encaixadas no mapa pelo horário' : 'Sem trajeto salvo: as fotos ficam em Fora do percurso'}</p></div>
+        <div className="stack" style={{ gap: 2 }}><h2 className="lead">Fotos do percurso</h2><p className="f-apoio muted">{tr ? 'Encaixadas no mapa pelo horário' : 'Sem trajeto salvo: as fotos ficam em Fora do percurso'}</p></div>
         <button type="button" className="btn" style={{ minHeight: 48 }} onClick={() => photoRef.current?.click()} disabled={!!busy}><IconPhotoPlus size={18} stroke={1.75} aria-hidden="true" />Adicionar</button>
       </div>
       {onRoute.length ? <div className="photos-row">{onRoute.map((p, k) => (
@@ -350,7 +350,7 @@ export function Treino({ id }: { id: string }) {
           <figure key={p.id} className="photo-fig"><button type="button" onClick={() => setPhotoOpen(p.id)} aria-label={'Abrir a foto ' + (k + 1) + ' fora do percurso'}><img src={p.url} alt="" /></button><figcaption>{p.taken ? p.taken.slice(11, 16) : 'sem horário'}</figcaption></figure>))}</div>
         <p className="hint">Tiradas a mais de 10 min do treino ou sem horário. Abra a foto para posicioná-la no trajeto.</p>
       </>) : null}
-      {!photos.length ? <p className="apoio muted">Nenhuma foto. O app encaixa cada uma no ponto do trajeto pelo horário em que foi tirada.</p> : null}
+      {!photos.length ? <p className="f-apoio muted">Nenhuma foto. O app encaixa cada uma no ponto do trajeto pelo horário em que foi tirada.</p> : null}
     </Card>
   );
 
@@ -397,7 +397,7 @@ export function Treino({ id }: { id: string }) {
         {top}
         {controls}
         {popPhoto ? <div className="photo-pop" aria-hidden="true"><img src={popPhoto.url} alt="" /><span>{photoWhere(tr, popPhoto)}</span></div> : null}
-        <div className="tv-replaybar only-desk">{legend}{replay}{vistaUi}{fantasmaUi}</div>
+        {legend || replay || vistaUi || fantasmaUi ? <div className="tv-replaybar only-desk">{legend}{replay}{vistaUi}{fantasmaUi}</div> : null}
       </div>
       <aside className="tv-panel" ref={drawer} aria-label="Detalhes do treino">
         <button type="button" className="tv-handle only-mob" aria-label={snap === 'max' ? 'Recolher detalhes' : 'Expandir detalhes'}
@@ -418,11 +418,11 @@ export function Treino({ id }: { id: string }) {
       ) : null}
       {fantSheet ? (
         <Sheet title="Correr contra" onClose={() => setFantSheet(false)}>
-          <p className="apoio muted">Treinos que fizeram o mesmo percurso (80% em comum e distância até 10% diferente).</p>
+          <p className="f-apoio muted">Treinos que fizeram o mesmo percurso (80% em comum e distância até 10% diferente).</p>
           <div className="fant-lista" role="radiogroup" aria-label="Fantasma">
             {[{ w: null as any, rotulo: 'Sem fantasma' }, ...(cands || [])].map((c: any) => { const on = (c.w ? c.w.id : null) === fantId; return (
               <button key={c.w ? c.w.id : 'nenhum'} type="button" role="radio" aria-checked={on} onClick={() => { setFantId(c.w ? c.w.id : null); setFantSheet(false); }}>
-                <span className="stack grow" style={{ gap: 0 }}><b>{c.rotulo || dayMon(c.w.date)}</b><span className="apoio muted tn">{c.w ? dayMon(c.w.date) + ' · ' + E.hms(c.w.durationSec) + ' · ' + dec(c.w.distKm, 2) + ' km' : 'Só o seu replay'}</span></span>
+                <span className="stack grow" style={{ gap: 0 }}><b>{c.rotulo || dayMon(c.w.date)}</b><span className="f-apoio muted tn">{c.w ? dayMon(c.w.date) + ' · ' + E.hms(c.w.durationSec) + ' · ' + dec(c.w.distKm, 2) + ' km' : 'Só o seu replay'}</span></span>
                 {on ? <IconCheck size={18} stroke={2} aria-hidden="true" color="var(--ciano)" /> : null}
               </button>); })}
           </div>
@@ -433,7 +433,7 @@ export function Treino({ id }: { id: string }) {
       {openPhoto && !placing ? (
         <Sheet title={'Foto ' + photoWhere(tr, openPhoto)} onClose={() => setPhotoOpen(null)}>
           <img className="photo-big" src={openPhoto.url} alt={'Foto do treino, ' + photoWhere(tr, openPhoto)} />
-          {openPhoto.taken ? <p className="apoio muted">Tirada às {openPhoto.taken.slice(11, 16)} de {openPhoto.taken.slice(8, 10)}/{openPhoto.taken.slice(5, 7)}{openPhoto.manual ? ' · posicionada à mão' : ''}</p> : <p className="apoio muted">Sem horário na foto{openPhoto.manual ? ' · posicionada à mão' : ''}</p>}
+          {openPhoto.taken ? <p className="f-apoio muted">Tirada às {openPhoto.taken.slice(11, 16)} de {openPhoto.taken.slice(8, 10)}/{openPhoto.taken.slice(5, 7)}{openPhoto.manual ? ' · posicionada à mão' : ''}</p> : <p className="f-apoio muted">Sem horário na foto{openPhoto.manual ? ' · posicionada à mão' : ''}</p>}
           {tr ? <button type="button" className="btn" onClick={() => setPlacing({ p: openPhoto, i: openPhoto.i != null ? openPhoto.i : 0 })}><IconMapPin {...IC} aria-hidden="true" />{openPhoto.off ? 'Posicionar no trajeto' : 'Mudar de lugar'}</button> : null}
           {!openPhoto.off ? <button type="button" className="btn quiet" onClick={() => { moveToOffRoute(openPhoto); setPhotoOpen(null); }}>Mover para Fora do percurso</button> : null}
           <button type="button" className="btn danger" onClick={() => { if (confirm('Remover esta foto do treino?')) { delPhoto(openPhoto); setPhotoOpen(null); } }}><IconTrash {...IC} aria-hidden="true" />Remover foto</button>

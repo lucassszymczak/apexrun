@@ -41,7 +41,7 @@ export function useRetrospectiva(st: any): Retro | null {
 function Bloco_({ b, children }: { b: Bloco; children?: any }) {
   return (<Card className="retro-b" aria-labelledby={'rb-' + b.tipo}>
     <span className="cap">{b.rotulo}</span>
-    <h2 className="titulo-2" id={'rb-' + b.tipo}>{b.titulo}</h2>
+    <h2 className="f-titulo" id={'rb-' + b.tipo}>{b.titulo}</h2>
     {children}
   </Card>);
 }
@@ -81,8 +81,8 @@ export function Retrospectiva() {
   return (<>
     <PageHead title="Retrospectiva do ciclo" back={href('mais', 'maratona')} />
     <Card className="retro-capa">
-      <span className="apoio muted tn">{noEmoji(R.nome)} · de {ddmmm(R.ini)} a {ddmmm(R.fim)} · {capa.semanas} {capa.semanas === 1 ? 'semana' : 'semanas'}{R.parcial ? ' até agora' : ''}</span>
-      <h1 className="titulo-1">{capa.titulo}</h1>
+      <span className="f-apoio muted tn">{noEmoji(R.nome)} · de {ddmmm(R.ini)} a {ddmmm(R.fim)} · {capa.semanas} {capa.semanas === 1 ? 'semana' : 'semanas'}{R.parcial ? ' até agora' : ''}</span>
+      <h1 className="f-titulo">{capa.titulo}</h1>
       {R.parcial ? <p className="hint">Versão até agora: o ciclo vai até a prova, em {ddmmm(st.race.date)}.</p> : null}
     </Card>
     {R.blocos.slice(1).map((b) => {
@@ -92,7 +92,7 @@ export function Retrospectiva() {
           <div className="retro-barras" role="img" aria-label={'Km por semana: ' + b.barras.map((x: any) => 'semana ' + x.n + ' ' + kmTxt(x.km) + ' km').join(', ')}>
             {b.barras.map((x: any) => <span key={x.n} className={x.n === b.pico ? 'on' : ''} style={{ height: Math.max(2, (x.km / mx) * 100) + '%' }} />)}
           </div>
-          <div className="row between apoio muted tn"><span>{ddmmm(b.barras[0].seg)}</span>{pk ? <span>pico: {kmTxt(pk.km)} km</span> : null}<span>{ddmmm(R.fim)}</span></div>
+          <div className="row between f-apoio muted tn"><span>{ddmmm(b.barras[0].seg)}</span>{pk ? <span>pico: {kmTxt(pk.km)} km</span> : null}<span>{ddmmm(R.fim)}</span></div>
         </Bloco_>);
       }
       if (b.tipo === 'consistencia') return (<Bloco_ key={b.tipo} b={b}>
@@ -111,14 +111,14 @@ export function Retrospectiva() {
           <div className="tbl-wrap"><table className="retro-tbl">
             <thead><tr><th scope="col">Passagem</th><th scope="col" className="n">Plano</th><th scope="col" className="n">Real</th></tr></thead>
             <tbody>{b.linhas.map((l: any) => <tr key={l.rotulo} className={l.rotulo === 'Chegada' ? 'cheg' : ''}><td>{l.rotulo}</td><td className="n">{hms(l.plano)}</td><td className="n"><b>{hms(l.real)}</b></td></tr>)}</tbody>
-          </table></div>) : <p className="apoio">Sem tempo-alvo no ciclo: fica só o tempo final.</p>}
+          </table></div>) : <p className="f-apoio">Sem tempo-alvo no ciclo: fica só o tempo final.</p>}
         <a className="link" href={href('treino', b.wid)}>Ver a prova</a>
       </Bloco_>);
       if (b.tipo === 'segmentos' || b.tipo === 'tenis') {
         if (b.tipo === 'tenis' && sem) return null; // tênis entra junto com segmentos
         return (<Card key={b.tipo} className="retro-b" aria-labelledby="rb-st">
           <span className="cap">{sem && ten ? 'Segmentos e tênis' : b.rotulo}</span>
-          <h2 className="titulo-2" id="rb-st">{(sem || b).titulo}</h2>
+          <h2 className="f-titulo" id="rb-st">{(sem || b).titulo}</h2>
           <ul className="retro-lista">
             {sem ? sem.lista.map((s: any) => <li key={s.id}><a href={href('progresso', 'segmentos', s.id)}><span className="grow">{s.nome}</span><b className="tn" style={{ color: 'var(--ok)' }}>{s.difS} s mais rápido</b></a></li>) : null}
             {ten ? ten.lista.map((t: any) => <li key={t.id}><a href={href('mais', 'equipamentos')}><span className="grow">{t.nome}</span><b className="tn">{kmTxt(t.km)} km no ciclo</b></a></li>) : null}
@@ -130,8 +130,8 @@ export function Retrospectiva() {
     })}
     <Card className="retro-gerar">
       <button type="button" className="btn-primary" onClick={gerar} disabled={gerando} aria-busy={gerando}>{gerando ? 'Gerando…' : 'Gerar Stories'}</button>
-      <span className="apoio muted">{cards.length} {cards.length === 1 ? 'card' : 'cards'} 9:16, só com números e gráficos. Nenhum mapa.</span>
-      <p className="apoio" aria-live="polite" role="status">{msg}</p>
+      <span className="f-apoio muted">{cards.length} {cards.length === 1 ? 'card' : 'cards'} 9:16, só com números e gráficos. Nenhum mapa.</span>
+      <p className="f-apoio" aria-live="polite" role="status">{msg}</p>
       {prev ? (<>
         <div className="retro-prev" ref={prevRef} tabIndex={-1} role="list" aria-label="Prévia dos Stories">
           {prev.map((p, i) => <img role="listitem" key={i} src={p.url} alt={p.alt} width={1080} height={1920} />)}
@@ -150,7 +150,7 @@ export function RetroCardHoje() {
     <Card as="a" href={href('mais', 'retrospectiva')} className="retro-hoje" style={{ color: 'var(--texto)', textDecoration: 'none' }}>
       <div className="row" style={{ gap: 8 }}>
         <IconHistory size={22} stroke={1.75} color="var(--ciano)" aria-hidden="true" />
-        <div className="stack grow" style={{ gap: 2 }}><b>Sua retrospectiva do ciclo está pronta</b><span className="apoio muted">{noEmoji((st.race && st.race.name) || 'Ciclo de prova')}: volume, consistência, recordes e a prova.</span></div>
+        <div className="stack grow" style={{ gap: 2 }}><b>Sua retrospectiva do ciclo está pronta</b><span className="f-apoio muted">{noEmoji((st.race && st.race.name) || 'Ciclo de prova')}: volume, consistência, recordes e a prova.</span></div>
         <span className="link">Ver retrospectiva</span>
       </div>
     </Card>);

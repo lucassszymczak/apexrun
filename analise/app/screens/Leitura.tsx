@@ -108,7 +108,7 @@ export function TirosCard({ w, tr, onPick }: { w: any; tr: Track | null; onPick?
   if (!T) {
     if (escolhida === 'nenhum') return (
       <Card><SecH tema="Tiros" titulo="Sem tiros neste treino" icon={<IconRepeat size={14} stroke={1.75} aria-hidden="true" />} />
-        <p className="apoio muted">Origem: você marcou que não são tiros. <button type="button" className="link" onClick={() => trocarOrigem(w.id, null)}>Voltar ao automático</button></p></Card>);
+        <p className="f-apoio muted">Origem: você marcou que não são tiros. <button type="button" className="link" onClick={() => trocarOrigem(w.id, null)}>Voltar ao automático</button></p></Card>);
     return null;
   }
   const tiros: any[] = T.tiros;
@@ -158,7 +158,7 @@ export function TirosCard({ w, tr, onPick }: { w: any; tr: Track | null; onPick?
         </table>
       </div>
       <div className="row between wrap" style={{ alignItems: 'center' }}>
-        <span className="apoio muted">Origem: {origem}{escolhida ? ' (escolhida por você)' : ''}</span>
+        <span className="f-apoio muted">Origem: {origem}{escolhida ? ' (escolhida por você)' : ''}</span>
         <div className="row" style={{ gap: 8 }}>
           <Kpi doc="tiros" conf={CONF_ORIGEM[origem] || null} value={T.rotulo} band={T.regularidadePct != null ? 'variação de ' + dec(T.regularidadePct, 1) + '% entre os tiros' : undefined} className="link-kpi" label="Sobre os tiros"><Conf level={CONF_ORIGEM[origem] || null} /></Kpi>
           <button type="button" className="btn" onClick={abrirTrocar}>Trocar origem</button>
@@ -166,7 +166,7 @@ export function TirosCard({ w, tr, onPick }: { w: any; tr: Track | null; onPick?
       </div>
       {trocar ? (
         <Sheet title="Origem dos tiros" onClose={() => setTrocar(null)}>
-          <p className="apoio muted">Escolha de onde vêm os tiros deste treino. Os outros números não mudam.</p>
+          <p className="f-apoio muted">Escolha de onde vêm os tiros deste treino. Os outros números não mudam.</p>
           <div className="stack" role="radiogroup" aria-label="Origem dos tiros">
             {trocar.map((o) => {
               const cur = (escolhida || '') === o.k || (!escolhida && ORIGENS[o.k] === origem) || (!escolhida && o.k === 'voltas' && /voltas/.test(origem));

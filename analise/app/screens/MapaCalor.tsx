@@ -90,15 +90,15 @@ export function MapaCalor() {
   const buscar = async () => { await buscarTrajetos(semGarmin.map((w: any) => w.id)); };
   const cor = (f: number) => (f === 0 ? 'var(--texto-2)' : COR_FAIXA[f] === 'var(--ciano)' ? 'var(--ciano-forte)' : COR_FAIXA[f]);
 
-  const mapa = !C ? <div className="trackmap tv-empty"><p className="apoio muted">Lendo os trajetos…</p></div>
-    : !n ? <div className="trackmap tv-empty"><p className="apoio muted" style={{ padding: 24, textAlign: 'center' }}>Nenhum {nome(modal, 1)} com trajeto neste período.</p></div>
+  const mapa = !C ? <div className="trackmap tv-empty"><p className="f-apoio muted">Lendo os trajetos…</p></div>
+    : !n ? <div className="trackmap tv-empty"><p className="f-apoio muted" style={{ padding: 24, textAlign: 'center' }}>Nenhum {nome(modal, 1)} com trajeto neste período.</p></div>
     : fundo && !falhou && navigator.onLine !== false ? <Suspense fallback={<CalorSvg ag={C.ag} linhas={C.linhas} sel={sel ? sel.cells : null} onPick={pick} desc={desc} />}><CalorMap ag={C.ag} linhas={C.linhas} sel={sel ? sel.cells : null} onPick={pick} onFail={(w) => setFalhou(w)} desc={desc} /></Suspense>
     : <CalorSvg ag={C.ag} linhas={C.linhas} sel={sel ? sel.cells : null} onPick={pick} desc={desc} />;
 
   const painel = (<>
     <div className="stack" style={{ gap: 2 }}>
-      <h2 className="titulo-2 tn">{C ? (n ? n + ' ' + nome(modal, n) + ' · cerca de ' + kmTxt(C.resumo.km) + ' km de ruas diferentes' : 'Nenhum ' + nome(modal, 1) + ' com trajeto') : 'Lendo os trajetos…'}</h2>
-      <span className="apoio muted">{SUB[per]}{modal === 'pedal' ? ' · separado da corrida' : ''}</span>
+      <h2 className="f-titulo tn">{C ? (n ? n + ' ' + nome(modal, n) + ' · cerca de ' + kmTxt(C.resumo.km) + ' km de ruas diferentes' : 'Nenhum ' + nome(modal, 1) + ' com trajeto') : 'Lendo os trajetos…'}</h2>
+      <span className="f-apoio muted">{SUB[per]}{modal === 'pedal' ? ' · separado da corrida' : ''}</span>
     </div>
     {sel ? (
       <div className="mc-rua" aria-live="polite">
@@ -109,17 +109,17 @@ export function MapaCalor() {
         </ul>
         {doSel.length > 2 ? <button type="button" className="link mc-ver" aria-expanded={todos} onClick={() => setTodos(!todos)}>{todos ? 'Mostrar menos' : 'Ver os ' + doSel.length + ' treinos'}</button> : null}
       </div>
-    ) : n ? <p className="mc-dica apoio">Toque numa rua para ver {modal === 'pedal' ? 'os pedais' : 'as corridas'} que passaram por ela.</p> : null}
+    ) : n ? <p className="mc-dica f-apoio">Toque numa rua para ver {modal === 'pedal' ? 'os pedais' : 'as corridas'} que passaram por ela.</p> : null}
     {ruas.length ? (
       <div className="mc-teclado" role="group" aria-label="Percorrer as ruas mais frequentes">
         <button type="button" className="btn quiet sm" onClick={() => vaiRua(-1)} aria-label="Rua anterior">Anterior</button>
-        <span className="apoio muted tn" aria-live="polite">{ri >= 0 ? 'Rua ' + (ri + 1) + ' de ' + ruas.length + ', da mais frequente' : 'Ou percorra as ' + ruas.length + ' ruas mais frequentes'}</span>
+        <span className="f-apoio muted tn" aria-live="polite">{ri >= 0 ? 'Rua ' + (ri + 1) + ' de ' + ruas.length + ', da mais frequente' : 'Ou percorra as ' + ruas.length + ' ruas mais frequentes'}</span>
         <button type="button" className="btn quiet sm" onClick={() => vaiRua(1)} aria-label="Próxima rua">Próxima</button>
       </div>) : null}
     {baixando ? <p className="hint" role="status">{baixando}</p> : null}
     {C && C.semTrajeto.length ? (
       <div className="mc-sem">
-        <span className="apoio muted"><IconRoute size={16} stroke={1.75} aria-hidden="true" />{C.semTrajeto.length} {nome(modal, C.semTrajeto.length)} sem trajeto neste aparelho {C.semTrajeto.length === 1 ? 'ficou' : 'ficaram'} de fora.</span>
+        <span className="f-apoio muted"><IconRoute size={16} stroke={1.75} aria-hidden="true" />{C.semTrajeto.length} {nome(modal, C.semTrajeto.length)} sem trajeto neste aparelho {C.semTrajeto.length === 1 ? 'ficou' : 'ficaram'} de fora.</span>
         {semGarmin.length && garminReady() ? <button type="button" className="link mc-ver" disabled={gs.rodando} onClick={buscar}>{gs.rodando ? 'Buscando ' + gs.feito + ' de ' + gs.total + '…' : 'Buscar trajetos antigos'}</button> : null}
       </div>) : null}
     {falhou && fundo ? <p className="hint">Sem as ruas no fundo: {falhou}.</p> : null}

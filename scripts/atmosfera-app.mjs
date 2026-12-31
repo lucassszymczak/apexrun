@@ -9,7 +9,8 @@
 // Uso: node scripts/atmosfera-app.mjs <pasta>   (ROTAS=hoje,treinos  TAMANHOS=pequeno,celular,computador)
 import { spawn } from 'node:child_process';
 import { readFileSync, mkdirSync } from 'node:fs';
-import { dirname, resolve } from 'node:path';
+import { dirname, resolve, join } from 'node:path';
+import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import { GOLDEN_NOW, GOLDEN_TZ } from '../analise/golden/env.mjs';
@@ -17,7 +18,7 @@ import { GOLDEN_NOW, GOLDEN_TZ } from '../analise/golden/env.mjs';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(resolve(root, 'package.json'));
 const { chromium } = require('playwright');
-const out = resolve(process.argv[2] || 'atmosfera'); mkdirSync(out, { recursive: true });
+const out = resolve(process.argv[2] || join(tmpdir(), 'apex-atmosfera')); mkdirSync(out, { recursive: true });
 const payload = readFileSync(resolve(root, 'analise/golden/sintetico.state.json'), 'utf8');
 const PORT = +(process.env.PORTA || 5198);
 const ROTAS = process.env.ROTAS ? process.env.ROTAS.split(',') : ['hoje', 'treinos', 'progresso', 'treino/syn22', 'treino/synBike2', 'mais/config'];

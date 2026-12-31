@@ -85,83 +85,111 @@ Marca: **Apex Performance** (nunca "Apex Run"). Símbolo: o A como trajeto. A l�
 
 ### Cores (tokens)
 
-O tema escuro é o padrão. Use sempre a variável CSS (`var(--magenta)`), nunca o hex solto no componente.
+Visual "Atmosfera" (30/12/2026; pedido e telas em `design/atmosfera/`). O tema segue o sol por padrão. Use sempre a variável CSS (`var(--magenta)`), nunca o hex solto no componente.
 
 | Token | Escuro | Claro | Uso |
 |---|---|---|---|
-| `--noite` | #07080F | #E1E5EE | Fundo da página e do mapa-base |
-| `--superficie` | #1E2436 | #FFFFFF | Cards, gaveta, painel lateral |
-| `--superficie-2` | #2B334B | #EEF0F5 | Campos, chips, linhas, blocos dentro de card |
-| `--linha` | #3A4360 | #BCC3D4 | Bordas e divisórias |
-| `--texto` | #F2F2F7 | #0D0F1A | Texto principal |
-| `--texto-2` | #A3A9B8 | #4B5263 | Texto de apoio |
-| `--texto-3` | #949BAE | #5B6173 | Legendas e unidades |
-| `--magenta` | #E8459A | #C42A7C | Ação principal (uma por tela), preenchimentos e número em destaque de 24 px ou mais |
-| `--magenta-texto` | #F062AC | #B0226C | Texto e número magenta com menos de 24 px (aba ativa, "faltam N dias", links magenta); nunca sobre `--superficie-2` |
+| `--fundo` | #1E2022 | #E3E2E0 | Cor média da textura; fundo quando a textura não aparece |
+| `--textura` | `fundos/escuro.webp` (asfalto) | `fundos/claro.webp` (calcário) | Fundo de ponta a ponta |
+| `--vidro` | rgba(242,242,247,.14) | rgba(255,255,255,.64) | Camada 1 (com desfoque) |
+| `--vidro-borda` | rgba(242,242,247,.22) | rgba(255,255,255,.90) | Borda de todo vidro e cartão |
+| `--superficie-2` | rgba(242,242,247,.16) | rgba(13,15,26,.07) | Camada 2, dentro do vidro: aba ativa, chips, campos |
+| `--vidro-denso` | rgba(46,48,52,.92) | rgba(255,255,255,.90) | Camada 3: dados, gráficos, listas, formulários, folhas |
+| `--painel-mapa` | rgba(38,40,44,.80) | rgba(255,255,255,.80) | Vidro sobre o mapa (topo e gaveta do Treino) |
+| `--superficie` | #3C3E40 | #FAF9F9 | Cartão sólido, sem vidro ("Reduzir transparência") |
+| `--linha` | rgba(242,242,247,.16) | rgba(13,15,26,.16) | Bordas e divisórias |
+| `--noite` | #07080F | #E1E5EE | Fundo do Treino (mapa) e texto sobre chip claro |
+| `--texto` | #FFFFFF | #0D0F1A | Texto principal |
+| `--texto-2` / `--texto-3` | #D3D7E2 | #333B4D | Texto de apoio, legendas e unidades |
+| `--magenta` | #E8459A | #C42A7C | Ação principal (uma por tela) e preenchimentos |
+| `--magenta-texto` | #FFC2DE | #8E1654 | Texto magenta com menos de 24 px |
 | `--on-magenta` | #0D0F1A | #FFFFFF | Texto e ícone sobre magenta |
-| `--ciano` | #22D3EE | #07829F | Seleção, controles grandes e ícones (play, ponto do replay), traços, foco |
-| `--ciano-forte` | #22D3EE | #0B647D | Controle ativo com texto pequeno: segmentado, chip, link, botão secundário |
+| `--ciano` | #22D3EE | #07829F | Seleção, controles grandes, ícones, traços |
+| `--ciano-forte` | #8BE9F7 | #0A5468 | Controle ativo com texto pequeno: segmentado, chip, link, botão secundário |
 | `--on-ciano` | #0D0F1A | #FFFFFF | Texto e ícone sobre `--ciano-forte` |
-| `--violeta` | #5B3FD0 | #5B3FD0 | Pico do símbolo e selo "Recorde pessoal" (o pico é o seu melhor) |
-| `--on-violeta` | #F2F2F7 | #FFFFFF | Texto e ícone sobre violeta (6,1:1 e 6,9:1) |
-| `--zona-1` | #A5F3FC | #07829F | FC Z1 |
-| `--zona-2` | #22D3EE | #4C67D6 | FC Z2 |
-| `--zona-3` | #8B7CF6 | #6D4BD8 | FC Z3 |
-| `--zona-4` | #C24FC8 | #9A3DBD | FC Z4 |
-| `--zona-5` | #E0337F | #B0226C | FC Z5 |
-| `--ok` | #34D399 | #036249 | Estado bom |
-| `--atencao` | #FBBF24 | #92400E | Cautela |
-| `--alerta` | #F87171 | #B91C1C | Risco |
-| `--barra-neutra` | #465072 | #BCC3D4 | Barras neutras de gráfico (trilhos, fundo de barra, fases, anel) |
+| `--foco` | `--ciano` | `--ciano-forte` | Anel de foco (no calcário o `--ciano` fica no limite) |
+| `--violeta` / `--on-violeta` | #5B3FD0 / #F2F2F7 | #5B3FD0 / #FFFFFF | Pico do símbolo e selo "Recorde pessoal" |
+| `--zona-1`…`--zona-5` | #A5F3FC #22D3EE #8B7CF6 #C24FC8 #E0337F | #07829F #4C67D6 #6D4BD8 #9A3DBD #B0226C | Zonas de FC |
+| `--ok` | #8FF0CC | #03563F | Estado bom |
+| `--atencao` | #FFD98A | #6E2F0A | Cautela |
+| `--alerta` | #F87171 | #B91C1C | Risco: borda, ícone e preenchimento |
+| `--alerta-texto` | #FFC9C9 | #8F1515 | Palavra de alerta |
+| `--barra-neutra` | #465072 | #BCC3D4 | Barras neutras de gráfico |
 | `--rua-mapa` | #3A4360 | #BCC3D4 | Ruas do mapa |
-| `--painel-mapa` | rgba(30,36,54,0.92) | rgba(246,247,251,0.9) | Painéis e botões sobre o mapa |
+| `--mapa-terra`, `--mapa-linha`, `--mapa-texto`, `--mapa-texto-3` | #1E2436 … | #FFFFFF … | Só do mapa: os valores de antes da Atmosfera |
+| `--barra-status` | transparente | rgba(7,8,15,.56) | Faixa sob o relógio do iPhone (texto branco, 5,6:1) |
 | `--marca-noite` | #0D0F1A | #0D0F1A | Fixo: fundo das imagens compartilhadas |
 
-Paleta de superfícies (29/12/2026): card contra fundo 1,30:1 no escuro e 1,26:1 no claro. Todos os textos (`--texto`, `--texto-2`, `--texto-3`) passam de 4,5:1 sobre `--noite`, `--superficie` e `--superficie-2`; `--ciano-forte`, `--ok`, `--atencao` e `--alerta` também. `--magenta-texto` passa de 4,5:1 sobre `--noite` e `--superficie`. `--ciano` e as zonas passam de 3:1 sobre fundo e card. No claro, `#0B647D` sobre branco 6,7:1, sobre `#EEF0F5` 5,9:1 e branco sobre ele 6,7:1. O `--ciano` claro (`#07829F`) não chega a 4,5:1 com texto pequeno sobre `--superficie-2`: por isso existe o `--ciano-forte`. `tests/contraste.test.ts` confere tudo isso direto no `tokens.css`.
+Contraste: todos os textos passam de 4,5:1 em cada camada (vidro, camada 2, denso e mapa) composta sobre `--fundo`, e direto na textura contra os pixels mais claros (escuro) ou mais escuros (claro) da imagem, descartando 0,5%. Traço, ícone e foco: 3:1 ou mais. `tests/contraste.test.ts` confere tudo isso direto no `tokens.css` e nas texturas.
 
 `design/tokens.css` já traz tudo isso pronto, nos dois temas (`[data-theme="dark"]` e `[data-theme="light"]`).
 
-As telas de `design/telas*/` valem para layout, tamanhos e textos. As cores vêm sempre do `tokens.css`: onde a tela de design e o `tokens.css` divergirem, vale o `tokens.css`.
+O visual vem de `design/atmosfera/`. As telas antigas de `design/telas*/` ficam como histórico: valem para conteúdo e textos, não para tamanhos, espaços nem cores.
 
 ### Regras de uso das cores
 
-1. **Magenta em texto:** texto e número magenta com menos de 24 px usam `--magenta-texto`. De 24 px para cima, e em todo preenchimento, `--magenta`. Nunca `--magenta-texto` sobre `--superficie-2` (onde o card é `--superficie-2`, como no painel do Treino, a linha em magenta ganha fundo `--superficie`).
-2. **Marca fixa:** tudo que é desenhado em imagem ou canvas para compartilhar (Stories, Feed, plano de prova, retrospectiva e vídeo) usa `--marca-noite` e os tons de antes da troca de paleta, fixos em `share/card.ts` (`MARCA_FIXA`) e `share/video-treino.ts` (`VIDEO_FIXO`), cada um com comentário. Os PNGs não mudam com a paleta do app.
-3. **Mapa:** água em `--noite`, terra em `--superficie` e ruas em `--rua-mapa` (o "Só trajeto" não tem ruas: fundo `--noite`). O MapLibre recebe as cores por JavaScript (`recolore`); ao trocar o tema com o mapa aberto, `seguirTema` refaz o estilo, as ruas e o trajeto na hora.
-4. **Painéis sobre o mapa:** fundo `--painel-mapa` e borda `--linha`. É a única transparência permitida.
-5. **Barras neutras de gráfico:** `--barra-neutra`. A barra em destaque continua `--ciano`; as de outras cores ficam como estão.
-6. **Todo card com borda:** card em `--superficie` tem 1 px em `--linha`, descontado do espaço interno (o tamanho não muda).
-7. **Superfície dentro de superfície:** bloco interno de um card usa `--superficie-2`, nunca `--noite`. `--superficie` direto dentro de `--superficie` só com borda.
-8. **Fundos tingidos** (verde, âmbar ou vermelho a 10% a 16%) só dentro de cards, nunca direto sobre o fundo da página.
-9. **Foco:** anel em `--ciano`, 2 px, afastado 2 px.
-10. **Violeta:** cor da marca; sempre com a palavra ao lado. Não muda.
+1. **Magenta em texto:** texto magenta com menos de 24 px usa `--magenta-texto`. De 24 px para cima, e em todo preenchimento, `--magenta`.
+2. **Marca fixa:** tudo que é desenhado em imagem ou canvas para compartilhar (Stories, Feed, plano de prova, retrospectiva e vídeo) usa `--marca-noite` e os tons de antes, fixos em `share/card.ts` (`MARCA_FIXA`) e `share/video-treino.ts` (`VIDEO_FIXO`), cada um com comentário. Os PNGs não mudam com a paleta do app.
+3. **Mapa:** usa os tokens `--mapa-*` (os valores de antes da Atmosfera), água em `--noite` e ruas em `--rua-mapa` ("Só trajeto": fundo `--noite`). O MapLibre recebe as cores por JavaScript (`recolore`); ao trocar o tema com o mapa aberto, `seguirTema` refaz o estilo, as ruas e o trajeto na hora. No Treino e no Mapa de calor o mapa é o fundo: sem textura.
+4. **Barras neutras de gráfico:** `--barra-neutra`. A barra em destaque continua `--ciano`.
+5. **Fundos tingidos** (verde, âmbar ou vermelho a 10% a 16%) só dentro de cartões, nunca direto sobre a textura.
+6. **Foco:** anel de 2 px em `--foco`, afastado 2 px.
+7. **Violeta:** cor da marca; sempre com a palavra ao lado. Não muda.
+
+### Fundo e vidro
+
+- **Texturas:** `design/atmosfera/fundos/escuro.webp` (asfalto) e `claro.webp` (pedrisco de calcário), quadrados de 2048 px exibidos a 1024 px, repetidos sem emenda, numa camada fixa atrás de tudo (`body::before`). Só o estúdio as altera: o Code não edita nem recria as texturas.
+- **Três camadas, só com os tokens:**
+  - camada 1, `.vidro` (desfoque de 24 px): sinais do dia, último treino, Coach, plano, barra inferior e trilho;
+  - camada 2, `--superficie-2`, dentro do vidro e sem outro desfoque: aba ativa, chips, campos. Nunca um vidro dentro de outro;
+  - camada 3, `.card` (denso, `--vidro-denso`): tabelas, listas, formulários, folhas, menus e avisos. **Todo gráfico fica no denso.**
+  - sobre o mapa, `.vidro.mapa` (`--painel-mapa`): topo e gaveta do Treino; a gaveta expandida usa o denso.
+- **No máximo 6 desfoques visíveis ao mesmo tempo.** Lista longa é um vidro com linhas dentro, não um vidro por linha.
+- **Sem vidro:** sem `backdrop-filter` no navegador, com `prefers-reduced-transparency`, com `prefers-contrast: more` ou com "Reduzir transparência" (Configurações › Aparência, chave `apex.transparencia`) ligado, os cartões usam `--superficie` sólido e o fundo fica liso em `--fundo`.
+- Continuam proibidos degradê, sombra pesada, brilho e emoji.
+
+### Tema conforme o sol
+
+- `analise/sol.mjs` (equação solar da NOAA): claro do nascer ao pôr do sol, escuro no resto, no ponto da previsão (`pontoDaPrevisao`), calculado no aparelho. Sem ponto: 6h e 18h. A localização do iPhone não é pedida.
+- Confere a cada minuto e ao voltar para o app; a troca automática é uma passagem de 300 ms (direta com `prefers-reduced-motion`) e nunca acontece com folha, formulário ou replay abertos. A escolha manual troca na hora.
+- Configurações › Aparência › Tema: "Conforme o sol" (padrão), "Claro", "Escuro" e "Conforme o celular". Fica em `apex.tema` (no backup, em `EXTRA_KEYS`); `apex.theme` continua só com os valores antigos, porque a página antiga também o lê.
+- O script antes da primeira pintura (`analise/index.html`) decide o tema com o nascer e o pôr guardados, sem piscar.
+
+### Número principal
+
+Um único número de 72 px por tela (`Heroi` em `ui.tsx`, classe `.f-heroi`), no topo, direto sobre a textura, com rótulo de 13 px em cima e, embaixo, estado (ícone e palavra) e uma frase de 16 px. O leitor de tela lê rótulo, número e estado juntos. Só valores que a tela já mostrava.
+
+| Tela | Número de 72 px | Se faltar |
+|---|---|---|
+| Hoje | Prontidão | sem treinos: estado vazio, sem 72 |
+| Treino | distância (na gaveta, sobre o mapa) | duração |
+| Progresso | variação do EF, com a frase pelo sinal (> +2 "Mesmo ritmo, menos esforço"; ±2 "Economia estável"; < −2 "Mais esforço no mesmo ritmo") | TSB |
+| Treinos | km do mês atual | — |
+| Ciclo | dias até a prova | — |
+| Relatório | km da semana | — |
+| Recuperação | pontuação de recuperação | — |
+| Plano de prova | tempo-alvo | — |
+| Resumo | distância | duração |
+| Outras telas | nenhum; título de 28 px | — |
 
 ### Tipografia
 
 - Uma família só: **Outfit**, servida pelo próprio app (`@fontsource/outfit`, pesos 400 e 500). Nada de 600 ou 700.
-- Escala (tamanho/altura de linha):
-  - display 48/52
-  - titulo-1 32/38
-  - titulo-2 20/26
-  - subtitulo 16/22
-  - corpo 15/22
-  - apoio 13/18
-  - legenda 11/14 (peso 500, com 0,4 px de espaçamento entre letras)
-  - numero-grande 40/44
-  - numero 20/24
-- Mínimo de 11 px em qualquer texto.
+- **Só quatro tamanhos (tamanho/altura de linha):**
+  - `.f-heroi` 72/72: o número principal da tela;
+  - `.f-numero` 28/32: números de apoio; `.f-titulo` 28/32: título de tela sem número principal;
+  - `.f-texto` 16/24: texto, títulos de cartão (16, peso 500) e botões;
+  - `.f-apoio` 13/16: apoio, legendas, rótulos de gráfico e de mapa.
+- Hierarquia dentro do mesmo tamanho vem do peso (400 ou 500) e da cor. Rótulos que se tocam: mostre menos rótulos, não diminua a letra.
+- "km" e "/km" ao lado do 72 usam 28. O número principal cabe em 320 px; se não couber, a unidade desce.
 - Todo número de treino usa `font-variant-numeric: tabular-nums`.
 
 ### Espaço e forma
 
-- Espaçamento em múltiplos de 4: 4, 8, 12, 16, 24 e 32 px. Card com padding de 16; distância entre blocos de 24.
-- Raios:
-  - 8: chips, campos, botões pequenos
-  - 12: cards e botão principal
-  - 16: cards grandes e cards de compartilhamento
-  - 22: topo da gaveta do mapa
-  - 999: seletores segmentados
-- Superfícies se separam por tom e por `--linha`, sem sombra. A única transparência permitida é a dos painéis sobre o mapa: `--painel-mapa` + borda `--linha`.
+- **Grade de 8:** todo `padding`, `margin`, `gap`, altura de controle e raio é múltiplo de 8 (tokens `--e1`…`--e8`). Botões de 48; itens da barra inferior de 56; padding do cartão 16 (24 no computador); entre cartões 8 no celular e 16 no computador; margem da tela 16. Área de toque mínima: 48.
+- **Raios:** 8 (`--r1`: chips quadrados, campos), 16 (`--r2`: botões, cartões internos), 24 (`--r3`: cartões e vidro) e 999 (pílula).
+- **Exceções:** linhas de 1 px, foco de 2 px, puxador da gaveta (40×4), coordenadas dentro de SVG, gráficos e mapa, marcas de gráfico menores que 8, áreas seguras do iPhone e larguras fluidas. `tests/grade.test.ts` varre o CSS e os estilos inline de `analise/app/` (fora `share/`) e lista cada exceção.
+- Superfícies se separam por tom e pela borda `--vidro-borda`, sem sombra.
 
 ### Ícones
 
@@ -170,17 +198,17 @@ As telas de `design/telas*/` valem para layout, tamanhos e textos. As cores vêm
 
 ## Componentes (estilo)
 
-- **Botão principal:** fundo `--magenta`, texto `--on-magenta`, altura 48 (44 no computador), raio 12, Outfit 500 16 px. **Só um por tela.**
+- **Botão principal:** fundo `--magenta`, texto `--on-magenta`, altura 48, raio 16, Outfit 500 16 px. **Só um por tela.**
 - **Botão secundário:** borda 1 px `--ciano-forte` (texto `--ciano-forte`) ou `--linha`, fundo transparente.
-- **Seletor segmentado** (Ruas / Só trajeto, Stories / Feed, Corrida / Bike): trilho `--superficie` com borda `--linha` e raio 999. A opção ativa fica em `--ciano-forte` com texto `--on-ciano`. Quando é escolha única, é `role="radiogroup"` com `aria-checked`.
-- **Chip de filtro** (cor do trajeto, tipo de treino): raio 999 ou 8. Ativo = fundo `--texto` e texto `--noite`, ou borda e texto `--ciano-forte` sobre `--superficie-2` (inativo: borda `--linha` sobre `--superficie`). Alvo de toque de 44 px mesmo quando o desenho é menor.
-- **Filtros da lista de Treinos:** três grupos que não se confundem. Primeiro, a busca com o botão de período ao lado (menu: Tudo, 30 dias, 90 dias, 12 meses). Depois, a modalidade em seletor segmentado. Por último, o rótulo "Tipo de treino" e uma linha única de chips com rolagem horizontal. Sem card em volta; 14 a 16 px entre os grupos e 6 a 8 px dentro deles.
-- **Card:** `--superficie`, borda 1 px `--linha`, raio 12 a 16, padding 16 a 20 (contando a borda), sem sombra.
-- **Gaveta do Treino (celular):** 3 alturas (recolhida, média e expandida), arrastável, com puxador de 36×4 em `--linha`. No computador, vira um painel fixo de 380 a 440 px à direita.
-- **Folha do KPI:** abre ao tocar em qualquer número. Mostra nome, o que significa (1 linha), seu valor e faixa, confiança e "Ver no Livro de fórmulas".
+- **Seletor segmentado** (Ruas / Só trajeto, Stories / Feed, Corrida / Bike): trilho `--superficie-2` com borda `--linha` e raio 999, opções de 48. A ativa fica em `--ciano-forte` com texto `--on-ciano`. Quando é escolha única, é `role="radiogroup"` com `aria-checked`.
+- **Chip de filtro:** raio 999. Ativo = fundo `--texto` e texto `--fundo`, ou borda e texto `--ciano-forte`. Alvo de toque de 48 px mesmo quando o desenho é menor.
+- **Filtros da lista de Treinos:** a busca com o botão de período ao lado (menu: Tudo, 30 dias, 90 dias, 12 meses); a modalidade em seletor segmentado; o rótulo "Tipo de treino" e uma linha de chips com rolagem horizontal. Sem cartão em volta.
+- **Cartão:** `.card` (denso) ou `.card.vidro` (camada 1), borda 1 px `--vidro-borda`, raio 24, padding 16 (24 no computador), sem sombra.
+- **Gaveta do Treino (celular):** 3 alturas (recolhida, média e expandida), arrastável, com puxador de 40×4. Recolhida, flutua com 16 px dos lados e raio 24. No computador, vira um painel flutuante à direita.
+- **Folha do KPI:** abre ao tocar em qualquer número. Mostra nome, o que significa (1 linha), seu valor e faixa, confiança e "Ver no Livro de fórmulas". Folhas são densas e com desfoque.
 - **Legenda de zonas:** sempre os 5 tons + os rótulos Z1 e Z5 (ou "lento/rápido", "descida/subida", "a favor/contra"). A cor nunca aparece sozinha.
-- **Estados:** sempre ícone + palavra (`--ok`, `--atencao`, `--alerta`).
-- **Navegação:** no celular, barra inferior com Hoje, Treinos, botão central "+" (círculo magenta de 52 px), Progresso e Mais. No computador, trilho lateral de 220 a 240 px com o logo, os mesmos destinos, os itens de "Mais" listados e o botão "Importar treino".
+- **Estados:** sempre ícone + palavra (`--ok`, `--atencao`, `--alerta` com `--alerta-texto` na palavra).
+- **Navegação:** no celular, barra inferior em vidro, flutuando a 16 px dos lados e `max(16px, --safe-bottom)` embaixo, raio 24, com Hoje, Treinos, botão central "+" (círculo magenta de 56 px), Progresso e Mais; a aba ativa tem fundo `--superficie-2`, peso 500 e `aria-current`. No computador, trilho de 232 px em vidro, a 24 px das bordas, com o logo, os mesmos destinos, os itens de "Mais" e o botão "Importar treino".
   - Quando o Hoje tem treinos para completar, a ação principal é "Completar treino" (magenta) e o "+" vira contorno `--ciano-forte`. No computador, "Hoje" ganha um contador em `--atencao`, e o pé do trilho mostra o status do Garmin.
 
 ### Componentes da Fase 2
@@ -190,7 +218,7 @@ As telas de `design/telas*/` valem para layout, tamanhos e textos. As cores vêm
   - cada linha com nome, data, 3 números e o selo "Para completar" (`--atencao`);
   - botão "Completar treino".
 - **História do treino:**
-  - card em `--superficie-2`, com 3 linhas de ícone + frase, sempre nesta ordem: check em `--ok` (o que foi bem), alerta em `--atencao` (o que observar), seta em `--ciano` (amanhã);
+  - cartão denso, com 3 linhas de ícone + frase, sempre nesta ordem: check em `--ok` (o que foi bem), alerta em `--atencao` (o que observar), seta em `--ciano` (amanhã);
   - frases curtas, com o número que as sustenta.
 - **Títulos de seção na leitura:** rótulo pequeno com o tema ("Tiros · 6 × 800 m") e, embaixo, o título com a conclusão ("Regulares até o 5º tiro").
 - **Tiros:**
@@ -246,7 +274,7 @@ As telas de `design/telas*/` valem para layout, tamanhos e textos. As cores vêm
   - tendência com seta e palavra: mais rápido em `--ok`, mais lento em `--atencao`, estável em `--texto-2`.
 - **"Seu melhor":** o mesmo selo do recorde pessoal (fundo `--violeta`, losango, texto `--on-violeta`). Os outros lugares aparecem em texto ("3º de 22").
 - **Evolução do segmento:** gráfico de linha do tempo ajustado, com "mais alto = mais rápido" escrito e o melhor marcado com o losango.
-- **Grade de consistência:** botões de 44 px, um por semana.
+- **Grade de consistência:** botões de 48 px, um por semana.
   - Consistente: fundo `--ok` a 16%, borda e check em `--ok`.
   - Parcial: borda e meio círculo em `--atencao`.
   - Sem treino: borda `--linha` e traço `--texto-3`.
@@ -268,7 +296,7 @@ As telas de `design/telas*/` valem para layout, tamanhos e textos. As cores vêm
   - cada região é um `<button>` com `aria-label` (nome, lado e dor);
   - intensidade de 1 a 3 em `--atencao` a 50%, de 4 a 6 em `--atencao` e de 7 a 10 em `--alerta`, sempre com o número dentro da região;
   - a região selecionada ganha contorno `--ciano`;
-  - o seletor de intensidade tem − e + de 44 px;
+  - o seletor de intensidade tem − e + de 48 px;
   - a lista "Marcadas: …" aparece em palavras.
 - **Barra de equipamento:** `--ciano` até 90% do limite, `--atencao` a partir de 90%, com "N de M km" escrito. Sem limite: só os km, e o link "Definir limite".
 - **"O que mudou" (Resumo):**
@@ -280,24 +308,25 @@ As telas de `design/telas*/` valem para layout, tamanhos e textos. As cores vêm
 ## Área segura do iPhone
 
 - `<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">`. Use `--safe-top`, `--safe-bottom`, `--safe-left` e `--safe-right` (`design/tokens.css`; valem `env(safe-area-inset-*)`). Nunca use o `env()` direto no componente.
-- **Topo das telas:** `padding-top: calc(var(--safe-top) + 12px)`. Uma faixa fixa da altura de `--safe-top` (`.app::before`) cobre o conteúdo rolado, para nada aparecer atrás do relógio.
-- **Barra inferior:** 64 px úteis + `padding-bottom: var(--safe-bottom)`.
-- **Treino:** o mapa vai até a borda. A barra do topo fica em `top: calc(var(--safe-top) + 12px)`, e a gaveta soma `--safe-bottom`.
+- **Topo das telas:** `padding-top: calc(var(--safe-top) + 16px)`. Uma faixa fixa da altura de `--safe-top` (`.app::before`) cobre o conteúdo rolado: no escuro, o mesmo vidro, sem borda; no claro, `--barra-status`.
+- **Barra inferior:** flutua a `max(16px, var(--safe-bottom))` da borda de baixo; o conteúdo ganha folga no fim para nada ficar atrás dela.
+- **Treino:** o mapa vai até a borda. A barra do topo fica em `top: calc(var(--safe-top) + 16px)`, e a gaveta soma `--safe-bottom`.
 - **Folhas e modais:** `--safe-bottom` embaixo, e a altura máxima desconta `--safe-top`.
 - **Paisagem:** `padding-left/right` com `--safe-left` e `--safe-right`.
 - **Barra de status:**
-  - `apple-mobile-web-app-status-bar-style` = `black-translucent`: o app instalado desenha por baixo da barra, com texto branco. Por isso, no app instalado, a faixa sob a barra usa `--barra-status` (`#07080F`) nos dois temas.
+  - `apple-mobile-web-app-status-bar-style` = `black-translucent`: o app instalado desenha por baixo da barra, com texto sempre branco. Por isso a faixa sob a barra é transparente no escuro e `--barra-status` no claro (5,6:1).
   - O mapa escuro do Treino fica sem a faixa.
-  - `theme-color` tem duas metas com `media`: escuro `#07080F` e claro `#E1E5EE`. O manifest não muda. O JS (`app/theme.ts`) troca as duas quando o tema é escolhido à mão.
+  - `theme-color` tem duas metas com `media`: escuro `#1E2022` e claro `#E3E2E0`. O manifest não muda. O JS (`app/theme.ts`) troca as duas quando o tema muda.
 
 ## Acessibilidade
 
-- Contraste de texto de 4,5:1 ou mais (os tokens já passam).
-- Alvos de toque de no mínimo 44×44 px.
+- Contraste de texto de 4,5:1 ou mais em todas as camadas (os tokens já passam); traço, ícone e foco, 3:1.
+- Alvos de toque de no mínimo 48×48 px.
 - Botões e links de verdade (`<button>`, `<a>`), `<label>` em todo campo, `aria-label` em botão só de ícone.
-- Anel de foco: 2 px sólido `--ciano`, afastado 2 px do elemento.
+- Anel de foco: 2 px sólido `--foco`, afastado 2 px do elemento.
 - Navegação completa por teclado no computador, inclusive o play, o gráfico ligado ao mapa (setas movem o cursor) e a gaveta.
-- Respeite `prefers-reduced-motion`: o replay continua manual, sem animações decorativas.
+- Respeite `prefers-reduced-motion`: o replay continua manual, sem animações decorativas, e a troca de tema é direta.
+- Com o texto do sistema ampliado em 200%, nada é cortado.
 - O mapa tem descrição textual (distância, sentido, largada/chegada) para leitor de tela.
 
 ## Voz e texto
@@ -311,7 +340,8 @@ As telas de `design/telas*/` valem para layout, tamanhos e textos. As cores vêm
 ## O que não fazer
 
 - Não mudar fórmulas, limiares, arredondamentos ou o formato de `apex.analise.v1`.
-- Não usar emoji, degradê, sombra pesada, glassmorphism exagerado nem mais de uma cor de ação por tela.
+- Não usar emoji, degradê, sombra pesada, brilho nem mais de uma cor de ação por tela. Vidro só com os tokens e as três camadas, no máximo 6 desfoques visíveis.
+- Não editar nem recriar as texturas de `design/atmosfera/fundos/`.
 - Não usar `tile.openstreetmap.org` diretamente: o mapa é MapLibre + OpenFreeMap, e "Só trajeto" funciona sem internet.
 - Não depender do GPS das fotos: o iPhone remove a localização. Encaixe pela data e hora da foto (EXIF `DateTimeOriginal`) comparadas com o .FIT.
 - Não mostrar o início e o fim do trajeto quando a privacidade do treino mandar ocultar, em nenhum card ou tela compartilhada.

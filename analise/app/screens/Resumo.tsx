@@ -54,10 +54,10 @@ export function Resumo({ id }: { id: string }) {
           {R.itens.map((it, i) => (
             <li key={i}><a href={destino(it, w.id)} className={it.tom === 'atencao' ? 'atencao' : ''}>
               <Icone it={it} />
-              <span className="stack grow" style={{ gap: 0 }}><span className="apoio muted">{rotulo[it.tipo]}</span><b>{it.texto}</b></span>
+              <span className="stack grow" style={{ gap: 0 }}><span className="f-apoio muted">{rotulo[it.tipo]}</span><b>{it.texto}</b></span>
             </a></li>))}
         </ul>
-      ) : <p className="apoio">Nada mudou nos seus números com este treino.</p>}
+      ) : <p className="f-apoio">Nada mudou nos seus números com este treino.</p>}
       <span className="hint">Só aparece o que mudou com este treino.</span>
     </Card>
     <div className="res-acoes">

@@ -121,7 +121,7 @@ export function TreinoForm({ id = null, prefill = null, fromFit = false, onCance
         <div className="stat"><span className="v">{dur(prefill.durationSec)}</span><span className="l">tempo</span></div>
         {prefill.hrAvg ? <div className="stat"><span className="v">{prefill.hrAvg}</span><span className="l">bpm médio</span></div> : null}
       </div>
-      <ul className="insights apoio">
+      <ul className="insights f-apoio">
         <li><IconCircleCheck size={18} stroke={1.75} color="var(--ok)" aria-hidden="true" /><span>{E.isBike(prefill)
           ? 'Bike lida do .FIT: tempo, FC, zonas e calorias já entraram — vai para a carga (TRIMP) e a forma.'
           : 'Dados do relógio já entraram: distância, FC, cadência, elevação' + (prefill.splits ? ' e ' + prefill.splits.length + ' splits por km' : '') + '.'}</span></li>
@@ -151,7 +151,7 @@ export function TreinoForm({ id = null, prefill = null, fromFit = false, onCance
       <div className="col">
       <DigaComoFoi equipamentos={(st.athlete && st.athlete.equipamentos) || []} onFill={onFala} />
       <Card>
-        <div className="stack" style={{ gap: 2 }}><h2 className="lead">Percepção e recuperação</h2><p className="apoio muted">Só você sabe; o relógio não grava.</p></div>
+        <div className="stack" style={{ gap: 2 }}><h2 className="lead">Percepção e recuperação</h2><p className="f-apoio muted">Só você sabe; o relógio não grava.</p></div>
         <div className="field">
           <span className="lab" id="rpe-l">Esforço (RPE){pelaFala.rpe ? <span className="pela-fala-tag"> · pela fala</span> : null}</span>
           <div className={'row' + (pelaFala.rpe ? ' pela-fala' : '')} style={{ gap: 8, flexWrap: 'wrap' }} role="group" aria-labelledby="rpe-l">
@@ -172,10 +172,10 @@ export function TreinoForm({ id = null, prefill = null, fromFit = false, onCance
       </div>
       <div className="col">
       <section className="card corpo" aria-labelledby="h-corpo">
-        <div className="row between" style={{ alignItems: 'baseline' }}><h2 id="h-corpo" className="lead">Onde doeu?{pelaFala.regs ? <span className="pela-fala-tag"> · pela fala</span> : null}</h2><span className="apoio muted">toque na região</span></div>
+        <div className="row between" style={{ alignItems: 'baseline' }}><h2 id="h-corpo" className="lead">Onde doeu?{pelaFala.regs ? <span className="pela-fala-tag"> · pela fala</span> : null}</h2><span className="f-apoio muted">toque na região</span></div>
         <Pendencias pend={pendF} onLado={(p, l) => { const k = chave(p.id, l); setRegs({ ...regs, [k]: p.int != null ? p.int : (regs[k] || 0) }); setSelR(k); setPendR(pendF.filter((x) => x !== p)); }} onSel={(k) => { setSelR(k); setPendR(pendF.filter((x) => chave(x.id, x.lado) !== k)); }} />
         <MapaCorpo regs={regs} setRegs={setRegs} sel={selR} setSel={setSelR} />
-        <p className="apoio" aria-live="polite">{listaMarcadas(regs)}</p>
+        <p className="f-apoio" aria-live="polite">{listaMarcadas(regs)}</p>
         <span className="hint">Registro só do dia de treino. O app mostra o padrão; não faz diagnóstico.</span>
       </section>
       </div>
@@ -210,7 +210,7 @@ export function TreinoForm({ id = null, prefill = null, fromFit = false, onCance
       {!w ? (
         <Card>
           <div className="row between" style={{ alignItems: 'flex-start' }}>
-            <div className="stack" style={{ gap: 2 }}><h2 className="lead">Fotos do percurso</h2><p className="apoio muted">{track ? 'Encaixadas no mapa pelo horário' : 'Sem trajeto: ficam em Fora do percurso'}</p></div>
+            <div className="stack" style={{ gap: 2 }}><h2 className="lead">Fotos do percurso</h2><p className="f-apoio muted">{track ? 'Encaixadas no mapa pelo horário' : 'Sem trajeto: ficam em Fora do percurso'}</p></div>
             <button type="button" className="btn" style={{ minHeight: 48 }} onClick={() => photoInput.current?.click()} disabled={reading}><IconPhotoPlus size={18} stroke={1.75} aria-hidden="true" />{reading ? 'Lendo…' : 'Adicionar'}</button>
           </div>
           <input ref={photoInput} type="file" accept="image/*" multiple className="sr-only" tabIndex={-1} aria-hidden="true" onChange={(e) => { addPend(e.target.files); e.target.value = ''; }} />
@@ -229,7 +229,7 @@ export function TreinoForm({ id = null, prefill = null, fromFit = false, onCance
       </Card>
 
       <details className="acc" open={!fromFit}>
-        <summary>Dados do treino<span className="apoio muted" style={{ fontWeight: 400 }}>{fromFit ? 'vindos do relógio' : ''}</span><span className="chev" aria-hidden="true">›</span></summary>
+        <summary>Dados do treino<span className="f-apoio muted" style={{ fontWeight: 400 }}>{fromFit ? 'vindos do relógio' : ''}</span><span className="chev" aria-hidden="true">›</span></summary>
         <div className="body">
           <div className="form-grid">
             <Field id="f_date" label="Data">{inp('date', { type: 'date' })}</Field>
@@ -252,7 +252,7 @@ export function TreinoForm({ id = null, prefill = null, fromFit = false, onCance
 
       <Card className="priv-row">
         <PrivacyIcon p={priv} size={22} />
-        <div className="stack grow" style={{ gap: 0 }}><span>Privacidade</span><span className="apoio muted">{privacyLabel(priv)}</span></div>
+        <div className="stack grow" style={{ gap: 0 }}><span>Privacidade</span><span className="f-apoio muted">{privacyLabel(priv)}</span></div>
         <button type="button" className="btn quiet" style={{ minHeight: 48 }} onClick={() => setPrivOpen(true)}>Alterar</button>
       </Card>
 

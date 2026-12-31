@@ -133,7 +133,7 @@ export function Coach() {
               <span className={'dot ' + DOT[row.dot]} aria-hidden="true" />
               <div className="grow stack" style={{ gap: 2 }}>
                 <div className="row between"><b>{row.lab}</b>{row.val ? (row.doc ? <Kpi doc={row.doc} value={row.val}><span className="tn">{row.val}</span></Kpi> : <span className="tn">{row.val}</span>) : null}</div>
-                <Rich as="p" className="apoio muted" html={row.read} />
+                <Rich as="p" className="f-apoio muted" html={row.read} />
                 <span className="sr-only">Estado: {DOT_WORD[row.dot]}</span>
               </div>
             </div>
@@ -142,7 +142,7 @@ export function Coach() {
       </Card>
       <Card>
         <CardH icon={<IconTarget {...IC} />} title="Ação · esta semana" />
-        <p className="apoio muted">Prioridade: segurança → desempenho.</p>
+        <p className="f-apoio muted">Prioridade: segurança → desempenho.</p>
         <ul className="insights">{r.acts.map((t, i) => <li key={i}><span className="dot ciano" /><Rich html={t.t} /></li>)}</ul>
       </Card>
     </div>

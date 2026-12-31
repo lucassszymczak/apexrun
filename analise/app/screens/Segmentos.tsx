@@ -60,8 +60,8 @@ function SegItem({ s, st, on }: { s: Segmento; st: any; on?: boolean }) {
       <FormaMini s={s} />
       <span className="stack grow" style={{ gap: 2, minWidth: 0 }}>
         <b className="seg-nome">{s.nome}</b>
-        <span className="apoio muted tn">{km(s.distM)} km · {relevo(s)} · {R.ps.length} passagens</span>
-        {b ? <span className="apoio tn">Melhor {tmm(b.t)}{R.corrida ? (b.tAj != null ? ' · ajustado ' + tmm(b.tAj) : '') : ' · tempo real'}</span> : null}
+        <span className="f-apoio muted tn">{km(s.distM)} km · {relevo(s)} · {R.ps.length} passagens</span>
+        {b ? <span className="f-apoio tn">Melhor {tmm(b.t)}{R.corrida ? (b.tAj != null ? ' · ajustado ' + tmm(b.tAj) : '') : ' · tempo real'}</span> : null}
         <TendenciaTxt td={R.td} />
       </span>
       <IconChevronRight size={18} stroke={1.75} className="faint" aria-hidden="true" />
@@ -139,9 +139,9 @@ function SegDetalhe({ s, st, desk }: { s: Segmento; st: any; desk: boolean }) {
   };
   return (<>
     <div className="stack" style={{ gap: 8 }}>
-      <span className="apoio muted tn">{km(s.distM)} km · {relevo(s, true)} · {s.modal === 'pedal' ? 'pedal' : 'corrida'}</span>
-      <h2 className="titulo-2">{conclusao(R.td, R.ps.length)}</h2>
-      <span className="apoio muted">{R.corrida ? 'No tempo ajustado, que desconta a inclinação e o clima' : 'No tempo real'} · {R.ps.length} passagens</span>
+      <span className="f-apoio muted tn">{km(s.distM)} km · {relevo(s, true)} · {s.modal === 'pedal' ? 'pedal' : 'corrida'}</span>
+      <h2 className="f-titulo">{conclusao(R.td, R.ps.length)}</h2>
+      <span className="f-apoio muted">{R.corrida ? 'No tempo ajustado, que desconta a inclinação e o clima' : 'No tempo real'} · {R.ps.length} passagens</span>
     </div>
     <div className="row wrap" style={{ gap: 8 }}>
       <button type="button" className="btn quiet sm" onClick={() => setRen(s.nome)}><IconPencil size={18} stroke={1.75} aria-hidden="true" />Renomear</button>
@@ -195,7 +195,7 @@ export function Segmentos({ id }: { id: string | null }) {
     <PageHead title="Segmentos" sub="Trechos que você repete, encontrados pelo app" back={href('progresso')} />
     <div className={desk ? 'seg-cols' : ''}>
       <div className="stack" style={{ gap: 8 }}><SegLista modal={modal} setModal={setModal} st={st} selId={alvo ? alvo.id : null} /></div>
-      {desk && alvo ? <div className="stack seg-det" style={{ gap: 16 }}><h2 className="titulo-1">{alvo.nome}</h2><SegDetalhe s={alvo} st={st} desk /></div> : null}
+      {desk && alvo ? <div className="stack seg-det" style={{ gap: 16 }}><h2 className="f-titulo">{alvo.nome}</h2><SegDetalhe s={alvo} st={st} desk /></div> : null}
     </div>
   </>);
 }
@@ -216,8 +216,8 @@ export function SegmentosDoTreino({ w, st, onPick, idxAt }: { w: any; st: any; o
           <li key={x.s.id}>
             <button type="button" onClick={() => { if (idxAt) onPick(idxAt(x.p.ini), idxAt(x.p.ini + x.p.t)); }} disabled={!idxAt} aria-label={x.s.nome + ': destacar no mapa'}>
               <span className="n tn">{i + 1}</span>
-              <span className="stack grow" style={{ gap: 0, minWidth: 0 }}><b className="seg-nome">{x.s.nome}</b><span className="apoio muted tn">{km(x.s.distM)} km · {tmm(x.p.t)}{x.corrida && x.p.tAj != null ? ' · ajustado ' + tmm(x.p.tAj) : ''}</span></span>
-              {x.pos === 0 && x.n >= 2 ? <SeloMelhor /> : <span className="apoio muted tn">{ord(x.pos + 1)} de {x.n}</span>}
+              <span className="stack grow" style={{ gap: 0, minWidth: 0 }}><b className="seg-nome">{x.s.nome}</b><span className="f-apoio muted tn">{km(x.s.distM)} km · {tmm(x.p.t)}{x.corrida && x.p.tAj != null ? ' · ajustado ' + tmm(x.p.tAj) : ''}</span></span>
+              {x.pos === 0 && x.n >= 2 ? <SeloMelhor /> : <span className="f-apoio muted tn">{ord(x.pos + 1)} de {x.n}</span>}
             </button>
           </li>))}
       </ul>

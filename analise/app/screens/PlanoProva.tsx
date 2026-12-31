@@ -140,7 +140,7 @@ export function PlanoProva() {
           <Kpi doc="clima-plano" className="chip" label={'Clima: ' + climaTxt} value={clima.modo === 'previsao' ? '+' + dec((plano.totalS / plano.alvoS - 1) * 100, 1) + '% no tempo' : '0%'} band={climaTxt}>{climaTxt.replace(/^./, (c) => c.toUpperCase())}</Kpi>
         </div>
         {meta!.origem === 'terminar-bem' && realista ? (
-          <p className="apoio muted">Em "Terminar bem", o plano usa a ponta lenta do seu tempo realista: <b className="tn">{metaTxt(realista.lentoS)}</b> (faixa de {metaTxt(realista.rapidoS)} a {metaTxt(realista.lentoS)}, confiança {realista.confianca.toLowerCase()}). Estimativa, não garantia.</p>
+          <p className="f-apoio muted">Em "Terminar bem", o plano usa a ponta lenta do seu tempo realista: <b className="tn">{metaTxt(realista.lentoS)}</b> (faixa de {metaTxt(realista.rapidoS)} a {metaTxt(realista.lentoS)}, confiança {realista.confianca.toLowerCase()}). Estimativa, não garantia.</p>
         ) : null}
         {tr ? <div className="course-map only-desk"><TrackSvg tr={tr} band={(i: number) => { const d = tr.dist[i] as number; return duro && d >= (duro.de - 1) * 1000 && d <= duro.ate * 1000 ? 1 : 0; }} cursor={null} onPick={() => {}} palette={['var(--ciano)', 'var(--atencao)']} />{duro ? <span className="map-cap">Subida do km {duro.de} ao {duro.ate} · +{duro.metros} m</span> : null}</div> : null}
         <Card>
@@ -172,7 +172,7 @@ export function PlanoProva() {
             : clima.motivo === 'sem-previsao' ? (race.course && race.course.perfil.rota ? <>Sem previsão agora (sem internet ou o serviço não respondeu): o plano usa o clima padrão.</> : <>Sem o local da prova (o percurso não tem mapa): o plano usa o clima padrão.</>)
             : <>O plano usa o clima padrão.</>}
         </p>
-        {clima.modo === 'previsao' && plano.linhas.some((l: any) => l.climaPct >= 5) ? <p className="apoio" style={{ color: 'var(--atencao)' }}><IconAlertTriangle size={16} stroke={1.75} aria-hidden="true" style={{ verticalAlign: -3 }} /> Calor forte previsto em parte da prova.</p> : null}
+        {clima.modo === 'previsao' && plano.linhas.some((l: any) => l.climaPct >= 5) ? <p className="f-apoio" style={{ color: 'var(--atencao)' }}><IconAlertTriangle size={16} stroke={1.75} aria-hidden="true" style={{ verticalAlign: -3 }} /> Calor forte previsto em parte da prova.</p> : null}
         <div className="stack" style={{ gap: 8 }}>
           <button type="button" className="btn-primary only-mob" onClick={() => salvar('share')} disabled={!img || busy}><IconDeviceMobile size={20} stroke={1.75} aria-hidden="true" />{img ? 'Salvar no celular' : 'Preparando a imagem…'}</button>
           <button type="button" className="btn-primary only-desk" onClick={() => salvar('baixar')} disabled={!img || busy}><IconDownload size={20} stroke={1.75} aria-hidden="true" />{img ? 'Baixar imagem do plano' : 'Preparando a imagem…'}</button>

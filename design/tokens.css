@@ -92,18 +92,6 @@
   --e1: 8px; --e2: 16px; --e3: 24px; --e4: 32px; --e5: 40px; --e6: 48px; --e7: 56px; --e8: 64px;
   --r1: 8px; --r2: 16px; --r3: 24px;
 
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-5: 24px;
-  --space-6: 32px;
-
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 22px;
-  --radius-pill: 999px;
 
   --font-brand: "Outfit", system-ui, sans-serif;
 
@@ -120,17 +108,7 @@
 .f-numero { font: 500 28px/32px var(--font-brand); font-variant-numeric: tabular-nums; }
 .f-texto { font: 400 16px/24px var(--font-brand); }
 .f-apoio { font: 400 13px/16px var(--font-brand); }
-
-/* Estilos de texto antigos (saem na Etapa 4, quando nada mais os usar) */
-.display { font: 500 72px/72px var(--font-brand); letter-spacing: -2px; }
-.titulo-1 { font: 500 28px/32px var(--font-brand); }
-.titulo-2 { font: 500 28px/32px var(--font-brand); }
-.subtitulo { font: 500 16px/24px var(--font-brand); }
-.corpo { font: 400 16px/24px var(--font-brand); }
-.apoio { font: 400 13px/16px var(--font-brand); }
-.legenda { font: 500 13px/16px var(--font-brand); }
-.numero-grande { font: 500 28px/32px var(--font-brand); font-variant-numeric: tabular-nums; }
-.numero { font: 500 28px/32px var(--font-brand); font-variant-numeric: tabular-nums; }
+.f-titulo { font: 500 28px/32px var(--font-brand); } /* título de tela sem número principal: o mesmo tamanho de .f-numero, sem algarismos tabulares */
 
 /* fundo: uma camada fixa atrás de tudo (a textura fica parada enquanto o conteúdo rola) */
 html { background-color: var(--fundo); }

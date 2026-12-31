@@ -41,7 +41,7 @@ try {
   const A = await device(390, 844);
   await A.page.goto(url('progresso/consistencia'));
   await A.page.waitForSelector('.semanas');
-  const titulo = await A.page.locator('h2.titulo-2').innerText();
+  const titulo = await A.page.locator('h2.f-titulo').innerText();
   ok('título com a conclusão das últimas 12 semanas', titulo === `${esperado.consistentes} das últimas ${esperado.de} semanas foram consistentes.`, titulo);
   const corpo = await A.page.locator('.main').innerText();
   ok('sequência atual e maior', corpo.includes(`${esperado.atual} semanas\nsequência atual`) && corpo.includes(`${esperado.maior} semanas\nsua maior sequência`));
@@ -89,7 +89,7 @@ try {
   const st = await A.page.evaluate(() => JSON.parse(localStorage.getItem('apex.analise.v1')).athlete.treino);
   ok('grava em athlete.treino.metaSemanalH', st && st.metaSemanalH === 3, JSON.stringify(st));
   await A.page.goto(url('progresso/consistencia')); await A.page.waitForSelector('.semanas');
-  const t2 = await A.page.locator('h2.titulo-2').innerText();
+  const t2 = await A.page.locator('h2.f-titulo').innerText();
   ok('com a sua meta, a conta muda', t2 === `${esperadoMeta.consistentes} das últimas ${esperadoMeta.de} semanas foram consistentes.`, t2);
   await A.page.locator('button[aria-label^="Semana de 12/10"]').click();
   ok('a origem passa a ser a sua meta', /de 3h00/.test(await A.page.locator('.cs-detalhe').innerText()) && !(await A.page.locator('.cs-detalhe').innerText()).includes('(padrão)'));

@@ -92,7 +92,7 @@ try {
   const curto = pontos(42.195 * 0.986);
   await M.page.locator('input[type=file]').setInputFiles({ name: 'prova.gpx', mimeType: 'application/gpx+xml', buffer: Buffer.from(gpx(curto)) });
   await M.page.waitForSelector('text=Conferir o percurso');
-  ok('sem dúvida: a revisão mostra o total e a diferença', await M.page.locator('text=/−1,4%/').count() > 0, await M.page.locator('.card .apoio.tn').first().innerText());
+  ok('sem dúvida: a revisão mostra o total e a diferença', await M.page.locator('text=/−1,4%/').count() > 0, await M.page.locator('.card .f-apoio.tn').first().innerText());
   await M.page.getByRole('button', { name: 'Salvar percurso' }).click();
   await M.page.waitForSelector('text=/Trecho mais duro/');
   r = await race(M.page);

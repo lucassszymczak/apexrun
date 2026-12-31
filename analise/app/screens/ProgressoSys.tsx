@@ -21,7 +21,7 @@ export function SysDetail({ sys, c }: { sys: string; c: any }) {
   const Body = { motor: Motor, resist: Resist, mec: Mec, carga: Carga, hidr: Hidr, recup: Recup }[sys] as (p: { c: any }) => any;
   return (<>
     <PageHead title={SYS[sys]} sub="Progresso" back={href('progresso')} right={<PeriodoSel />} />
-    {c.a.alert ? <p className="apoio muted">{noEmoji(c.a.alert)}</p> : null}
+    {c.a.alert ? <p className="f-apoio muted">{noEmoji(c.a.alert)}</p> : null}
     <Body c={c} />
   </>);
 }
@@ -49,7 +49,7 @@ function Motor({ c }: { c: any }) {
       <Card>
         <CardH title="Efficiency Factor · economia do motor" right={<Conf level="alta" />} />
         {latestEF != null ? <div><Kpi doc="efficiency" value={dec(latestEF * 1000, 1) + ' pts'} band={'EF ' + dec(latestEF, 4)}><span className="big">{dec(latestEF * 1000, 1)}<small>pts</small></span></Kpi>
-          <div className="apoio muted tn">economia {efDelta != null ? signed(efDelta, 1) + '% vs. o 1º' : '—'} · EF {dec(latestEF, 4)}</div></div> : null}
+          <div className="f-apoio muted tn">economia {efDelta != null ? signed(efDelta, 1) + '% vs. o 1º' : '—'} · EF {dec(latestEF, 4)}</div></div> : null}
         <LineChart label="EF em pontos por rodagem fácil" series={[{ name: 'Pontos', points: pts }]} yfmt={(v) => dec(v * 1000, 1)} target={a.efBaseline ? { y: efTarget, label: 'meta ' + dec(efTarget * 1000, 1) + ' pts' } : null} />
         <p className="hint"><b>Pontos = o EF ×1000</b> (sem os zeros). Sobe = motor mais econômico. A régua é você mesmo: hoje vs. 6 semanas atrás.{trend ? ' Tendência ' + signed(trend.deltaPct, 1) + '%.' : ''}</p>
       </Card>
@@ -57,7 +57,7 @@ function Motor({ c }: { c: any }) {
         <Card>
           <CardH title="Árvore da Eficiência · decomposição do EF" right={<Conf level="média" />} />
           <p className="tn"><b style={{ fontSize: 16 }}>{dec(curEff.mPerBeat, 3)}</b> m/batimento = <b>{dec(curEff.stepsPerBeat, 3)}</b> passos/bat × <b>{dec(curEff.mPerStep, 3)}</b> m/passo</p>
-          <p className="apoio muted tn">EF = {dec(curEff.mPerBeat / 60, 4)} · cadência {Math.round(curEff.spmMean)} spm · FC {Math.round(curEff.hrMean)} bpm</p>
+          <p className="f-apoio muted tn">EF = {dec(curEff.mPerBeat / 60, 4)} · cadência {Math.round(curEff.spmMean)} spm · FC {Math.round(curEff.hrMean)} bpm</p>
           {tree && tree.dln ? (<>
             <span className="badge ciano">{tree.label}</span>
             <BarChart label="Contribuição para a variação do EF" bars={[
@@ -76,14 +76,14 @@ function Motor({ c }: { c: any }) {
       <Card>
         <CardH title="VO₂máx" />
         <Kpi doc="vo2" value={(vo2Eff || '—') + ' ml/kg'} band={vb ? vb + (vo2Last ? ' · Apple Watch ' + dd(vo2Last.date) : ' (homem 30–39)') : undefined}><span className="big">{vo2Eff != null ? dec(vo2Eff, String(vo2Eff).includes('.') ? 1 : 0) : '—'}<small>ml/kg</small></span></Kpi>
-        {vb ? <span className="apoio muted">{vb}{vo2Last ? ' · Apple Watch ' + dd(vo2Last.date) : ' (homem 30–39)'}</span> : null}
+        {vb ? <span className="f-apoio muted">{vb}{vo2Last ? ' · Apple Watch ' + dd(vo2Last.date) : ' (homem 30–39)'}</span> : null}
         {vo2Eff != null ? <Scale min={30} max={55} val={vo2Eff} valText={String(vo2Eff).replace('.', ',')} segs={[{ to: 36, label: 'Abaixo', c: 'var(--atencao)' }, { to: 42, label: 'Bom', c: 'var(--ok)' }, { to: 52, label: 'Excelente', c: 'var(--ciano)' }, { to: 55, label: 'Elite', c: 'var(--zona-3)' }]} /> : null}
         <p className="hint">Bom 36–42 · excelente 43–52. É o tamanho do motor; o EF é o quanto você aproveita dele.</p>
       </Card>
       <Card>
         <CardH title="Performance Trend" />
         <Kpi doc="performance trend" value={trend ? signed(trend.deltaPct, 1) + '%' : '—'}><span className="big">{trend ? signed(trend.deltaPct, 1) + '%' : '—'}</span></Kpi>
-        <span className="apoio muted">{trend ? (trend.arrow === '↗' ? 'subindo' : trend.arrow === '↘' ? 'caindo' : 'estável') + ' · ' + (trend.enough ? 'janela de 4 sessões' : 'provisório · menos de 3 sessões/janela') : '3 sessões ou mais por janela'}</span>
+        <span className="f-apoio muted">{trend ? (trend.arrow === '↗' ? 'subindo' : trend.arrow === '↘' ? 'caindo' : 'estável') + ' · ' + (trend.enough ? 'janela de 4 sessões' : 'provisório · menos de 3 sessões/janela') : '3 sessões ou mais por janela'}</span>
         <p className="hint">Direção da forma: subindo acima de +2% · estável · caindo abaixo de −2%.</p>
       </Card>
     </div>
@@ -100,7 +100,7 @@ function Motor({ c }: { c: any }) {
     {lastMt && mt ? (
       <Card>
         <CardH title={'Teste do Motor — ' + dd(lastMt.date)} right={<Conf level={lastMt.weather && lastMt.weather.inStandard ? 'alta' : 'média'} />} />
-        {lastMt.weather ? <p className="apoio muted">{Math.round(lastMt.weather.tempC)} °C · orvalho {lastMt.weather.dewC != null ? Math.round(lastMt.weather.dewC) + '°' : '—'} · {lastMt.weather.inStandard ? <b>clima padrão</b> : <b style={{ color: 'var(--atencao)' }}>fora do padrão</b>}{lastMt.weather.tags && lastMt.weather.tags.length ? ' · ' + lastMt.weather.tags.join(' · ') : ''}</p> : null}
+        {lastMt.weather ? <p className="f-apoio muted">{Math.round(lastMt.weather.tempC)} °C · orvalho {lastMt.weather.dewC != null ? Math.round(lastMt.weather.dewC) + '°' : '—'} · {lastMt.weather.inStandard ? <b>clima padrão</b> : <b style={{ color: 'var(--atencao)' }}>fora do padrão</b>}{lastMt.weather.tags && lastMt.weather.tags.length ? ' · ' + lastMt.weather.tags.join(' · ') : ''}</p> : null}
         <div className="tbl-wrap"><table>
           <thead><tr><th scope="col">Estágio</th><th scope="col" className="n">Alvo FC</th><th scope="col" className="n">Veloc.</th><th scope="col" className="n">Pace</th><th scope="col" className="n">FC real</th></tr></thead>
           <tbody>{mt.map((r: any, i: number) => <tr key={i}><td>{r.name}{r.flagged ? <span style={{ color: 'var(--alerta)' }}> · fora do alvo</span> : null}</td><td className="n">{r.targetHr != null ? r.targetHr + ' bpm' : '—'}</td><td className="n">{r.speed != null ? dec(r.speed, 2) + ' m/s' : '—'}</td><td className="n">{r.pace != null ? E.paceStr(r.pace) + '/km' : '—'}</td><td className="n">{r.hrMean != null ? r.hrMean + ' bpm' : '—'}</td></tr>)}</tbody>
@@ -178,7 +178,7 @@ function Mec({ c }: { c: any }) {
       <Card>
         <CardH title="Cadência" right={<Conf level="alta" />} />
         {latestCad ? <div><Kpi doc="cadência" value={Math.round(latestCad) + ' spm'}><span className="big">{Math.round(latestCad)}<small>spm</small></span></Kpi>
-          <div className="apoio muted">{a.cadenceTarget ? 'meta ' + a.cadenceTarget + (Math.round(latestCad) < a.cadenceTarget ? ' · faltam ' + (a.cadenceTarget - Math.round(latestCad)) : ' · na meta') : 'sem meta definida'}</div></div> : null}
+          <div className="f-apoio muted">{a.cadenceTarget ? 'meta ' + a.cadenceTarget + (Math.round(latestCad) < a.cadenceTarget ? ' · faltam ' + (a.cadenceTarget - Math.round(latestCad)) : ' · na meta') : 'sem meta definida'}</div></div> : null}
         <LineChart label="Cadência por treino" series={[{ name: 'Cadência', points: cadPts.map((p: any) => ({ label: p.label, y: p.y, extra: p.extra })) }]} yfmt={(v) => String(Math.round(v))} target={a.cadenceTarget ? { y: a.cadenceTarget, label: 'meta ' + a.cadenceTarget } : null} />
         <p className="hint">A alavanca de maior retorno: subir ~5% já traz ganho. Sinal de ouro: mesmo pace, cadência maior, FC menor.</p>
       </Card>
@@ -192,14 +192,14 @@ function Mec({ c }: { c: any }) {
       <CardH title="Desempenho em subida" right={<Conf level="baixa" />} />
       {hillAgg ? (<>
         <Kpi doc="hill" value={(hillAgg.effVsModel * 100).toFixed(0) + '% do modelo'}><span className="big">{(hillAgg.effVsModel * 100).toFixed(0)}<small>% do modelo</small></span></Kpi>
-        <span className="apoio muted">{hillAgg.totalClimbM} m de subida no ciclo · {hillAgg.sessions} sessão(ões) com rampa</span>
+        <span className="f-apoio muted">{hillAgg.totalClimbM} m de subida no ciclo · {hillAgg.sessions} sessão(ões) com rampa</span>
         <p className="hint">{hillAgg.effVsModel >= 1 ? <>Você sobe <b>melhor</b> que o previsto pelo Minetti</> : 'Você perde um pouco mais que o previsto nas subidas'} — perda média ~{dec(hillAgg.speedLossPctPerGrade, 1)}% de velocidade por +1% de rampa. Menor perda + recuperar rápido no topo = força de subida melhorando.</p>
       </>) : <p className="muted">Registre corridas com subida (splits com Δelevação) para ativar.</p>}
     </Card>
     {gp && gp.ok && shown.length ? (
       <Card>
         <CardH title="Perfil de inclinação · resíduo de FC por faixa" right={<span className="badge neutro">exploratório</span>} />
-        <p className="apoio"><span className="badge ciano">{gp.label.replace('.', ',')}</span> <span className="muted tn">modelo FC = {gp.fit.a.toFixed(0)} + {dec(gp.fit.b, 1)}·v_GAP · R² {dec(gp.fit.r2, 2)} · {gp.nSessions} sessões fáceis</span></p>
+        <p className="f-apoio"><span className="badge ciano">{gp.label.replace('.', ',')}</span> <span className="muted tn">modelo FC = {gp.fit.a.toFixed(0)} + {dec(gp.fit.b, 1)}·v_GAP · R² {dec(gp.fit.r2, 2)} · {gp.nSessions} sessões fáceis</span></p>
         <BarChart label="Resíduo de FC por faixa de inclinação" bars={shown.map((r: any) => ({ label: r.band, y: r.residual, extra: (r.spm ? r.spm + ' spm · ' : '') + r.minutes + ' min', color: r.residual > 1 ? 'var(--alerta)' : r.residual < -1 ? 'var(--ok)' : 'var(--atencao)' }))} yfmt={(v) => signed(v, 1) + ' bpm'} zeroLine />
         <div className="tbl-wrap"><table><thead><tr><th scope="col">Faixa</th><th scope="col" className="n">Resíduo</th><th scope="col" className="n">Cadência</th><th scope="col" className="n">Passada</th><th scope="col" className="n">Min</th></tr></thead>
           <tbody>{shown.map((r: any) => <tr key={r.band}><td>{r.band}</td><td className="n" style={{ color: r.residual > 1 ? 'var(--alerta)' : r.residual < -1 ? 'var(--ok)' : undefined }}>{signed(r.residual, 1)} bpm</td><td className="n">{r.spm || '—'}</td><td className="n">{r.mPerStep != null ? dec(r.mPerStep, 3) + ' m' : '—'}</td><td className="n">{dec(r.minutes, 1)}</td></tr>)}</tbody></table></div>
@@ -210,10 +210,10 @@ function Mec({ c }: { c: any }) {
       <Card>
         <CardH title="Custo de FC do morro" right={<span className="badge neutro">exploratório</span>} />
         <Kpi doc="fc-morro" value={(up != null ? signed(up, 0) : '—') + ' bpm'}><span className="big">{up != null ? signed(up, 0) : '—'}<small>bpm</small></span></Kpi>
-        <Rich as="p" className="apoio muted" html={up == null ? 'sem subidas suficientes' : (Math.abs(up) < 1 ? 'subir custa <b>~o previsto</b> (GAP calibrado)' : 'subir custa <b>' + signed(up, 0) + ' bpm</b> acima do previsto pelo seu pace')} />
+        <Rich as="p" className="f-apoio muted" html={up == null ? 'sem subidas suficientes' : (Math.abs(up) < 1 ? 'subir custa <b>~o previsto</b> (GAP calibrado)' : 'subir custa <b>' + signed(up, 0) + ' bpm</b> acima do previsto pelo seu pace')} />
         <div className="tbl-wrap"><table><thead><tr><th scope="col">Inclinação</th><th scope="col" className="n">Resíduo FC</th><th scope="col" className="n">Tempo</th></tr></thead>
           <tbody>{hc.bands.filter((bd: any) => !(bd.min < 2 || bd.resid == null)).map((bd: any) => <tr key={bd.lab}><td>{bd.lab}</td><td className="n" style={{ color: bd.resid > 1 ? 'var(--atencao)' : bd.resid < -1 ? 'var(--ciano)' : undefined }}>{signed(bd.resid, 1)} bpm</td><td className="n">{Math.round(bd.min)} min</td></tr>)}</tbody></table></div>
-        {read ? <Rich as="p" className="apoio" html={read} /> : null}
+        {read ? <Rich as="p" className="f-apoio" html={read} /> : null}
         <p className="hint">Análise exploratória de <b>{hc.nRuns} corrida(s)</b> fáceis com splits (FC + Δelev). Mede o <i>seu</i> desvio de FC vs. o que o pace prevê — <b>não</b> altera o GAP, nem a FC/zonas no TRIMP.</p>
       </Card>
     ) : null}
@@ -233,21 +233,21 @@ function Carga({ c }: { c: any }) {
   const zbars = (t: any) => t.zones.map((sec: number, i: number) => ({ label: 'Z' + (i + 1), y: Math.round(sec / 60), color: ZONE_COLORS[i] }));
   return (<>
     <div className="grid-2 grid-3" style={{ gap: 8 }}>
-      <Card><span className="cap">Volume 7 dias</span><span className="val">{c.weeklyKm ? Math.round(c.weeklyKm) : '—'}<small>{c.weeklyKm ? 'km' : ''}</small></span><span className="apoio muted">média 4 sem {c.avgWeeklyKm ? Math.round(c.avgWeeklyKm) + ' km' : '—'}</span></Card>
+      <Card><span className="cap">Volume 7 dias</span><span className="val">{c.weeklyKm ? Math.round(c.weeklyKm) : '—'}<small>{c.weeklyKm ? 'km' : ''}</small></span><span className="f-apoio muted">média 4 sem {c.avgWeeklyKm ? Math.round(c.avgWeeklyKm) + ' km' : '—'}</span></Card>
       <Card><span className="cap">Razão aguda:crônica</span>
         <Kpi doc="ac" value={ac ? dec(ac.ratio, 2) : '—'} band={ac ? ZONE_PT[ac.zone] : 'acumula ~4 semanas'}><span className="val">{ac ? dec(ac.ratio, 2) : '—'}</span></Kpi>
-        {ac ? <StateBadge tone={acTone as any}>{ZONE_PT[ac.zone]}</StateBadge> : <span className="apoio muted">acumula ~4 semanas</span>}
+        {ac ? <StateBadge tone={acTone as any}>{ZONE_PT[ac.zone]}</StateBadge> : <span className="f-apoio muted">acumula ~4 semanas</span>}
         {ac ? <Scale min={0.5} max={2} val={ac.ratio} valText={dec(ac.ratio, 2)} segs={[{ to: 0.8, label: 'Destreino', c: 'var(--texto-3)' }, { to: 1.3, label: 'Seguro', c: 'var(--ok)' }, { to: 1.5, label: 'Atenção', c: 'var(--atencao)' }, { to: 2, label: 'Risco', c: 'var(--alerta)' }]} /> : null}
         {ac ? <p className="hint">Sweet spot 0,8–1,3 = carga sustentável. Toque no número para ver o que fazer.</p> : null}
       </Card>
       <Card><span className="cap">Aderência 80/20</span>
         <Kpi doc="polarizado" value={pol ? Math.round(pol.easyPct) + '% fácil' : '—'}><span className="val">{pol ? Math.round(pol.easyPct) : '—'}<small>% fácil</small></span></Kpi>
-        <span className="apoio muted">alvo ~80% em Z1–Z2 · tempo real em zona</span>
+        <span className="f-apoio muted">alvo ~80% em Z1–Z2 · tempo real em zona</span>
         {pol ? <><Bar pct={Math.round(pol.easyPct)} color={pol.easyPct >= 75 ? 'var(--ok)' : 'var(--atencao)'} /><p className="hint">{pol.easyPct < 75 ? 'Abaixo de 75% = treinando forte demais no volume.' : 'Boa distribuição polarizada.'}</p></> : null}
       </Card>
       <Card><span className="cap">Consistência</span>
         <Kpi doc="consistency" value={cons ? Math.round(cons.adherencePct) + '%' : '—'}><span className="val">{cons ? Math.round(cons.adherencePct) : '—'}<small>%</small></span></Kpi>
-        <span className="apoio muted">{cons ? cons.weeks + ' semanas · ' + cons.activeDays + ' dias ativos' : '—'}</span>
+        <span className="f-apoio muted">{cons ? cons.weeks + ' semanas · ' + cons.activeDays + ' dias ativos' : '—'}</span>
         <p className="hint">Consistência &gt; heroísmo — maior preditor de evolução. Alvo 85% ou mais.</p>
       </Card>
     </div>
@@ -274,7 +274,7 @@ function Carga({ c }: { c: any }) {
         : <p className="muted">Importe um .FIT para ver o tempo real em zona.</p>}
     </Card>
     <h2 className="section-title">Bike e cross-training</h2>
-    <p className="apoio muted">A bike sustenta a base aeróbica sem impacto na canela. Entra na <b>carga (TRIMP), na forma (CTL·ATL·TSB), no A:C e nas zonas de FC</b> — mas fica de fora do EF, GAP, pace e cadência, que são de corrida.</p>
+    <p className="f-apoio muted">A bike sustenta a base aeróbica sem impacto na canela. Entra na <b>carga (TRIMP), na forma (CTL·ATL·TSB), no A:C e nas zonas de FC</b> — mas fica de fora do EF, GAP, pace e cadência, que são de corrida.</p>
     {!bike ? <Card><p className="muted">Nenhuma bike registrada ainda. Importe um .FIT de bike (é detectado sozinho) ou registre à mão com Modalidade → Bike.</p></Card> : (<>
       <div className="grid-4">
         <Stat v={bike.sessions} l={bike.indoor + ' indoor · ' + bike.outdoor + ' outdoor'} />
@@ -311,7 +311,7 @@ function Carga({ c }: { c: any }) {
           </table></div>
           <p className="hint">Minutos válidos, % excluído, defasagem de FC usada e decoupling mecânico por sessão. Mais de 20% excluído (e passada caindo mais de 2%) aparecem em vermelho. Defasagem de FC do ciclo: <b>{ml.lagSec} s</b> (mediana de {ml.n} sessão(ões) válida(s)){lagLow ? ' — menos de 3 sessões, decoupling mecânico com confiança rebaixada.' : '.'} Sessões antigas podem aparecer como (resumido).</p>
           <button type="button" className="btn quiet" style={{ alignSelf: 'flex-start' }} onClick={() => { const m = recalcKpis(); setMsg(m); toast('KPIs recalculados'); }}><IconRefresh size={18} stroke={1.75} aria-hidden="true" />Recalcular KPIs</button>
-          {msg ? <p className="apoio" role="status">{msg}</p> : null}
+          {msg ? <p className="f-apoio" role="status">{msg}</p> : null}
         </div>
       </details>
     ) : null}
@@ -349,7 +349,7 @@ function Hidr({ c }: { c: any }) {
   const phase = (title: string, val: number | null, target: number, p: any) => (
     <div className="stack" style={{ gap: 8, padding: '8px 0', borderTop: '1px solid var(--linha)' }}>
       <div className="row between wrap"><b>{title}</b><span className="tn">{val != null ? val + ' ml' : '—'}<span className="muted"> / meta ~{target}</span></span><StateBadge tone={toneOfVar(p.stat.c)}>{p.stat.label}</StateBadge></div>
-      <Rich as="p" className="apoio muted" html={p.read} />
+      <Rich as="p" className="f-apoio muted" html={p.read} />
     </div>
   );
   const hpts = hydroRuns.map((w: any) => { const t = E.hydroTotal(w); return t != null ? { label: dd(w.date), y: t, extra: w.temp != null ? Math.round(w.temp) + ' °C' : '' } : null; }).filter(Boolean) as any[];
@@ -357,7 +357,7 @@ function Hidr({ c }: { c: any }) {
     <Card>
       <CardH title="Hidratação do treino" right={<Conf level="média" />} />
       <Kpi doc="hidratacao" value={(hydroRate != null ? Math.round(hydroRate) : '—') + ' ml/h'} band={durStat.label}><span className="big">{hydroRate != null ? Math.round(hydroRate) : '—'}<small>ml/h · durante</small></span></Kpi>
-      <span className="apoio muted">último treino{hp && hp.tempKnown ? ' · ' + Math.round(hp.temp) + ' °C' : ''}{hp ? ' · ' + Math.round(hp.durMin) + ' min' : ''} · <b style={{ color: toneColor(durStat.c) }}>{durStat.label}</b></span>
+      <span className="f-apoio muted">último treino{hp && hp.tempKnown ? ' · ' + Math.round(hp.temp) + ' °C' : ''}{hp ? ' · ' + Math.round(hp.durMin) + ' min' : ''} · <b style={{ color: toneColor(durStat.c) }}>{durStat.label}</b></span>
       {hydroRate != null ? <Scale min={0} max={1200} val={hydroRate} valText={Math.round(hydroRate) + ' ml/h'} segs={[{ to: hp ? hp.durFloor : 400, label: 'Baixa', c: 'var(--atencao)' }, { to: 900, label: 'Adequada', c: 'var(--ok)' }, { to: 1200, label: 'Alta', c: 'var(--ciano)' }]} /> : null}
       <Rich as="p" className="hint" html={durRead} />
       {hp && antes ? phase('Antes · largada', hp.antes, hp.antesTarget, antes) : null}
@@ -384,7 +384,7 @@ function Recup({ c }: { c: any }) {
         <Kpi doc="readiness" value={rd.score} band={bandPt(rd.band)}><span className="big" style={{ color: `var(--${rt.tone})` }}>{rd.score}</span></Kpi>
         <div className="stack grow">
           <span className="lead" style={{ color: toneColor(sug.c) }}>{sug.type}</span>
-          <span className="apoio muted">{sug.detail}</span>
+          <span className="f-apoio muted">{sug.detail}</span>
           <div className="row wrap" style={{ gap: 8 }}>
             <StateBadge tone={rt.tone}>{rd.score} · {bandPt(rd.band)}</StateBadge>
             {dctx.sleepH != null ? <span className="badge neutro">sono {dec(dctx.sleepH, 1)} h</span> : null}
@@ -399,17 +399,17 @@ function Recup({ c }: { c: any }) {
     </Card>
     <div className="grid-2 grid-3" style={{ gap: 8 }}>
       <Card><span className="cap">Recuperação</span><Kpi doc="recovery" value={recov.score} band={recoveryPt(recov.label)}><span className="val">{recoveryPt(recov.label)}</span></Kpi>
-        <span className="apoio muted tn">score {recov.score} · sono/FC repouso/HRV</span><Bar pct={recov.score} color={recov.score >= 75 ? 'var(--ok)' : recov.score >= 55 ? 'var(--atencao)' : 'var(--alerta)'} />
+        <span className="f-apoio muted tn">score {recov.score} · sono/FC repouso/HRV</span><Bar pct={recov.score} color={recov.score >= 75 ? 'var(--ok)' : recov.score >= 55 ? 'var(--atencao)' : 'var(--alerta)'} />
         <p className="hint">{dailyArr.length ? 'Do diário/Apple Watch.' : 'Preencha o diário para ativar.'}</p></Card>
       <Card><span className="cap">FC de repouso</span><Kpi doc="fcrep" value={fcRepEff + ' bpm'}><span className="val">{fcRepEff}<small>bpm</small></span></Kpi>
-        <span className="apoio muted tn">{restTr && restTr.baseline != null ? (restTr.deltaAbs <= 0 ? '▼ ' + Math.abs(restTr.deltaAbs).toFixed(0) : '▲ ' + restTr.deltaAbs.toFixed(0)) + ' vs base · do Apple Watch' : 'reserva ' + (a.fcMax - a.fcRep) + ' bpm' + (a.fcMaxProv ? ' · FCmáx prov.' : '')}</span></Card>
-      <Card><span className="cap">Sono (última noite)</span><span className="val">{sleepLast ? dec(sleepLast.value, 1) : '—'}<small>h</small></span><span className="apoio muted">{sleepLast ? dd(sleepLast.date) : 'registre no diário'}</span></Card>
+        <span className="f-apoio muted tn">{restTr && restTr.baseline != null ? (restTr.deltaAbs <= 0 ? '▼ ' + Math.abs(restTr.deltaAbs).toFixed(0) : '▲ ' + restTr.deltaAbs.toFixed(0)) + ' vs base · do Apple Watch' : 'reserva ' + (a.fcMax - a.fcRep) + ' bpm' + (a.fcMaxProv ? ' · FCmáx prov.' : '')}</span></Card>
+      <Card><span className="cap">Sono (última noite)</span><span className="val">{sleepLast ? dec(sleepLast.value, 1) : '—'}<small>h</small></span><span className="f-apoio muted">{sleepLast ? dd(sleepLast.date) : 'registre no diário'}</span></Card>
       <Card><span className="cap">HRV (SDNN)</span><Kpi doc="hrv" value={(hrvTr ? hrvTr.latest : '—') + ' ms'}><span className="val">{hrvTr ? hrvTr.latest : '—'}<small>ms</small></span></Kpi>
-        <span className="apoio muted tn">{hrvTr && hrvTr.deltaPct != null ? (hrvTr.deltaPct >= 0 ? '▲ ' + hrvTr.deltaPct.toFixed(0) : '▼ ' + Math.abs(hrvTr.deltaPct).toFixed(0)) + '% vs base' : '—'}</span></Card>
+        <span className="f-apoio muted tn">{hrvTr && hrvTr.deltaPct != null ? (hrvTr.deltaPct >= 0 ? '▲ ' + hrvTr.deltaPct.toFixed(0) : '▼ ' + Math.abs(hrvTr.deltaPct).toFixed(0)) + '% vs base' : '—'}</span></Card>
     </div>
     <a className="card" href={href('mais', 'recuperacao')} style={{ color: 'var(--texto)', textDecoration: 'none' }}>
       <b>Diário completo de recuperação</b>
-      <span className="apoio muted">Tendências de sono, FC repouso, HRV e VO₂máx · importar do Apple Saúde · prontidão da semana</span>
+      <span className="f-apoio muted">Tendências de sono, FC repouso, HRV e VO₂máx · importar do Apple Saúde · prontidão da semana</span>
     </a>
   </>);
 }

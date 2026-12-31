@@ -50,7 +50,7 @@ async function device(st, w, h, tema = 'dark', share = null) {
   return { page, errors };
 }
 const shot = async (page, name, full = true) => { if (SHOTS) await page.screenshot({ path: resolve(SHOTS, name), fullPage: full }); };
-const titulos = (page) => page.locator('.main h1.titulo-1, .main .retro-b h2.titulo-2').allInnerTexts();
+const titulos = (page) => page.locator('.main h1.f-titulo, .main .retro-b h2.f-titulo').allInnerTexts();
 
 try {
   console.log('\n== A: ciclo em andamento ("até agora") ==');

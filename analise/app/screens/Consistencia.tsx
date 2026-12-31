@@ -37,14 +37,14 @@ export function Consistencia() {
   return (<>
     <PageHead title="Consistência" back={href('progresso')} />
     <Card>
-      <h2 className="titulo-2">{titulo}.</h2>
+      <h2 className="f-titulo">{titulo}.</h2>
       <div className="grid-4" style={{ gridTemplateColumns: 'repeat(2, minmax(0,1fr))' }}>
         <div className="stat"><span className="v tn">{C.atual} {C.atual === 1 ? 'semana' : 'semanas'}</span><span className="l">sequência atual</span></div>
         <div className="stat"><span className="v tn">{C.maior} {C.maior === 1 ? 'semana' : 'semanas'}</span><span className="l">sua maior sequência</span></div>
       </div>
     </Card>
     <Card>
-      <div className="row between" style={{ alignItems: 'baseline' }}><h2 className="lead">Últimas {C.lista.length} semanas</h2><span className="apoio muted">{mesAno(ini, ini.slice(0, 4) !== fim.slice(0, 4))} → {mesAno(fim, ini.slice(0, 4) !== fim.slice(0, 4))}</span></div>
+      <div className="row between" style={{ alignItems: 'baseline' }}><h2 className="lead">Últimas {C.lista.length} semanas</h2><span className="f-apoio muted">{mesAno(ini, ini.slice(0, 4) !== fim.slice(0, 4))} → {mesAno(fim, ini.slice(0, 4) !== fim.slice(0, 4))}</span></div>
       <div className="semanas" role="group" aria-label="Semanas">
         {C.lista.map((w, i) => { const I = ICO[w.estado]; return (
           <button key={w.seg} type="button" className={'csw ' + w.estado + (sel === i ? ' on' : '')} aria-pressed={sel === i} aria-label={'Semana de ' + ddmm(w.seg) + ': ' + ROT[w.estado]} onClick={() => setSel(sel === i ? null : i)}>
@@ -73,7 +73,7 @@ export function Consistencia() {
           <div className="stat"><span className="v tn">{hTxt(s.horas)} de {hTxt(s.meta)}</span><span className="l">{Math.round(s.pct * 100)}% da meta{s.metaOrigem === 'padrao' ? ' (padrão)' : ''}</span></div>
           <div className="stat"><span className="v tn">{s.descansos}</span><span className="l">{s.descansos === 1 ? 'dia de descanso' : 'dias de descanso'}</span></div>
         </div>
-        <p className="apoio">{s.estado === 'andamento' ? 'Semana em andamento: ela só entra na conta quando terminar, e não quebra a sua sequência.'
+        <p className="f-apoio">{s.estado === 'andamento' ? 'Semana em andamento: ela só entra na conta quando terminar, e não quebra a sua sequência.'
           : s.estado === 'consistente' ? 'Consistente: ' + Math.round(s.pct * 100) + '% da meta e ' + s.descansos + (s.descansos === 1 ? ' dia' : ' dias') + ' de descanso.'
           : s.estado === 'sem' ? 'Sem treino nesta semana.'
           : 'Parcial: ' + (s.pct < PCT_META ? Math.round(s.pct * 100) + '% da meta (precisa de ' + Math.round(PCT_META * 100) + '%)' : '') + (s.pct < PCT_META && s.descansos < 1 ? ' e ' : '') + (s.descansos < 1 ? 'nenhum dia de descanso' : '') + '.'}</p>
