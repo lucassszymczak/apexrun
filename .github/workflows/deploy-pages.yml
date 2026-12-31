@@ -40,23 +40,6 @@ jobs:
           VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
       # SPA: reaproveita index.html como 404 para recarregar em qualquer rota.
       - run: cp dist/index.html dist/404.html
-      # Prévia do visual novo (Atmosfera), da branch "atmosfera", em /apexrun/previa/analise/
-      # (atalho: /apexrun/analise-previa/). O app de sempre, em /apexrun/analise/, não muda.
-      # Se a branch não existir mais, a publicação segue sem a prévia.
-      - name: Prévia (branch atmosfera)
-        run: |
-          if git ls-remote --exit-code --heads origin atmosfera >/dev/null 2>&1; then
-            git fetch --depth 1 origin atmosfera
-            git worktree add ../previa FETCH_HEAD
-            cd ../previa && npm ci && npm run build
-            mkdir -p "$GITHUB_WORKSPACE/dist/previa" "$GITHUB_WORKSPACE/dist/analise-previa"
-            cp -r dist/. "$GITHUB_WORKSPACE/dist/previa/"
-            printf '%s\n' '<!DOCTYPE html><meta charset="utf-8"><title>Apex Performance · prévia</title><meta http-equiv="refresh" content="0;url=../previa/analise/"><a href="../previa/analise/">Abrir a prévia</a>' > "$GITHUB_WORKSPACE/dist/analise-previa/index.html"
-          fi
-        env:
-          VITE_BASE: /apexrun/previa/
-          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
-          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

@@ -13,15 +13,10 @@ import { App } from './App';
 import { runGarminSync } from './garmin-sync';
 import { syncTracks } from './track-sync';
 
-// Prévia (só no build de prévia, VITE_PREVIA=1): abre com os dados sintéticos de exemplo,
-// nada do Lucas, para ver o visual no iPhone antes de publicar.
-const previa: Promise<void> = import.meta.env.VITE_PREVIA === '1'
-  ? import('../golden/sintetico.state.json').then((m) => { try { if (!localStorage.getItem('apex.analise.v1')) localStorage.setItem('apex.analise.v1', JSON.stringify(m.default)); } catch { /* sem storage */ } })
-  : Promise.resolve();
 const migrou = migraParaSol();
 applyTheme();
 const root = createRoot(document.getElementById('root')!);
-previa.then(() => boot())
+Promise.resolve().then(() => boot())
   .catch((e) => console.error('[apex] falha ao abrir', e))
   .finally(() => {
     root.render(<StrictMode><App /></StrictMode>);
@@ -36,6 +31,6 @@ previa.then(() => boot())
   });
 
 // Offline (Etapa 4): o service worker só existe no build publicado
-if (import.meta.env.PROD && import.meta.env.VITE_PREVIA !== '1' && 'serviceWorker' in navigator) {
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js', { scope: './' }).catch((e) => console.warn('[apex] offline indisponível', e)); });
 }
