@@ -33,7 +33,7 @@ export function Livro() {
       <label htmlFor="busca-kpi" className="sr-only">Buscar no Livro de fórmulas</label>
       <div style={{ position: 'relative' }}>
         <IconSearch size={18} stroke={1.75} style={{ position: 'absolute', left: 12, top: 13, color: 'var(--texto-3)' }} aria-hidden="true" />
-        <input id="busca-kpi" type="search" placeholder="Buscar: EF, TSB, decoupling, sono…" value={q} onChange={(e) => setQ(e.target.value)} style={{ paddingLeft: 38 }} />
+        <input id="busca-kpi" type="search" placeholder="Buscar: EF, TSB, decoupling, sono…" value={q} onChange={(e) => setQ(e.target.value)} style={{ paddingLeft: 40 }} />
       </div>
     </div>
     {cats.map((cat) => {
@@ -46,7 +46,7 @@ export function Livro() {
             <details key={k.key || k.name} className="acc" open={isTarget(k) || (!!qq && list.length <= 3)} ref={isTarget(k) ? openRef : undefined} id={'kpi-' + norm(k.key || k.name).replace(/[^a-z0-9]+/g, '-')}>
               <summary><span className="grow">{noEmoji(k.name)}</span><Conf level={k.conf} /><IconChevronRight size={18} stroke={1.75} className="chev" aria-hidden="true" /></summary>
               <div className="body">
-                <Rich as="p" className="apoio" html={k.desc} />
+                <Rich as="p" className="f-apoio" html={k.desc} />
                 {k.formula ? <pre className="formula">{k.formula}</pre> : null}
                 {k.fields ? <p className="hint">Precisa de: {k.fields}</p> : null}
                 {k.fonte ? <p className="hint">Fonte: {k.fonte}</p> : null}

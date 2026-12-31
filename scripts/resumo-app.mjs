@@ -87,7 +87,7 @@ try {
   await B.page.goto(url('progresso/corpo')); await B.page.waitForSelector('.corpo-box');
   const hoje = GOLDEN_NOW.slice(0, 10); const d90 = new Date(hoje + 'T12:00:00'); d90.setDate(d90.getDate() - 90);
   const esp = contagem(st0.workouts, { de: d90.toISOString().slice(0, 10), ate: hoje });
-  const t2 = await B.page.locator('h2.titulo-2').innerText();
+  const t2 = await B.page.locator('h2.f-titulo').innerText();
   ok('título: a região que mais doeu, "N de M treinos"', t2 === 'Canela esquerda foi a que mais doeu: ' + esp.top.n + ' de ' + esp.treinos + ' treinos.', t2);
   ok('contagem por região igual ao módulo (aria-label)', (await B.page.locator('.corpo-r[aria-label^="Canela esquerda:"]').getAttribute('aria-label')) === 'Canela esquerda: ' + esp.vezes.canela_e + ' vezes' && (await B.page.locator('.corpo-r[aria-label^="Lombar:"]').getAttribute('aria-label')) === 'Lombar: 1 vez');
   ok('legenda em palavras: 1–2 vezes, 3–5, 6 ou mais', /1–2 vezes\s*3–5\s*6 ou mais/.test(await B.page.locator('.legenda-corpo').innerText()));

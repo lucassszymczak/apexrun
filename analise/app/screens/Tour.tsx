@@ -42,16 +42,16 @@ export function Tour() {
       {p === 1 ? (
         <section className="tour-passo" aria-labelledby="t1">
           <Simbolo size={48} />
-          <h1 className="titulo-1" id="t1">Seus treinos, lidos com calma.</h1>
-          <p className="corpo">O Apex Performance lê os seus treinos de corrida e de bike e mostra o que eles dizem: ritmo, frequência cardíaca, carga e evolução.</p>
-          <p className="apoio tour-nota"><IconLock size={18} stroke={1.75} aria-hidden="true" />Tudo fica só neste aparelho. Sem conta, sem senha, e ninguém mais vê.</p>
+          <h1 className="f-titulo" id="t1">Seus treinos, lidos com calma.</h1>
+          <p className="f-texto">O Apex Performance lê os seus treinos de corrida e de bike e mostra o que eles dizem: ritmo, frequência cardíaca, carga e evolução.</p>
+          <p className="f-apoio tour-nota"><IconLock size={18} stroke={1.75} aria-hidden="true" />Tudo fica só neste aparelho. Sem conta, sem senha, e ninguém mais vê.</p>
           <button type="button" className="btn-primary" onClick={() => setP(2)}>Começar</button>
           <a className="link tour-dono" href={href('mais', 'config')} onClick={() => { getState().athlete.tour = 'visto'; commit(); }}>Já uso o app: conectar meu código</a>
         </section>
       ) : p === 2 ? (
         <section className="tour-passo" aria-labelledby="t2">
-          <h1 className="titulo-1" id="t2">Sobre você</h1>
-          <p className="apoio">Só o que os cálculos precisam. Tudo é opcional, e você muda depois em Mais › Configurações.</p>
+          <h1 className="f-titulo" id="t2">Sobre você</h1>
+          <p className="f-apoio">Só o que os cálculos precisam. Tudo é opcional, e você muda depois em Mais › Configurações.</p>
           <div className="field"><label htmlFor="t_nome">Seu nome</label><input id="t_nome" autoComplete="given-name" value={f.name} onChange={s('name')} /></div>
           <div className="tour-2col">
             <div className="field"><label htmlFor="t_cid">Cidade</label><input id="t_cid" autoComplete="address-level2" value={f.cidade} onChange={s('cidade')} /></div>
@@ -63,7 +63,7 @@ export function Tour() {
             <div className="field"><label htmlFor="t_max">FC máxima <span className="faint">· bpm</span></label><input id="t_max" type="number" inputMode="numeric" value={f.fcMax} onChange={s('fcMax')} aria-describedby="t_fcerro" /></div>
           </div>
           <p className="hint">As duas aparecem no relógio (Garmin Connect › Desempenho › Zonas de frequência cardíaca). Sem elas, carga e zonas de FC mostram "—".</p>
-          {fcErro ? <p className="apoio" id="t_fcerro" style={{ color: 'var(--alerta)' }}>{fcErro}</p> : null}
+          {fcErro ? <p className="f-apoio" id="t_fcerro" style={{ color: 'var(--alerta)' }}>{fcErro}</p> : null}
           <div className="tour-2col">
             <div className="field"><label htmlFor="t_ida">Idade</label><input id="t_ida" type="number" inputMode="numeric" value={f.age} onChange={s('age')} /></div>
             <div className="field"><label htmlFor="t_pes">Peso <span className="faint">· kg</span></label><input id="t_pes" type="number" inputMode="decimal" value={f.weight} onChange={s('weight')} /></div>
@@ -72,19 +72,19 @@ export function Tour() {
         </section>
       ) : p === 3 ? (
         <section className="tour-passo" aria-labelledby="t3">
-          <h1 className="titulo-1" id="t3">Como o app funciona</h1>
+          <h1 className="f-titulo" id="t3">Como o app funciona</h1>
           <ul className="tour-lista">
             <li><IconHome size={24} stroke={1.75} aria-hidden="true" /><span><b>Hoje</b> · como você está para treinar e o resumo do último treino.</span></li>
             <li><IconRoute size={24} stroke={1.75} aria-hidden="true" /><span><b>Treinos</b> · cada treino com o mapa, o ritmo e a frequência cardíaca, km a km.</span></li>
             <li><IconTrendingUp size={24} stroke={1.75} aria-hidden="true" /><span><b>Progresso</b> · a evolução ao longo das semanas.</span></li>
           </ul>
-          <p className="apoio">Toque em qualquer número para ver o que ele significa.</p>
+          <p className="f-apoio">Toque em qualquer número para ver o que ele significa.</p>
           <button type="button" className="btn-primary" onClick={() => setP(4)}>Continuar</button>
         </section>
       ) : p === 4 ? (
         <section className="tour-passo" aria-labelledby="t4">
-          <h1 className="titulo-1" id="t4">Seu primeiro treino</h1>
-          <p className="apoio">O app lê o arquivo .FIT que o relógio grava. No Garmin:</p>
+          <h1 className="f-titulo" id="t4">Seu primeiro treino</h1>
+          <p className="f-apoio">O app lê o arquivo .FIT que o relógio grava. No Garmin:</p>
           <ol className="tour-passos">
             <li>Abra <b>connect.garmin.com</b> no navegador e entre na sua conta.</li>
             <li>Em <b>Atividades</b>, abra o treino.</li>
@@ -97,8 +97,8 @@ export function Tour() {
       ) : (
         <section className="tour-passo" aria-labelledby="t5">
           <span className="tour-ok" aria-hidden="true"><IconCheck size={28} stroke={2} /></span>
-          <h1 className="titulo-1" id="t5">Tudo pronto.</h1>
-          <p className="corpo">Depois do primeiro treino, o Hoje e o Progresso começam a mostrar números. Quanto mais treinos, mais o app entende o seu ritmo.</p>
+          <h1 className="f-titulo" id="t5">Tudo pronto.</h1>
+          <p className="f-texto">Depois do primeiro treino, o Hoje e o Progresso começam a mostrar números. Quanto mais treinos, mais o app entende o seu ritmo.</p>
           <button type="button" className="btn-primary" onClick={() => fim('importar')}><IconFileImport size={20} stroke={1.75} aria-hidden="true" />Importar .FIT</button>
           <button type="button" className="btn quiet" onClick={() => fim('hoje')}>Ir para o Hoje</button>
         </section>

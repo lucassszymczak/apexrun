@@ -81,6 +81,11 @@ export const MARCA_FIXA: Tok = {
   'superficie-2': '#1f2433', // imagem compartilhada: tom fixo
   linha: '#2a3042', // imagem compartilhada: tom fixo
   'texto-3': '#80879a', // imagem compartilhada: tom fixo
+  texto: '#f2f2f7', // imagem compartilhada: tom fixo (antes da Atmosfera, 30/12/2026)
+  'texto-2': '#a3a9b8', // imagem compartilhada: tom fixo
+  ok: '#34d399', // imagem compartilhada: tom fixo
+  atencao: '#fbbf24', // imagem compartilhada: tom fixo
+  alerta: '#f87171', // imagem compartilhada: tom fixo
 };
 export function tokens(): Tok {
   const el = document.createElement('div');

@@ -58,6 +58,27 @@ export function Ring({ value, tone, label, size = 92, stroke = 8, lg }: { value:
   );
 }
 
+// Número principal da tela (72 px, um por tela, direto sobre a textura): rótulo de 13 em cima,
+// estado (ícone e palavra) e uma frase de 16 embaixo. O toque abre a Folha do KPI; o leitor de
+// tela lê tudo junto ("Prontidão, 78, bom").
+export function Heroi({ rotulo, valor, unidade, tone, estado, frase, fraseHtml, doc, band, title, className = '' }: {
+  className?: string; rotulo: string; valor: ReactNode; unidade?: string; tone?: Tone; estado?: string; frase?: ReactNode; fraseHtml?: string;
+  doc?: string; band?: ReactNode; title?: string;
+}) {
+  const I = tone ? TONE_ICON[tone] : null;
+  const leitura = [rotulo, String(valor) + (unidade ? ' ' + unidade : ''), estado ? estado.toLowerCase() : ''].filter(Boolean).join(', ');
+  const num = <>{valor}{unidade ? <span className="un">{unidade}</span> : null}</>;
+  return (
+    <section className={'heroi ' + className} aria-label={rotulo}>
+      <p className="heroi-rot" aria-hidden="true">{rotulo}</p>
+      {doc ? <Kpi doc={doc} value={num} band={band} title={title} className="f-heroi heroi-num" label={leitura}>{num}</Kpi>
+        : <p className="f-heroi heroi-num" aria-label={leitura}>{num}</p>}
+      {estado ? <p className={'heroi-est ' + (tone || 'neutro')}>{I ? <I size={24} stroke={1.75} aria-hidden="true" /> : null}{estado}</p> : null}
+      {fraseHtml ? <Rich as="p" className="heroi-frase" html={fraseHtml} /> : frase ? <p className="heroi-frase">{frase}</p> : null}
+    </section>
+  );
+}
+
 export function Bar({ pct, color }: { pct: number; color?: string }) {
   return <div className="bar" role="presentation"><i style={{ width: Math.max(0, Math.min(100, pct)) + '%', background: color }} /></div>;
 }
@@ -201,7 +222,7 @@ export function Scale({ min, max, val, valText, segs }: { min: number; max: numb
         <b className="scale-mk" style={{ left: pos(val) + '%' }} />
       </div>
       <div className="scale-labels">{segs.map((s, i) => <span key={i} style={{ color: s === cur ? 'var(--texto)' : undefined, fontWeight: s === cur ? 500 : 400 }}>{s.label}</span>)}</div>
-      <span className="apoio muted">você · <b className="tn" style={{ color: 'var(--texto)' }}>{valText}</b> · {cur.label.toLowerCase()}</span>
+      <span className="f-apoio muted">você · <b className="tn" style={{ color: 'var(--texto)' }}>{valText}</b> · {cur.label.toLowerCase()}</span>
     </div>
   );
 }

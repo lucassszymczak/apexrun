@@ -16,9 +16,9 @@ type Choice = 'new' | 'replace' | 'keep' | 'skip';
 function Steps({ n }: { n: 1 | 2 | 3 }) {
   const L = ['Arquivo', 'Conferência', 'Completar'];
   return (
-    <div className="row" style={{ gap: 6 }} role="img" aria-label={`Passo ${n} de 3: ${L[n - 1]}`}>
+    <div className="row" style={{ gap: 8 }} role="img" aria-label={`Passo ${n} de 3: ${L[n - 1]}`}>
       {L.map((l, i) => (
-        <div key={l} className="stack grow" style={{ gap: 4 }}>
+        <div key={l} className="stack grow" style={{ gap: 8 }}>
           <i style={{ display: 'block', height: 4, borderRadius: 2, background: i < n ? 'var(--ciano)' : 'var(--barra-neutra)' }} />
           <span className="cap" style={{ color: i === n - 1 ? 'var(--texto)' : undefined }}>{l}</span>
         </div>
@@ -51,7 +51,7 @@ function Conferencia({ r, idx, total, onNext, onSkip }: { r: FitRead; idx: numbe
     </Card>
     <Card>
       <CardH title="O que foi lido" />
-      <ul className="insights apoio">
+      <ul className="insights f-apoio">
         <Finding>{[w.hrAvg ? 'FC' : null, w.cadence ? 'cadência' : null, w.gainM != null ? 'elevação' : null, tr && tr.hasGps ? 'trajeto' : null, w.splits ? w.splits.length + ' splits por km' : null, w.kcal ? 'calorias' : null].filter(Boolean).join(', ') || 'tempo'}</Finding>
         <Finding icon={IconRoute} ok={!!(tr && tr.hasGps)}>{tr && tr.hasGps ? 'Trajeto com GPS: vai para o mapa e o replay' : 'Sem GPS (esteira / bike indoor): o Treino mostra o gráfico no lugar do mapa'}</Finding>
       </ul>
@@ -59,7 +59,7 @@ function Conferencia({ r, idx, total, onNext, onSkip }: { r: FitRead; idx: numbe
     {q ? (
       <Card>
         <CardH title="Achados" />
-        <ul className="insights apoio">
+        <ul className="insights f-apoio">
           <Finding warn={q.pauseSec > 0}>{q.pauseSec > 0 ? 'Pausas de ' + hm(q.pauseSec) + ' descontadas do tempo em movimento' : 'Sem pausas'}</Finding>
           <Finding warn={(q.interpSec || 0) + (q.invalidGapSec || 0) > 0}>{(q.interpSec || 0) + (q.invalidGapSec || 0) > 0 ? 'Lacunas de gravação: ' + hm(q.interpSec || 0) + ' interpoladas · ' + hm(q.invalidGapSec || 0) + ' inválidas' : 'Sem lacunas de gravação'}</Finding>
           <Finding warn={q.smart}>{q.smart ? 'Gravação inteligente (1 ponto a cada ' + dec(q.medianDt, 1) + ' s): confiança dos KPIs por amostra −1' : 'Gravação a cada segundo'}</Finding>
@@ -72,12 +72,12 @@ function Conferencia({ r, idx, total, onNext, onSkip }: { r: FitRead; idx: numbe
     <Card>
       <CardH icon={<IconCopy {...IC} />} title={dup ? (dup.same ? 'Parece ser um treino já salvo' : 'Já existe um treino nesta data') : 'Nenhum outro treino nesta data'} />
       {dup ? (<>
-        <p className="apoio muted">{dayMon(dup.match.date)} · {dup.match.distKm ? dec(dup.match.distKm, 2) + ' km · ' : ''}{E.isBike(dup.match) ? 'Bike' : typeName(dup.match.type)} · {dur(dup.match.durationSec)}</p>
+        <p className="f-apoio muted">{dayMon(dup.match.date)} · {dup.match.distKm ? dec(dup.match.distKm, 2) + ' km · ' : ''}{E.isBike(dup.match) ? 'Bike' : typeName(dup.match.type)} · {dur(dup.match.durationSec)}</p>
         <div className="seg" role="group" aria-label="O que fazer" style={{ flexWrap: 'wrap', alignSelf: 'flex-start' }}>
           {([['replace', 'Substituir'], ['keep', 'Manter os dois'], ['skip', 'Cancelar este arquivo']] as const).map(([k, l]) => <button key={k} type="button" aria-pressed={choice === k} onClick={() => setChoice(k)}>{l}</button>)}
         </div>
         {choice === 'replace' ? <p className="hint">O treino salvo será trocado por este (RPE, notas e o resto vêm do que você preencher a seguir). Para só ver o mapa de um treino antigo, use <b>Reimportar .FIT</b> no próprio treino — ele não muda nada.</p> : null}
-      </>) : <p className="apoio muted">Este arquivo vira um treino novo.</p>}
+      </>) : <p className="f-apoio muted">Este arquivo vira um treino novo.</p>}
     </Card>
     <div className="row wrap">
       <button type="button" className="btn-primary grow" onClick={() => (choice === 'skip' ? onSkip() : onNext({ choice, matchId: dup ? dup.match.id : undefined }))}>{choice === 'skip' ? (idx + 1 < total ? 'Pular para o próximo' : 'Concluir') : 'Continuar'}</button>
@@ -137,17 +137,17 @@ export function Importar() {
       style={{ border: '1px dashed ' + (drag ? 'var(--ciano)' : 'var(--linha)'), alignItems: 'center', textAlign: 'center', padding: '32px 16px' }}>
       <IconFileUpload size={36} stroke={1.5} color="var(--ciano)" aria-hidden="true" />
       <h2 className="lead">Escolha um ou vários .FIT do relógio</h2>
-      <p className="apoio muted">Distância, FC, cadência, elevação, splits, trajeto e a análise por amostra entram sozinhos.<span className="only-desk"> Você também pode arrastar os arquivos para cá.</span></p>
+      <p className="f-apoio muted">Distância, FC, cadência, elevação, splits, trajeto e a análise por amostra entram sozinhos.<span className="only-desk"> Você também pode arrastar os arquivos para cá.</span></p>
       <input ref={input} type="file" multiple accept=".fit,.FIT,application/octet-stream" className="sr-only" id="fitFile" aria-label="Escolher arquivos .FIT" onChange={(e) => { readAll(e.target.files); e.target.value = ''; }} />
       <button type="button" className="btn-primary" onClick={() => input.current?.click()} disabled={!!busy}>
         {busy ? <IconLoader2 {...IC} aria-hidden="true" /> : <IconFileUpload {...IC} aria-hidden="true" />}{busy ? 'Lendo…' : 'Escolher .FIT'}
       </button>
-      <div role="status" aria-live="polite" className="apoio muted">{busy || ''}</div>
-      {failed.length ? <div role="alert" className="apoio" style={{ color: 'var(--alerta)' }}>{failed.map((f) => <p key={f}>Não foi possível ler {f}</p>)}<p className="muted">Você ainda pode registrar à mão.</p></div> : null}
+      <div role="status" aria-live="polite" className="f-apoio muted">{busy || ''}</div>
+      {failed.length ? <div role="alert" className="f-apoio" style={{ color: 'var(--alerta)' }}>{failed.map((f) => <p key={f}>Não foi possível ler {f}</p>)}<p className="muted">Você ainda pode registrar à mão.</p></div> : null}
     </Card>
     <Card>
       <CardH icon={<IconPencil {...IC} />} title="Sem arquivo?" />
-      <p className="apoio muted">Registre o treino à mão: distância, tempo, FC e, se tiver, os splits por km.</p>
+      <p className="f-apoio muted">Registre o treino à mão: distância, tempo, FC e, se tiver, os splits por km.</p>
       <button type="button" className="btn quiet" onClick={() => setPhase('manual')} style={{ alignSelf: 'flex-start' }}>Registrar à mão</button>
     </Card>
   </>);

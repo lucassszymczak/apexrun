@@ -9,7 +9,7 @@
 import { db } from './db';
 
 export const LS_KEY = 'apex.analise.v1';
-const EXTRA_KEYS = ['apex.analise.synccode', 'apex.theme'];
+const EXTRA_KEYS = ['apex.analise.synccode', 'apex.theme', 'apex.tema', 'apex.transparencia'];
 const KEEP_DAILY = 7;
 
 export type BackupRow = {

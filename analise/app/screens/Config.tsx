@@ -9,7 +9,7 @@ import { useApex, commit, getState, toast, syncNow, syncJoin, useSyncStatus, bac
 import { href, go } from '../route';
 import { PageHead } from '../Shell';
 import { Card, CardH, Seg, IC } from '../ui';
-import { themePref, setThemePref, type ThemePref } from '../theme';
+import { temaPref, setTemaPref, type TemaPref, transparenciaReduzida, setTransparenciaReduzida } from '../theme';
 import { compartilharApp, linkDoApp } from '../share/app-link';
 import { listBackups, backupFileName, type BackupRow } from '../backup';
 import { dayMonYear } from '../fmt';
@@ -55,7 +55,7 @@ function Atleta() {
   return (
     <Card>
       <CardH icon={<IconUser {...IC} />} title="Atleta" />
-      <p className="apoio muted">Estes valores calibram TRIMP, zonas, GAP, metas e o score. Ajuste conforme seus testes.</p>
+      <p className="f-apoio muted">Estes valores calibram TRIMP, zonas, GAP, metas e o score. Ajuste conforme seus testes.</p>
       <div className="form-grid g3">
         <Field id="c_name" label="Nome" value={f.name} onChange={s('name')} />
         {novo ? (<>
@@ -109,7 +109,7 @@ function NovoCiclo() {
   return (
     <Card>
       <CardH icon={<IconFlag {...IC} />} title="Novo ciclo de prova" />
-      <p className="apoio muted">As fases (Base · Construção · Pico · Taper) são montadas por <b>proporção do bloco</b>, conforme o tipo de prova (maratona 40/30/20/10, meia 35/30/25/10).{active ? <> Iniciar um novo ciclo <b>arquiva o atual</b> (“{active.name || 'prova'}”) com resumo.</> : null}</p>
+      <p className="f-apoio muted">As fases (Base · Construção · Pico · Taper) são montadas por <b>proporção do bloco</b>, conforme o tipo de prova (maratona 40/30/20/10, meia 35/30/25/10).{active ? <> Iniciar um novo ciclo <b>arquiva o atual</b> (“{active.name || 'prova'}”) com resumo.</> : null}</p>
       <div className="form-grid g3">
         <div className="field"><label htmlFor="nc_type">Tipo</label><select id="nc_type" value={t} onChange={(e) => { setT(e.target.value); const d = (E.RACE_TYPES[e.target.value] || {}).dist; if (d != null) setDist(String(d)); }}>{Object.keys(E.RACE_TYPES).map((k) => <option key={k} value={k}>{E.RACE_TYPES[k].label}</option>)}</select></div>
         <Field id="nc_name" label="Nome da prova" placeholder="Ex.: Maratona de Curitiba" value={name} onChange={(e: any) => setName(e.target.value)} />
@@ -118,7 +118,7 @@ function NovoCiclo() {
         <Field id="nc_end" label="Data da prova" type="date" value={end} onChange={(e: any) => setEnd(e.target.value)} />
         <Field id="nc_goal" label="Objetivo" help="livre" placeholder="terminar bem por zonas de FC" value={goal} onChange={(e: any) => setGoal(e.target.value)} />
       </div>
-      <p className="apoio muted">{wks != null && wks > 0 ? <>Bloco de <b>{wks} semanas</b> → {fr.map((x: number, i: number) => names[i] + ' ~' + Math.max(1, Math.round(x * wks!)) + ' sem').join(' · ')}</> : 'Fases: ' + fr.map((x: number, i: number) => names[i] + ' ' + Math.round(x * 100) + '%').join(' · ') + '. Preencha início e data para ver as semanas.'}</p>
+      <p className="f-apoio muted">{wks != null && wks > 0 ? <>Bloco de <b>{wks} semanas</b> → {fr.map((x: number, i: number) => names[i] + ' ~' + Math.max(1, Math.round(x * wks!)) + ' sem').join(' · ')}</> : 'Fases: ' + fr.map((x: number, i: number) => names[i] + ' ' + Math.round(x * 100) + '%').join(' · ') + '. Preencha início e data para ver as semanas.'}</p>
       <button type="button" className="btn" style={{ alignSelf: 'flex-start' }} onClick={start_}>Iniciar ciclo</button>
     </Card>
   );
@@ -140,13 +140,13 @@ function ZonasBike() {
   return (
     <Card>
       <CardH icon={<IconBike {...IC} />} title="Zonas de FC · bike" />
-      <p className="apoio muted">As zonas da bike (do seu Garmin) — usadas na <b>carga (TRIMP) e nas zonas de FC da bike</b>. A corrida segue com a FCmáx e as zonas dela (Karvonen). Início de cada zona, em bpm:</p>
+      <p className="f-apoio muted">As zonas da bike (do seu Garmin) — usadas na <b>carga (TRIMP) e nas zonas de FC da bike</b>. A corrida segue com a FCmáx e as zonas dela (Karvonen). Início de cada zona, em bpm:</p>
       <div className="form-grid g3">
         <Field id="bz_max" label="FCmáx bike (bpm)" type="number" inputMode="numeric" value={mx} onChange={(e: any) => setMx(e.target.value)} />
         {['Z1', 'Z2', 'Z3', 'Z4', 'Z5'].map((l, i) => <Field key={l} id={'bz_' + i} label={l + ' início'} type="number" inputMode="numeric" value={z[i]} onChange={(e: any) => { const n = z.slice(); n[i] = e.target.value; setZ(n); }} />)}
       </div>
-      <p className="apoio muted tn">{zz.map((lo, i) => 'Z' + (i + 1) + ' ' + lo + '–' + (i < 4 ? zz[i + 1] - 1 : 'máx')).join(' · ')}</p>
-      {(() => { const r = E.runZoneHrRanges(a); return r ? <p className="apoio muted tn">Corrida (FC {a.fcRep}–{a.fcMax}): {r.map((x: any) => x.z + ' ' + x.lo + '–' + x.hi).join(' · ')}</p> : null; })()}
+      <p className="f-apoio muted tn">{zz.map((lo, i) => 'Z' + (i + 1) + ' ' + lo + '–' + (i < 4 ? zz[i + 1] - 1 : 'máx')).join(' · ')}</p>
+      {(() => { const r = E.runZoneHrRanges(a); return r ? <p className="f-apoio muted tn">Corrida (FC {a.fcRep}–{a.fcMax}): {r.map((x: any) => x.z + ' ' + x.lo + '–' + x.hi).join(' · ')}</p> : null; })()}
       <button type="button" className="btn" style={{ alignSelf: 'flex-start' }} onClick={save}>Salvar zonas da bike</button>
     </Card>
   );
@@ -161,9 +161,9 @@ function Mapa() {
   return (
     <Card>
       <CardH icon={<IconMap {...IC} />} title="Mapa" />
-      <p className="apoio muted">Como o treino abre. “Só trajeto” desenha o percurso sem mapa de ruas e funciona sem internet.</p>
+      <p className="f-apoio muted">Como o treino abre. “Só trajeto” desenha o percurso sem mapa de ruas e funciona sem internet.</p>
       <Seg value={m} onChange={(v) => { setM(v); save(v, c); }} label="Fundo padrão do mapa" options={[['ruas', 'Ruas'], ['trajeto', 'Só trajeto']]} />
-      <div className="row wrap" style={{ gap: 6 }} role="group" aria-label="Cor padrão do trajeto">
+      <div className="row wrap" style={{ gap: 8 }} role="group" aria-label="Cor padrão do trajeto">
         {([['fc', 'FC'], ['pace', 'Pace'], ['zona', 'Zona'], ['grade', 'Inclinação']] as const).map(([k, l]) => <button key={k} type="button" className="chip" aria-pressed={c === k} onClick={() => { setC(k); save(m, k); }}>{l}</button>)}
       </div>
     </Card>
@@ -193,7 +193,7 @@ function PrivacidadePadrao() {
   return (
     <Card>
       <CardH icon={<PrivacyIcon p={p} />} title="Privacidade padrão" />
-      <p className="apoio muted">Vale para os treinos novos e para os antigos que você não ajustou. Cada treino pode mudar no escudo. Agora: {privacyLabel(p)}.</p>
+      <p className="f-apoio muted">Vale para os treinos novos e para os antigos que você não ajustou. Cada treino pode mudar no escudo. Agora: {privacyLabel(p)}.</p>
       <PrivacyFields value={p} onChange={save} />
     </Card>
   );
@@ -201,12 +201,17 @@ function PrivacidadePadrao() {
 
 // ---------------- aparência ----------------
 function Aparencia() {
-  const [p, setP] = useState<ThemePref>(themePref());
+  const [p, setP] = useState<TemaPref>(temaPref());
+  const [rt, setRt] = useState(transparenciaReduzida());
   return (
     <Card>
       <CardH icon={<IconPalette {...IC} />} title="Aparência" />
-      <p className="apoio muted">O escuro poupa a vista; o claro é melhor em ambientes muito iluminados; o automático segue o celular.</p>
-      <Seg value={p} onChange={(v) => { setP(v); setThemePref(v); }} label="Tema" options={[['dark', 'Escuro'], ['light', 'Claro'], ['auto', 'Automático']]} />
+      <p className="f-apoio muted">Conforme o sol: claro do nascer ao pôr do sol, escuro no resto, pelo ponto da previsão do tempo. A conta é feita aqui no aparelho.</p>
+      <div className="seg-tema"><Seg value={p} onChange={(v) => { setP(v); setTemaPref(v); }} label="Tema" options={[['sol', 'Conforme o sol'], ['claro', 'Claro'], ['escuro', 'Escuro'], ['celular', 'Conforme o celular']]} /></div>
+      <label className="switch">
+        <span><span className="lead">Reduzir transparência</span><br /><span className="f-apoio muted">Cartões sólidos e fundo liso, sem a textura.</span></span>
+        <input type="checkbox" checked={rt} onChange={(e) => { setRt(e.target.checked); setTransparenciaReduzida(e.target.checked); }} />
+      </label>
     </Card>
   );
 }
@@ -228,7 +233,7 @@ function Sync() {
     return (
       <Card>
         <CardH icon={<IconRefresh {...IC} />} title="Seus dados" />
-        <p className="apoio muted">Seus treinos ficam só neste aparelho. Para levar para outro aparelho, use <b>Exportar JSON</b> aqui e <b>Importar JSON</b> no outro.</p>
+        <p className="f-apoio muted">Seus treinos ficam só neste aparelho. Para levar para outro aparelho, use <b>Exportar JSON</b> aqui e <b>Importar JSON</b> no outro.</p>
         <details className="acc"><summary>Já uso o app com um código de sincronização</summary>
           <div className="body"><div className="field"><label htmlFor="sync_code">Código</label>
             <div className="row"><input id="sync_code" placeholder="apex-xxxx-xxxx-xxxx" value={code} onChange={(e) => setCode(e.target.value)} autoCapitalize="none" autoCorrect="off" spellCheck={false} />
@@ -237,7 +242,7 @@ function Sync() {
     );
   }
   if (!E.sbReady()) return (<Card><CardH icon={<IconRefresh {...IC} />} title="Sincronizar entre aparelhos" />
-    <p className="apoio muted">A sincronização em nuvem funciona na <b>versão publicada</b> (o link do GitHub Pages). Nesta cópia local, use <b>Exportar/Importar JSON</b> para levar os dados.</p></Card>);
+    <p className="f-apoio muted">A sincronização em nuvem funciona na <b>versão publicada</b> (o link do GitHub Pages). Nesta cópia local, use <b>Exportar/Importar JSON</b> para levar os dados.</p></Card>);
   if (!E.syncEnabled()) {
     const activate = () => {
       const c = E.newSyncCode(); E.setSyncCode(c);
@@ -252,7 +257,7 @@ function Sync() {
     return (
       <Card>
         <CardH icon={<IconRefresh {...IC} />} title="Sincronizar entre aparelhos" right={badge} />
-        <p className="apoio muted">Ligue a sincronização para que os treinos apareçam no <b>celular e no computador</b>. Um <b>código secreto</b> conecta seus aparelhos — sem login, sem senha. Guarde o código; quem tiver ele acessa seus dados.</p>
+        <p className="f-apoio muted">Ligue a sincronização para que os treinos apareçam no <b>celular e no computador</b>. Um <b>código secreto</b> conecta seus aparelhos — sem login, sem senha. Guarde o código; quem tiver ele acessa seus dados.</p>
         <button type="button" className="btn" style={{ alignSelf: 'flex-start' }} onClick={activate}>Ativar e gerar meu código</button>
         <hr className="divider" />
         <div className="field"><label htmlFor="sync_code">Já ativou em outro aparelho? Cole o código para puxar os mesmos dados</label>
@@ -265,8 +270,8 @@ function Sync() {
   return (
     <Card>
       <CardH icon={<IconRefresh {...IC} />} title="Sincronizar entre aparelhos" right={badge} />
-      <p className="apoio muted">Este aparelho está sincronizado. No outro aparelho, vá em Mais › Configurações › Sincronizar e use “Já ativou em outro aparelho?” com o código abaixo.</p>
-      <div className="row wrap"><code className="tn" style={{ fontSize: 16, fontWeight: 500, padding: '8px 12px', borderRadius: 8, background: 'var(--superficie-2)', color: 'var(--ciano)' }}>{c}</code>
+      <p className="f-apoio muted">Este aparelho está sincronizado. No outro aparelho, vá em Mais › Configurações › Sincronizar e use “Já ativou em outro aparelho?” com o código abaixo.</p>
+      <div className="row wrap"><code className="tn" style={{ fontSize: 16, fontWeight: 500, padding: '8px 16px', borderRadius: 8, background: 'var(--superficie-2)', color: 'var(--ciano)' }}>{c}</code>
         <button type="button" className="btn quiet" onClick={() => { try { navigator.clipboard.writeText(c); toast('Código copiado'); } catch { prompt('Copie seu código:', c); } }}><IconCopy size={18} stroke={1.75} aria-hidden="true" />Copiar</button></div>
       <div className="row wrap">
         <button type="button" className="btn" onClick={() => syncNow(false)}>Sincronizar agora</button>
@@ -307,18 +312,18 @@ function Dados() {
   return (
     <Card>
       <CardH icon={<IconDatabase {...IC} />} title="Dados" />
-      <p className="apoio muted">Tudo fica neste aparelho. Exporte para guardar uma cópia{ehNovo(getState()) ? '.' : ' — ou ligue a sincronização para os dados aparecerem no celular e no computador.'}</p>
+      <p className="f-apoio muted">Tudo fica neste aparelho. Exporte para guardar uma cópia{ehNovo(getState()) ? '.' : ' — ou ligue a sincronização para os dados aparecerem no celular e no computador.'}</p>
       <div className="row wrap">
         <button type="button" className="btn" onClick={exportData}><IconDownload size={18} stroke={1.75} aria-hidden="true" />Exportar JSON</button>
         <button type="button" className="btn quiet" onClick={() => fileRef.current?.click()}><IconUpload size={18} stroke={1.75} aria-hidden="true" />Importar JSON</button>
         <input ref={fileRef} type="file" accept=".json,application/json" className="sr-only" id="importFile" aria-label="Escolher o arquivo JSON para importar" onChange={(e) => { importData(e.target.files && e.target.files[0]); e.target.value = ''; }} />
       </div>
       <hr className="divider" />
-      <h3 className="lead" style={{ fontSize: 15 }}>Backup automático</h3>
-      <p className="apoio muted">Antes de a versão nova gravar qualquer coisa, guardei uma cópia exata dos seus dados (com data) neste aparelho, e guardo mais uma por dia de uso (as 7 mais recentes). O arquivo baixado pode ser lido por “Importar JSON”.</p>
-      {!backupStatus.ok && backupStatus.error ? <p className="apoio" style={{ color: 'var(--alerta)' }}>Backup automático indisponível neste navegador: {backupStatus.error}</p> : null}
-      {err ? <p className="apoio" style={{ color: 'var(--alerta)' }}>{err}</p> : null}
-      {bks && !bks.length ? <p className="apoio muted">Nenhum backup ainda (este aparelho não tinha dados do app antigo).</p> : null}
+      <h3 className="lead">Backup automático</h3>
+      <p className="f-apoio muted">Antes de a versão nova gravar qualquer coisa, guardei uma cópia exata dos seus dados (com data) neste aparelho, e guardo mais uma por dia de uso (as 7 mais recentes). O arquivo baixado pode ser lido por “Importar JSON”.</p>
+      {!backupStatus.ok && backupStatus.error ? <p className="f-apoio" style={{ color: 'var(--alerta)' }}>Backup automático indisponível neste navegador: {backupStatus.error}</p> : null}
+      {err ? <p className="f-apoio" style={{ color: 'var(--alerta)' }}>{err}</p> : null}
+      {bks && !bks.length ? <p className="f-apoio muted">Nenhum backup ainda (este aparelho não tinha dados do app antigo).</p> : null}
       {bks && bks.length ? (
         <div className="list">
           {bks.map((b) => (
@@ -347,7 +352,7 @@ function CompartilharApp() {
   return (
     <Card>
       <CardH icon={<IconShare {...IC} />} title="Compartilhar o app" />
-      <p className="apoio muted">Mande o link para alguém usar o app com os próprios treinos. Vai só o endereço: nenhum treino ou dado seu. Cada pessoa começa com o app vazio, no próprio aparelho.</p>
+      <p className="f-apoio muted">Mande o link para alguém usar o app com os próprios treinos. Vai só o endereço: nenhum treino ou dado seu. Cada pessoa começa com o app vazio, no próprio aparelho.</p>
       <code className="tn app-link">{linkDoApp()}</code>
       <button type="button" className="btn" style={{ alignSelf: 'flex-start' }} onClick={async () => { const r = await compartilharApp(); if (r === 'copied') toast('Link do app copiado'); }}><IconShare size={18} stroke={1.75} aria-hidden="true" />Compartilhar o link</button>
     </Card>

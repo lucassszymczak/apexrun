@@ -94,14 +94,14 @@ export function DigaComoFoi({ equipamentos, onFill }: { equipamentos: any[]; onF
     <section className="card diga" aria-labelledby="h-diga">
       <h2 id="h-diga" className="lead">Diga como foi</h2>
       <div className="field">
-        <label htmlFor="diga-frase" className="row" style={{ gap: 6 }}><IconMicrophone size={16} stroke={1.75} aria-hidden="true" />Toque no microfone do teclado e fale</label>
+        <label htmlFor="diga-frase" className="row" style={{ gap: 8 }}><IconMicrophone size={16} stroke={1.75} aria-hidden="true" />Toque no microfone do teclado e fale</label>
         <textarea id="diga-frase" rows={2} value={frase} onChange={(e) => setFrase(e.target.value)} placeholder="Ex.: RPE 7, dormi 7 e meia, canela esquerda 3" />
       </div>
       <button type="button" className="btn quiet" onClick={preencher} disabled={!frase.trim()}>Preencher pela frase</button>
       <div aria-live="polite" className="diga-res">
-        {res ? <p className="apoio">{textoEntendi(res)}</p> : null}
-        {res && res.pendentes.length ? <p className="apoio diga-pend">{res.pendentes.map(textoPendente).join(' · ')}</p> : null}
-        {res && res.avisos.length ? <p className="apoio diga-aviso"><IconAlertTriangle size={14} stroke={1.75} aria-hidden="true" />{res.avisos.join(' · ')}.</p> : null}
+        {res ? <p className="f-apoio">{textoEntendi(res)}</p> : null}
+        {res && res.pendentes.length ? <p className="f-apoio diga-pend">{res.pendentes.map(textoPendente).join(' · ')}</p> : null}
+        {res && res.avisos.length ? <p className="f-apoio diga-aviso"><IconAlertTriangle size={14} stroke={1.75} aria-hidden="true" />{res.avisos.join(' · ')}.</p> : null}
       </div>
       <span className="hint">Nada é salvo sem você conferir e tocar em salvar.</span>
     </section>
@@ -113,8 +113,8 @@ export function Pendencias({ pend, onLado, onSel }: { pend: Pendente[]; onLado: 
   return (
     <div className="diga-pends" role="group" aria-label="Regiões para completar">
       {pend.map((p, i) => (
-        <div key={i} className="row wrap" style={{ gap: 6, alignItems: 'center' }}>
-          <span className="apoio grow">{textoPendente(p)}</span>
+        <div key={i} className="row wrap" style={{ gap: 8, alignItems: 'center' }}>
+          <span className="f-apoio grow">{textoPendente(p)}</span>
           {p.falta === 'lado'
             ? (['e', 'd'] as const).map((l) => <button key={l} type="button" className="chip" onClick={() => onLado(p, l)}>{l === 'e' ? 'Esquerda' : 'Direita'}</button>)
             : <button type="button" className="chip" onClick={() => onSel(chave(p.id, p.lado))}>Marcar no mapa</button>}
@@ -146,9 +146,9 @@ export function ProgressoCorpo() {
     <div className="seg full" role="radiogroup" aria-label="Período">
       {([['30d', '30 dias'], ['90d', '90 dias'], ...(temCiclo ? [['ciclo', 'Ciclo']] : [])] as [PerC, string][]).map(([k, l]) => <button key={k} type="button" role="radio" aria-checked={per === k} onClick={() => setPer(k)}>{l}</button>)}
     </div>
-    <div className="stack" style={{ gap: 4 }}>
-      <span className="apoio muted tn">{subPer} · {C.treinos} {C.treinos === 1 ? 'treino registrado' : 'treinos registrados'}</span>
-      <h2 className="titulo-2">{titulo}</h2>
+    <div className="stack" style={{ gap: 8 }}>
+      <span className="f-apoio muted tn">{subPer} · {C.treinos} {C.treinos === 1 ? 'treino registrado' : 'treinos registrados'}</span>
+      <h2 className="f-titulo">{titulo}</h2>
     </div>
     <Card className="corpo">
       <MapaCorpo sel={sel} setSel={setSel} valorDe={(k) => C.vezes[k] || 0} corDe={(k) => corFreq(C.vezes[k] || 0)}
@@ -159,14 +159,14 @@ export function ProgressoCorpo() {
     </Card>
     {sel ? (
       <Card aria-live="polite">
-        <div className="row between" style={{ alignItems: 'baseline' }}><h2 className="lead">{nome(sel)}</h2><span className="apoio muted tn">{L.length} {L.length === 1 ? 'vez' : 'vezes'}</span></div>
+        <div className="row between" style={{ alignItems: 'baseline' }}><h2 className="lead">{nome(sel)}</h2><span className="f-apoio muted tn">{L.length} {L.length === 1 ? 'vez' : 'vezes'}</span></div>
         {L.length ? (<>
           <svg className="corpo-linha" viewBox="0 0 320 90" role="img" aria-label={'Intensidade ao longo do tempo: ' + L.map((x) => dayMon(x.date) + ' dor ' + x.int).join(', ')}>
             {[0, 5, 10].map((v) => <g key={v}><line x1="28" x2="316" y1={80 - v * 7} y2={80 - v * 7} stroke="var(--linha)" strokeDasharray="3 3" /><text x="22" y={84 - v * 7} textAnchor="end" className="seg-evo-t">{v}</text></g>)}
             {L.map((x, i) => { const cx = 28 + (L.length === 1 ? 144 : (i / (L.length - 1)) * 288); const h = Math.max(2, x.int * 7); return <rect key={i} x={cx - 4} y={80 - h} width="8" height={h} rx="2" fill={corDor(x.int)} />; })}
           </svg>
           <ul className="corpo-ult">{L.slice().reverse().slice(0, 5).map((x) => <li key={x.wid + x.date}><a href={href('treino', x.wid)}><span>{dayMon(x.date)}</span><span className="tn">dor {x.int}</span></a></li>)}</ul>
-        </>) : <p className="apoio">Sem dor marcada nesta região no período.</p>}
+        </>) : <p className="f-apoio">Sem dor marcada nesta região no período.</p>}
       </Card>) : <p className="hint">Toque numa região para ver a linha do tempo.</p>}
     <p className="corpo-rodape">Registros só dos dias de treino. O app mostra o padrão; não faz diagnóstico.</p>
   </>);

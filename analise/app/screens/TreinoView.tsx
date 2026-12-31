@@ -8,7 +8,7 @@ import { IconChevronLeft, IconDotsVertical, IconPencil, IconTrash, IconPlayerPla
 import * as E from '../../engine.mjs';
 import { useApex, toast, getState, commit } from '../store';
 import { href, go } from '../route';
-import { Card, Kpi, Sheet, Seg, Empty, IC } from '../ui';
+import { Card, Kpi, Sheet, Seg, Empty, IC, Heroi } from '../ui';
 import { dec, signed, pace, dayMon, workoutTitle, noEmoji, dur as hShort } from '../fmt';
 import { deleteWorkout, reimportFit, setWorkoutPrivacy } from '../actions';
 import { getTrack, onTrackChange } from '../db';
@@ -67,6 +67,10 @@ export function Treino({ id }: { id: string }) {
   const fp = useMemo(paramsFantasma, [id]);
   const [t, setT] = useState(() => fp.v0 || 0);
   const [playing, setPlaying] = useState(false);
+  // outro treino na mesma tela: a gaveta volta ao topo
+  useEffect(() => { const el = drawer.current?.querySelector('.tv-panel-in'); if (el) el.scrollTop = 0; }, [id]);
+  // o tema conforme o sol não troca no meio do replay (theme.ts espera parar)
+  useEffect(() => { const h = document.documentElement; if (playing) h.dataset.replay = 'on'; else delete h.dataset.replay; return () => { delete h.dataset.replay; }; }, [playing]);
   const [replayAtivo, setReplayAtivo] = useState(false); // o play foi apertado (o mapa se preenche)
   const [speed, setSpeed] = useState<'1' | '2' | '4'>('1');
   // vista do replay (24/11/2026): guardada no perfil, como o padrão do mapa
@@ -218,14 +222,20 @@ export function Treino({ id }: { id: string }) {
 
   // ---------------- números do topo da gaveta ----------------
   const kmNow = cursor != null && tr && tr.dist[cursor] != null ? (tr.dist[cursor]! / 1000) : null;
-  const nums = (
+  // Atmosfera: o número principal do Treino é a distância (72 px), na gaveta, sobre o mapa;
+  // sem distância, a duração. Embaixo, três números de 28 px (mesmos valores de antes).
+  const temDist = !!(w.distKm > 0);
+  const nums = (<>
+    <Heroi className="tv-heroi" rotulo={temDist ? 'Distância' : 'Duração'} doc={temDist ? 'gap' : 'trimp'}
+      valor={temDist ? dec(w.distKm, 2) : hShort(w.durationSec)} unidade={temDist ? 'km' : undefined}
+      frase={temDist && w.gainM ? 'D+ ' + Math.round(w.gainM) + ' m' : undefined} />
     <div className="tv-nums">
-      <Kpi doc="gap" value={dec(w.distKm, 2) + ' km'} className="block" label="Distância"><span className="tv-n">{w.distKm ? dec(w.distKm, 2) : '—'}</span><span className="tv-l">km{w.gainM ? ' · D+ ' + Math.round(w.gainM) + ' m' : ''}</span></Kpi>
-      {bk ? <Kpi doc="trimp" value={E.kmH(w) != null ? dec(E.kmH(w), 1) + ' km/h' : hShort(w.durationSec)} className="block" label="Velocidade"><span className="tv-n" style={{ color: 'var(--magenta-texto)' }}>{E.kmH(w) != null ? dec(E.kmH(w), 1) : hShort(w.durationSec)}</span><span className="tv-l">{E.kmH(w) != null ? 'km/h · ' + hShort(w.durationSec) : 'tempo'}</span></Kpi>
-        : <Kpi doc="gap" value={w.distKm ? pace(w.durationSec / w.distKm) + '/km' : '—'} band={g0 && g0.gapPace ? 'GAP ' + pace(g0.gapPace) + '/km' : undefined} conf={g0 ? g0.confidence : null} className="block" label="Pace"><span className="tv-n" style={{ color: 'var(--magenta-texto)' }}>{w.distKm ? pace(w.durationSec / w.distKm) : '—'}</span><span className="tv-l">/km{g0 && g0.gapPace ? ' · GAP ' + pace(g0.gapPace) : ''}</span></Kpi>}
+      {bk ? (E.kmH(w) != null ? <Kpi doc="trimp" value={dec(E.kmH(w), 1) + ' km/h'} className="block" label="Velocidade"><span className="tv-n">{dec(E.kmH(w), 1)}</span><span className="tv-l">km/h</span></Kpi> : null)
+        : <Kpi doc="gap" value={w.distKm ? pace(w.durationSec / w.distKm) + '/km' : '—'} band={g0 && g0.gapPace ? 'GAP ' + pace(g0.gapPace) + '/km' : undefined} conf={g0 ? g0.confidence : null} className="block" label="Pace"><span className="tv-n">{w.distKm ? pace(w.durationSec / w.distKm) : '—'}</span><span className="tv-l">/km{g0 && g0.gapPace ? ' · GAP ' + pace(g0.gapPace) : ''}</span></Kpi>}
+      {temDist ? <Kpi doc="trimp" value={hShort(w.durationSec)} className="block" label="Tempo"><span className="tv-n">{hShort(w.durationSec)}</span><span className="tv-l">tempo</span></Kpi> : null}
       <Kpi doc="trimp" value={(w.hrAvg || '—') + ' bpm'} className="block" label="FC média"><span className="tv-n">{w.hrAvg || '—'}</span><span className="tv-l">bpm{w.hrMax ? ' · pico ' + w.hrMax : ''}</span></Kpi>
     </div>
-  );
+  </>);
   const deriva = dc != null ? (
     <Kpi doc="decoupling" value={signed(dc, 1) + '%'} className="block tv-chip" label="Deriva">
       <span><b style={{ color: dc < 5 ? 'var(--ok)' : dc <= 8 ? 'var(--atencao)' : 'var(--alerta)', fontWeight: 500 }}>Deriva {signed(dc, 1)}%</b> · {dc < 5 ? 'base sólida até o fim' : dc <= 8 ? 'limítrofe' : 'alta — revise combustível, calor e pacing'}</span>
@@ -254,7 +264,7 @@ export function Treino({ id }: { id: string }) {
       {!rm ? <button type="button" className="tv-play" onClick={toggle} aria-label={playing ? 'Pausar o replay' : 'Reproduzir o trajeto'}>{playing ? <IconPlayerPauseFilled size={20} /> : <IconPlayerPlayFilled size={20} />}</button> : null}
       <div className="stack grow" style={{ gap: 2, minWidth: 0 }}>
         <input type="range" min={0} max={Math.max(1, Math.round(total))} step={1} value={Math.round(t)} onChange={(e) => { setPlaying(false); setT(+e.target.value); }} aria-label="Posição do replay" aria-valuetext={(kmNow != null ? 'km ' + kmNow.toFixed(1).replace('.', ',') + ', ' : '') + E.hms(t)} />
-        <div className="row between tn apoio muted" style={{ fontSize: 11, lineHeight: '14px' }}><span>{kmNow != null ? 'km ' + kmNow.toFixed(1).replace('.', ',') : ''}</span><span>{E.hms(t)} / {E.hms(total)}</span></div>
+        <div className="row between tn f-apoio muted" style={{ fontSize: 13, lineHeight: '16px' }}><span>{kmNow != null ? 'km ' + kmNow.toFixed(1).replace('.', ',') : ''}</span><span>{E.hms(t)} / {E.hms(total)}</span></div>
       </div>
       {!rm ? <Seg value={speed} onChange={setSpeed} label="Velocidade do replay" options={[['1', '1×'], ['2', '2×'], ['4', '4×']]} /> : null}
     </div>
@@ -289,7 +299,7 @@ export function Treino({ id }: { id: string }) {
       <div className="trackmap tv-empty">
         <div className="card" style={{ margin: 'auto', maxWidth: 560, width: 'calc(100% - 32px)' }}>
           <div className="row"><IconMapOff size={22} stroke={1.75} color="var(--texto-2)" aria-hidden="true" /><b>Treino sem GPS{w.indoor ? ' (indoor)' : ''}</b></div>
-          {tr ? <TrackChart tr={tr} cursor={cursor} onCursor={pickIdx} height={170} bike={bk} label="FC e ritmo ao longo do treino (sem GPS)" /> : (B.splits || <p className="apoio muted">Sem trajeto: os números do treino estão abaixo.</p>)}
+          {tr ? <TrackChart tr={tr} cursor={cursor} onCursor={pickIdx} height={170} bike={bk} label="FC e ritmo ao longo do treino (sem GPS)" /> : (B.splits || <p className="f-apoio muted">Sem trajeto: os números do treino estão abaixo.</p>)}
         </div>
       </div>
     );
@@ -298,7 +308,7 @@ export function Treino({ id }: { id: string }) {
       <div className="trackmap tv-empty">
         <div className="card" style={{ margin: 'auto', maxWidth: 480, width: 'calc(100% - 32px)', alignItems: 'flex-start' }}>
           <div className="row"><IconRoute size={22} stroke={1.75} color="var(--ciano)" aria-hidden="true" /><b>Mapa indisponível para este treino</b></div>
-          <p className="apoio muted">Reimporte o .FIT para ver o mapa; nada nas análises muda.</p>
+          <p className="f-apoio muted">Reimporte o .FIT para ver o mapa; nada nas análises muda.</p>
           <button type="button" className="btn" onClick={() => fileRef.current?.click()} disabled={!!busy}><IconFileUpload size={18} stroke={1.75} aria-hidden="true" />{busy || 'Reimportar .FIT'}</button>
         </div>
       </div>
@@ -320,7 +330,7 @@ export function Treino({ id }: { id: string }) {
   const top = (
     <div className="tv-top">
       <a className="iconbtn" href={href('treinos')} aria-label="Voltar aos treinos"><IconChevronLeft size={24} stroke={1.75} /></a>
-      <div className="stack grow" style={{ gap: 0, minWidth: 0 }}><h1 className="tv-title">{workoutTitle(w)}</h1><span className="apoio muted" style={{ fontSize: 11, lineHeight: '14px' }}>{sub}</span></div>
+      <div className="stack grow" style={{ gap: 0, minWidth: 0 }}><h1 className="tv-title">{workoutTitle(w)}</h1><span className="f-apoio muted" style={{ fontSize: 13, lineHeight: '16px' }}>{sub}</span></div>
       <button type="button" className="iconbtn priv only-mob" aria-label={'Privacidade deste treino: ' + privacyLabel(priv)} aria-haspopup="dialog" onClick={() => setPrivOpen(true)}><PrivacyIcon p={priv} size={22} /></button>
       <button type="button" className="iconbtn only-mob" aria-label="Mais opções do treino" aria-haspopup="dialog" onClick={() => setMenu(true)}><IconDotsVertical size={22} stroke={1.75} /></button>
     </div>
@@ -329,29 +339,29 @@ export function Treino({ id }: { id: string }) {
   const fotos = (
     <Card className="tv-fotos">
       <div className="row between" style={{ alignItems: 'flex-start' }}>
-        <div className="stack" style={{ gap: 2 }}><h2 className="lead">Fotos do percurso</h2><p className="apoio muted">{tr ? 'Encaixadas no mapa pelo horário' : 'Sem trajeto salvo: as fotos ficam em Fora do percurso'}</p></div>
-        <button type="button" className="btn" style={{ minHeight: 44 }} onClick={() => photoRef.current?.click()} disabled={!!busy}><IconPhotoPlus size={18} stroke={1.75} aria-hidden="true" />Adicionar</button>
+        <div className="stack" style={{ gap: 2 }}><h2 className="lead">Fotos do percurso</h2><p className="f-apoio muted">{tr ? 'Encaixadas no mapa pelo horário' : 'Sem trajeto salvo: as fotos ficam em Fora do percurso'}</p></div>
+        <button type="button" className="btn" style={{ minHeight: 48 }} onClick={() => photoRef.current?.click()} disabled={!!busy}><IconPhotoPlus size={18} stroke={1.75} aria-hidden="true" />Adicionar</button>
       </div>
       {onRoute.length ? <div className="photos-row">{onRoute.map((p, k) => (
         <figure key={p.id} className="photo-fig"><button type="button" onClick={() => setPhotoOpen(p.id)} aria-label={'Abrir a foto ' + (k + 1) + ', ' + photoWhere(tr, p)}><img src={p.url} alt="" /></button><figcaption>{photoWhere(tr, p)}</figcaption></figure>))}</div> : null}
       {offRoute.length ? (<>
-        <h3 className="cap" style={{ marginTop: 4 }}>Fora do percurso</h3>
+        <h3 className="cap" style={{ marginTop: 8 }}>Fora do percurso</h3>
         <div className="photos-row">{offRoute.map((p, k) => (
           <figure key={p.id} className="photo-fig"><button type="button" onClick={() => setPhotoOpen(p.id)} aria-label={'Abrir a foto ' + (k + 1) + ' fora do percurso'}><img src={p.url} alt="" /></button><figcaption>{p.taken ? p.taken.slice(11, 16) : 'sem horário'}</figcaption></figure>))}</div>
         <p className="hint">Tiradas a mais de 10 min do treino ou sem horário. Abra a foto para posicioná-la no trajeto.</p>
       </>) : null}
-      {!photos.length ? <p className="apoio muted">Nenhuma foto. O app encaixa cada uma no ponto do trajeto pelo horário em que foi tirada.</p> : null}
+      {!photos.length ? <p className="f-apoio muted">Nenhuma foto. O app encaixa cada uma no ponto do trajeto pelo horário em que foi tirada.</p> : null}
     </Card>
   );
 
   // conteúdo da gaveta / painel
   const panel = (<>
     <div className="tv-actions only-desk">{share}<button type="button" className="iconbtn bordered" aria-label={'Privacidade deste treino: ' + privacyLabel(priv)} onClick={() => setPrivOpen(true)}><PrivacyIcon p={priv} /></button><button type="button" className="iconbtn bordered plain" aria-label="Mais opções do treino" aria-haspopup="dialog" onClick={() => setMenu(true)}><IconDotsVertical size={20} stroke={1.75} /></button></div>
+    {nums}
     {legend}
     {replay}
     {vistaUi ? <div className="only-mob">{vistaUi}</div> : null}
     {fantasmaUi ? <div className="only-mob">{fantasmaUi}</div> : null}
-    {nums}
     {climaP}
     {deriva}
     {derivaIni}
@@ -387,7 +397,7 @@ export function Treino({ id }: { id: string }) {
         {top}
         {controls}
         {popPhoto ? <div className="photo-pop" aria-hidden="true"><img src={popPhoto.url} alt="" /><span>{photoWhere(tr, popPhoto)}</span></div> : null}
-        <div className="tv-replaybar only-desk">{legend}{replay}{vistaUi}{fantasmaUi}</div>
+        {legend || replay || vistaUi || fantasmaUi ? <div className="tv-replaybar only-desk">{legend}{replay}{vistaUi}{fantasmaUi}</div> : null}
       </div>
       <aside className="tv-panel" ref={drawer} aria-label="Detalhes do treino">
         <button type="button" className="tv-handle only-mob" aria-label={snap === 'max' ? 'Recolher detalhes' : 'Expandir detalhes'}
@@ -408,11 +418,11 @@ export function Treino({ id }: { id: string }) {
       ) : null}
       {fantSheet ? (
         <Sheet title="Correr contra" onClose={() => setFantSheet(false)}>
-          <p className="apoio muted">Treinos que fizeram o mesmo percurso (80% em comum e distância até 10% diferente).</p>
+          <p className="f-apoio muted">Treinos que fizeram o mesmo percurso (80% em comum e distância até 10% diferente).</p>
           <div className="fant-lista" role="radiogroup" aria-label="Fantasma">
             {[{ w: null as any, rotulo: 'Sem fantasma' }, ...(cands || [])].map((c: any) => { const on = (c.w ? c.w.id : null) === fantId; return (
               <button key={c.w ? c.w.id : 'nenhum'} type="button" role="radio" aria-checked={on} onClick={() => { setFantId(c.w ? c.w.id : null); setFantSheet(false); }}>
-                <span className="stack grow" style={{ gap: 0 }}><b>{c.rotulo || dayMon(c.w.date)}</b><span className="apoio muted tn">{c.w ? dayMon(c.w.date) + ' · ' + E.hms(c.w.durationSec) + ' · ' + dec(c.w.distKm, 2) + ' km' : 'Só o seu replay'}</span></span>
+                <span className="stack grow" style={{ gap: 0 }}><b>{c.rotulo || dayMon(c.w.date)}</b><span className="f-apoio muted tn">{c.w ? dayMon(c.w.date) + ' · ' + E.hms(c.w.durationSec) + ' · ' + dec(c.w.distKm, 2) + ' km' : 'Só o seu replay'}</span></span>
                 {on ? <IconCheck size={18} stroke={2} aria-hidden="true" color="var(--ciano)" /> : null}
               </button>); })}
           </div>
@@ -423,7 +433,7 @@ export function Treino({ id }: { id: string }) {
       {openPhoto && !placing ? (
         <Sheet title={'Foto ' + photoWhere(tr, openPhoto)} onClose={() => setPhotoOpen(null)}>
           <img className="photo-big" src={openPhoto.url} alt={'Foto do treino, ' + photoWhere(tr, openPhoto)} />
-          {openPhoto.taken ? <p className="apoio muted">Tirada às {openPhoto.taken.slice(11, 16)} de {openPhoto.taken.slice(8, 10)}/{openPhoto.taken.slice(5, 7)}{openPhoto.manual ? ' · posicionada à mão' : ''}</p> : <p className="apoio muted">Sem horário na foto{openPhoto.manual ? ' · posicionada à mão' : ''}</p>}
+          {openPhoto.taken ? <p className="f-apoio muted">Tirada às {openPhoto.taken.slice(11, 16)} de {openPhoto.taken.slice(8, 10)}/{openPhoto.taken.slice(5, 7)}{openPhoto.manual ? ' · posicionada à mão' : ''}</p> : <p className="f-apoio muted">Sem horário na foto{openPhoto.manual ? ' · posicionada à mão' : ''}</p>}
           {tr ? <button type="button" className="btn" onClick={() => setPlacing({ p: openPhoto, i: openPhoto.i != null ? openPhoto.i : 0 })}><IconMapPin {...IC} aria-hidden="true" />{openPhoto.off ? 'Posicionar no trajeto' : 'Mudar de lugar'}</button> : null}
           {!openPhoto.off ? <button type="button" className="btn quiet" onClick={() => { moveToOffRoute(openPhoto); setPhotoOpen(null); }}>Mover para Fora do percurso</button> : null}
           <button type="button" className="btn danger" onClick={() => { if (confirm('Remover esta foto do treino?')) { delPhoto(openPhoto); setPhotoOpen(null); } }}><IconTrash {...IC} aria-hidden="true" />Remover foto</button>

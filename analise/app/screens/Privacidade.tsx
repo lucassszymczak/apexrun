@@ -33,7 +33,7 @@ export function PrivacySheet({ value, onSave, onClose, title = 'Privacidade dest
   return (
     <Sheet title={title} onClose={onClose}>
       <PrivacyFields value={p} onChange={setP} />
-      <p className="apoio muted">Agora: {privacyLabel(p)}</p>
+      <p className="f-apoio muted">Agora: {privacyLabel(p)}</p>
       <button type="button" className="btn" onClick={() => { onSave(p); onClose(); }}>Salvar privacidade</button>
     </Sheet>
   );

@@ -3,17 +3,17 @@
 :root,
 [data-theme="dark"] {
   --noite: #07080f;
-  --superficie: #1e2436;
-  --superficie-2: #2b334b;
-  --linha: #3a4360;
-  --texto: #f2f2f7;
-  --texto-2: #a3a9b8;
-  --texto-3: #949bae;
+  --superficie: #3c3e40;  /* cartão sólido, sem vidro */
+  --superficie-2: rgba(242, 242, 247, 0.16);  /* camada 2, dentro do vidro */
+  --linha: rgba(242, 242, 247, 0.16);
+  --texto: #ffffff;
+  --texto-2: #d3d7e2;
+  --texto-3: #d3d7e2;
   --magenta: #e8459a;
-  --magenta-texto: #f062ac; /* magenta em texto com menos de 24 px (nunca sobre --superficie-2) */
+  --magenta-texto: #ffc2de;  /* magenta em texto com menos de 24 px */
   --on-magenta: #0d0f1a;
   --ciano: #22d3ee;
-  --ciano-forte: #22d3ee; /* controle ativo com texto pequeno (segmentados, chips, links) */
+  --ciano-forte: #8be9f7;  /* controle ativo com texto pequeno (segmentados, chips, links) */
   --on-ciano: #0d0f1a;    /* texto e ícone sobre --ciano-forte */
   --violeta: #5b3fd0;
   --on-violeta: #f2f2f7; /* texto sobre violeta (6,1:1) */
@@ -23,29 +23,40 @@
   --zona-3: #8b7cf6;
   --zona-4: #c24fc8;
   --zona-5: #e0337f;
-  --ok: #34d399;
-  --atencao: #fbbf24;
-  --alerta: #f87171;
+  --ok: #8ff0cc;
+  --atencao: #ffd98a;
+  --alerta: #f87171;  /* borda, ícone e preenchimento */
   --barra-neutra: #465072; /* barras neutras de gráfico */
   --rua-mapa: #3a4360;     /* ruas do mapa */
-  --painel-mapa: rgba(30, 36, 54, 0.92);
+  --painel-mapa: rgba(38, 40, 44, 0.8);  /* sobre o mapa */
   --marca-noite: #0d0f1a;  /* fixo: fundo das imagens compartilhadas */
   color-scheme: dark;
+  --alerta-texto: #ffc9c9;  /* palavra de alerta */
+  --fundo: #1e2022;  /* cor média do asfalto */
+  --textura: url("atmosfera/fundos/escuro.webp");  /* asfalto (arte do estúdio: não editar) */
+  --vidro: rgba(242, 242, 247, 0.14);  /* camada 1 */
+  --vidro-borda: rgba(242, 242, 247, 0.22);
+  --vidro-denso: rgba(46, 48, 52, 0.92);  /* camada 3, dados */
+  --mapa-terra: #1e2436;  /* só do mapa: valores de antes da Atmosfera */
+  --mapa-linha: #3a4360;
+  --mapa-texto: #f2f2f7;
+  --mapa-texto-3: #949bae;
+  --barra-status: transparent;  /* faixa sob o relógio do iPhone */
 }
 
 [data-theme="light"] {
   --noite: #e1e5ee;
-  --superficie: #ffffff;
-  --superficie-2: #eef0f5;
-  --linha: #bcc3d4;
+  --superficie: #faf9f9;  /* cartão sólido, sem vidro */
+  --superficie-2: rgba(13, 15, 26, 0.07);  /* camada 2, dentro do vidro */
+  --linha: rgba(13, 15, 26, 0.16);
   --texto: #0d0f1a;
-  --texto-2: #4b5263;
-  --texto-3: #5b6173;
+  --texto-2: #333b4d;
+  --texto-3: #333b4d;
   --magenta: #c42a7c;
-  --magenta-texto: #b0226c;
+  --magenta-texto: #8e1654;
   --on-magenta: #ffffff;
   --ciano: #07829f;
-  --ciano-forte: #0b647d; /* 6,7:1 sobre branco · 5,9:1 sobre #EEF0F5 */
+  --ciano-forte: #0a5468;
   --on-ciano: #ffffff;    /* 6,7:1 sobre #0B647D */
   --violeta: #5b3fd0;
   --on-violeta: #ffffff; /* 6,9:1 */
@@ -54,29 +65,33 @@
   --zona-3: #6d4bd8;
   --zona-4: #9a3dbd;
   --zona-5: #b0226c;
-  --ok: #036249;
-  --atencao: #92400e;
+  --ok: #03563f;
+  --atencao: #6e2f0a;
   --alerta: #b91c1c;
   --barra-neutra: #bcc3d4;
   --rua-mapa: #bcc3d4;
-  --painel-mapa: rgba(246, 247, 251, 0.9);
+  --painel-mapa: rgba(255, 255, 255, 0.8);
   --marca-noite: #0d0f1a;
   color-scheme: light;
+  --alerta-texto: #8f1515;
+  --fundo: #e3e2e0;  /* cor média do calcário */
+  --textura: url("atmosfera/fundos/claro.webp");  /* pedrisco de calcário (arte do estúdio: não editar) */
+  --vidro: rgba(255, 255, 255, 0.64);  /* camada 1 */
+  --vidro-borda: rgba(255, 255, 255, 0.9);
+  --vidro-denso: rgba(255, 255, 255, 0.9);  /* camada 3, dados */
+  --mapa-terra: #ffffff;  /* só do mapa: valores de antes da Atmosfera */
+  --mapa-linha: #bcc3d4;
+  --mapa-texto: #0d0f1a;
+  --mapa-texto-3: #5b6173;
+  --barra-status: rgba(7, 8, 15, 0.56);  /* faixa sob o relógio do iPhone (texto branco: 5,6:1) */
+  --foco: var(--ciano-forte);  /* sobre o calcário o --ciano fica no limite (3,0:1) */
 }
 
 :root {
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-5: 24px;
-  --space-6: 32px;
+  /* espaço e raios da Atmosfera: só múltiplos de 8 */
+  --e1: 8px; --e2: 16px; --e3: 24px; --e4: 32px; --e5: 40px; --e6: 48px; --e7: 56px; --e8: 64px;
+  --r1: 8px; --r2: 16px; --r3: 24px;
 
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 22px;
-  --radius-pill: 999px;
 
   --font-brand: "Outfit", system-ui, sans-serif;
 
@@ -86,21 +101,42 @@
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --safe-left: env(safe-area-inset-left, 0px);
   --safe-right: env(safe-area-inset-right, 0px);
-  /* faixa sob a barra de status no app instalado: escura nos dois temas, porque o
-     texto do relógio/bateria é branco (apple-mobile-web-app-status-bar-style = black-translucent) */
-  --barra-status: #07080f;
 }
 
-/* Estilos de texto (tamanho / altura de linha / peso) */
-.display { font: 500 48px/52px var(--font-brand); letter-spacing: -0.5px; }
-.titulo-1 { font: 500 32px/38px var(--font-brand); }
-.titulo-2 { font: 500 20px/26px var(--font-brand); }
-.subtitulo { font: 500 16px/22px var(--font-brand); }
-.corpo { font: 400 15px/22px var(--font-brand); }
-.apoio { font: 400 13px/18px var(--font-brand); }
-.legenda { font: 500 11px/14px var(--font-brand); letter-spacing: 0.4px; }
-.numero-grande { font: 500 40px/44px var(--font-brand); font-variant-numeric: tabular-nums; }
-.numero { font: 500 20px/24px var(--font-brand); font-variant-numeric: tabular-nums; }
+/* Escala de fonte da Atmosfera: só 72, 28, 16 e 13 (pesos 400 e 500) */
+.f-heroi { font: 500 72px/72px var(--font-brand); letter-spacing: -2px; font-variant-numeric: tabular-nums; }
+.f-numero { font: 500 28px/32px var(--font-brand); font-variant-numeric: tabular-nums; }
+.f-texto { font: 400 16px/24px var(--font-brand); }
+.f-apoio { font: 400 13px/16px var(--font-brand); }
+.f-titulo { font: 500 28px/32px var(--font-brand); } /* título de tela sem número principal: o mesmo tamanho de .f-numero, sem algarismos tabulares */
+
+/* fundo: uma camada fixa atrás de tudo (a textura fica parada enquanto o conteúdo rola) */
+html { background-color: var(--fundo); }
+body { background: transparent; }
+body::before {
+  content: ""; position: fixed; inset: 0; height: 100lvh; z-index: -1; pointer-events: none;
+  background: var(--fundo) var(--textura) 0 0 / 1024px 1024px repeat;
+}
+
+/* vidro em camadas */
+.vidro {
+  background: var(--vidro); border: 1px solid var(--vidro-borda); border-radius: var(--r3); color: var(--texto);
+  -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px);
+}
+.vidro.denso { background: var(--vidro-denso); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.vidro.mapa { background: var(--painel-mapa); }
+
+/* sem vidro: navegador sem backdrop-filter, pedido do sistema ou "Reduzir transparência" */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .vidro, .vidro.denso { background: var(--superficie); }
+  body::before { background: var(--fundo); }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .vidro, .vidro.denso, .vidro.mapa { background: var(--superficie); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  body::before { background: var(--fundo); }
+}
+[data-transparencia="reduzida"] .vidro, [data-transparencia="reduzida"] .vidro.denso, [data-transparencia="reduzida"] .vidro.mapa { background: var(--superficie); -webkit-backdrop-filter: none; backdrop-filter: none; }
+[data-transparencia="reduzida"] body::before { background: var(--fundo); }
 
 :focus-visible {
   outline: 2px solid var(--foco);

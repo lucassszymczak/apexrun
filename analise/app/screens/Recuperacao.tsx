@@ -6,7 +6,7 @@ import * as E from '../../engine.mjs';
 import { useApex, commit, getState, toast } from '../store';
 import { href } from '../route';
 import { PageHead } from '../Shell';
-import { Card, CardH, Ring, StateBadge, Stat, Kpi, Scale, Bar, IC } from '../ui';
+import { Card, CardH, Heroi, StateBadge, Stat, Kpi, Scale, IC } from '../ui';
 import { LineChart } from '../charts';
 import { dec, signed, dayMon, readyTone, recoveryPt, recoveryTone } from '../fmt';
 
@@ -54,6 +54,7 @@ export function Recuperacao() {
 
   // estado atual (mesmas contas)
   let estado = null;
+  let heroi = null;
   if (daily.length) {
     const refDate = daily[daily.length - 1].date;
     const restTr = E.metricTrend(daily, 'restingHR', refDate), hrvTr = E.metricTrend(daily, 'hrv', refDate), sleepL = E.sleepLatest(null);
@@ -62,15 +63,17 @@ export function Recuperacao() {
       const pts = daily.filter((e: any) => e[key] != null).map((e: any) => ({ label: dayMon(e.date), y: e[key] }));
       return <Card key={key}><CardH title={title} />{pts.length ? <LineChart label={title} series={[{ name: title, points: pts, color }]} yfmt={yfmt} /> : <p className="muted">Sem dados de {title} ainda.</p>}</Card>;
     };
+    // Atmosfera: número principal = pontuação de recuperação
+    heroi = <Heroi rotulo={'Recuperação · ' + dayMon(refDate)} valor={rec.score} unidade="de 100" doc="recovery" band={recoveryPt(rec.label)} tone={recoveryTone(rec.score)} estado={recoveryPt(rec.label)} />;
     estado = (<>
       <h2 className="section-title">Estado atual ({dayMon(refDate)})</h2>
-      <div className="grid-2 grid-3" style={{ gap: 12 }}>
-        <Card><span className="cap">Recuperação</span><Kpi doc="recovery" value={rec.score} band={recoveryPt(rec.label)}><span className="val">{recoveryPt(rec.label)}</span></Kpi><span className="apoio muted tn">score {rec.score}</span><Bar pct={rec.score} color={`var(--${recoveryTone(rec.score)})`} /></Card>
-        <Card><span className="cap">Sono (última noite)</span><span className="val">{sleepL ? dec(sleepL.value, 1) : '—'}<small>h</small></span><span className="apoio muted">{sleepL ? dayMon(sleepL.date) : '—'}</span></Card>
+      <div className="grid-2 grid-3" style={{ gap: 8 }}>
+        {/* a pontuação de recuperação virou o número principal da tela (no topo) */}
+        <Card><span className="cap">Sono (última noite)</span><span className="val">{sleepL ? dec(sleepL.value, 1) : '—'}<small>h</small></span><span className="f-apoio muted">{sleepL ? dayMon(sleepL.date) : '—'}</span></Card>
         <Card><span className="cap">FC de repouso</span><Kpi doc="fcrep" value={(restTr ? restTr.latest : '—') + ' bpm'}><span className="val">{restTr ? restTr.latest : '—'}<small>bpm</small></span></Kpi>
-          <span className="apoio muted tn">{restTr && restTr.deltaAbs != null ? (restTr.deltaAbs <= 0 ? '▼ ' + Math.abs(restTr.deltaAbs).toFixed(0) + ' vs base (bom)' : '▲ ' + restTr.deltaAbs.toFixed(0) + ' vs base') : '—'}</span></Card>
+          <span className="f-apoio muted tn">{restTr && restTr.deltaAbs != null ? (restTr.deltaAbs <= 0 ? '▼ ' + Math.abs(restTr.deltaAbs).toFixed(0) + ' vs base (bom)' : '▲ ' + restTr.deltaAbs.toFixed(0) + ' vs base') : '—'}</span></Card>
         <Card><span className="cap">HRV (SDNN)</span><Kpi doc="hrv" value={(hrvTr ? hrvTr.latest : '—') + ' ms'}><span className="val">{hrvTr ? hrvTr.latest : '—'}<small>ms</small></span></Kpi>
-          <span className="apoio muted tn">{hrvTr && hrvTr.deltaPct != null ? (hrvTr.deltaPct >= 0 ? '▲ ' + hrvTr.deltaPct.toFixed(0) : '▼ ' + Math.abs(hrvTr.deltaPct).toFixed(0)) + '% vs base' : '—'}</span>
+          <span className="f-apoio muted tn">{hrvTr && hrvTr.deltaPct != null ? (hrvTr.deltaPct >= 0 ? '▲ ' + hrvTr.deltaPct.toFixed(0) : '▼ ' + Math.abs(hrvTr.deltaPct).toFixed(0)) + '% vs base' : '—'}</span>
           {hrvTr && hrvTr.deltaPct != null ? <Scale min={-30} max={30} val={hrvTr.deltaPct} valText={signed(hrvTr.deltaPct, 0) + '%'} segs={[{ to: -10, label: 'Abaixo', c: 'var(--atencao)' }, { to: 10, label: 'No seu normal', c: 'var(--ok)' }, { to: 30, label: 'Acima', c: 'var(--ciano)' }]} /> : null}</Card>
       </div>
       <p className="hint"><b>FC repouso</b> caindo e <b>HRV</b> subindo ao longo do ciclo = recuperação e base melhorando. <b>HRV</b> abaixo do seu normal + <b>FC repouso</b> acima = sinal de recuar.</p>
@@ -98,15 +101,16 @@ export function Recuperacao() {
   );
 
   return (<>
-    <PageHead title="Recuperação" sub="Sono, FC de repouso, HRV e VO₂máx" back={href('mais')} />
+    <PageHead heroi={!!heroi} title="Recuperação" sub="Sono, FC de repouso, HRV e VO₂máx" back={href('mais')} />
+    {heroi}
     {wr ? (
       <Card>
         <CardH icon={<IconBolt {...IC} />} title="Prontidão da semana" />
-        <div className="row" style={{ gap: 16 }}>
-          <Ring value={wr.score} tone={readyTone(wr.score).tone} label="de 100" />
+        <div className="row" style={{ gap: 16, alignItems: 'center' }}>
+          <span className="big tn">{wr.score}<small> de 100</small></span>
           <div className="stack">
             <StateBadge tone={readyTone(wr.score).tone}>{readyTone(wr.score).label}</StateBadge>
-            <span className="apoio muted tn">variou {wr.min}–{wr.max} em {wr.n} dia{wr.n === 1 ? '' : 's'}</span>
+            <span className="f-apoio muted tn">variou {wr.min}–{wr.max} em {wr.n} dia{wr.n === 1 ? '' : 's'}</span>
           </div>
         </div>
         <div className="grid-4">
@@ -134,7 +138,7 @@ export function Recuperacao() {
 
     <Card>
       <CardH icon={<IconUpload {...IC} />} title="Trazer do Apple Saúde" />
-      <p className="apoio muted">No iPhone: app <b>Saúde</b> → foto de perfil → <b>Exportar todos os dados de saúde</b> → gera um export.zip. Descompacte e escolha o <b>export.xml</b> aqui. Extraio só FC de repouso, sono, HRV (SDNN) e VO₂máx; o resto é ignorado. Nada sai do seu aparelho.</p>
+      <p className="f-apoio muted">No iPhone: app <b>Saúde</b> → foto de perfil → <b>Exportar todos os dados de saúde</b> → gera um export.zip. Descompacte e escolha o <b>export.xml</b> aqui. Extraio só FC de repouso, sono, HRV (SDNN) e VO₂máx; o resto é ignorado. Nada sai do seu aparelho.</p>
       <input ref={fileRef} type="file" accept=".xml,text/xml,application/xml" className="sr-only" id="healthFile" aria-label="Escolher a exportação do Apple Saúde" onChange={(e) => { importHealth(e.target.files && e.target.files[0]); e.target.value = ''; }} />
       <div className="row wrap">
         <button type="button" className="btn" onClick={() => fileRef.current?.click()} disabled={busy}><IconUpload size={18} stroke={1.75} aria-hidden="true" />{busy ? 'Lendo…' : 'Importar export.xml'}</button>

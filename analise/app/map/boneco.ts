@@ -9,7 +9,7 @@ export type Cores = { corpo: string; borda: string; luz: string; roda: string };
 export function coresDoTema(el: Element = document.documentElement): Cores {
   const cs = getComputedStyle(el), v = (k: string, r: string) => cs.getPropertyValue(k).trim() || r;
   const corpo = v('--magenta', '#E8459A');
-  return { corpo, borda: v('--noite', '#07080F'), luz: clareia(corpo, 0.45), roda: v('--texto', '#F2F2F7') };
+  return { corpo, borda: v('--noite', '#07080F'), luz: clareia(corpo, 0.45), roda: v('--mapa-texto', '#F2F2F7') };
 }
 // mistura a cor com branco (k = 0..1 de branco), em hex: funciona também dentro de imagem SVG
 export function clareia(hex: string, k: number): string {

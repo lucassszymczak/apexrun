@@ -155,7 +155,7 @@ export function Compartilhar({ id }: { id: string }) {
           {mapAllowed ? (
             <Card className="share-priv">
               <label className="switch">
-                <span className="stack" style={{ gap: 0 }}><span>Ocultar início e fim</span><span className="apoio muted">Raio de {raio >= 1000 ? '1 km' : raio + ' m'}, para não mostrar onde você mora</span></span>
+                <span className="stack" style={{ gap: 0 }}><span>Ocultar início e fim</span><span className="f-apoio muted">Raio de {raio >= 1000 ? '1 km' : raio + ' m'}, para não mostrar onde você mora</span></span>
                 <input type="checkbox" role="switch" checked={ocultar} onChange={(e) => setOcultar(e.target.checked)} disabled={prog != null} />
               </label>
             </Card>) : null}
@@ -186,14 +186,14 @@ export function Compartilhar({ id }: { id: string }) {
           </div>
         ) : null}
         <div className="field"><span className="lab" id="sh-nums">Números (até 3)</span>
-          <div className="row wrap" style={{ gap: 6 }} role="group" aria-labelledby="sh-nums">
+          <div className="row wrap" style={{ gap: 8 }} role="group" aria-labelledby="sh-nums">
             {defs.map((d) => <button key={d.key} type="button" className="chip" aria-pressed={nums.includes(d.key)} onClick={() => toggleNum(d.key)} disabled={!nums.includes(d.key) && nums.length >= 3}>{d.label}</button>)}
           </div>
         </div>
         {mapAllowed && m !== 'numeros' ? (
           <Card className="share-priv">
             <label className="switch">
-              <span className="stack" style={{ gap: 0 }}><span>Ocultar início e fim</span><span className="apoio muted">Raio de {raio >= 1000 ? '1 km' : raio + ' m'}, para não mostrar onde você mora</span></span>
+              <span className="stack" style={{ gap: 0 }}><span>Ocultar início e fim</span><span className="f-apoio muted">Raio de {raio >= 1000 ? '1 km' : raio + ' m'}, para não mostrar onde você mora</span></span>
               <input type="checkbox" role="switch" checked={ocultar} onChange={(e) => setOcultar(e.target.checked)} />
             </label>
           </Card>

@@ -24,11 +24,11 @@ export function AmanhaCard() {
   return (
     <Card className="amanha">
       <div className="row between" style={{ alignItems: 'baseline' }}>
-        <span className="cap row" style={{ gap: 6 }}><IconSunrise size={14} stroke={1.75} aria-hidden="true" />Amanhã cedo · janela {jTxt(prefs.janela)}</span>
+        <span className="cap row" style={{ gap: 8 }}><IconSunrise size={14} stroke={1.75} aria-hidden="true" />Amanhã cedo · janela {jTxt(prefs.janela)}</span>
         <a className="link" href={href('mais', 'treino')}>Ajustar</a>
       </div>
       <h2 className="lead">{titulo}</h2>
-      {frase ? <p className="apoio">{frase}</p> : null}
+      {frase ? <p className="f-apoio">{frase}</p> : null}
       <div className="barras-h" role="img" aria-label={'Custo do clima por hora: ' + linhas.map((l) => hTxt(l.h) + ' ' + (l.semDado ? 'sem dado' : l.custo == null ? 'calor extremo' : dec(l.custo, 2).replace(/,?0+$/, '') + '%' + (l.chuva ? ', chuva ' + l.chuvaPct + '%' : ''))).join('; ')}>
         {linhas.map((l) => {
           const alt = l.custo != null ? Math.max(2, (l.custo / max) * 100) : 100;
@@ -43,8 +43,8 @@ export function AmanhaCard() {
           );
         })}
       </div>
-      {descartada ? <p className="apoio" style={{ color: 'var(--atencao)' }}>{hTxt(descartada.h)} {descartada.padrao ? 'também tem clima padrão' : 'teria um custo parecido'}, mas com chuva provável ({descartada.chuvaPct}%).</p> : null}
-      {melhor && melhor.vento ? <p className="apoio" style={{ color: 'var(--atencao)' }}>Vento forte às {hTxt(melhor.h)} ({Math.round(melhor.ventoKmh!)} km/h).</p> : null}
+      {descartada ? <p className="f-apoio" style={{ color: 'var(--atencao)' }}>{hTxt(descartada.h)} {descartada.padrao ? 'também tem clima padrão' : 'teria um custo parecido'}, mas com chuva provável ({descartada.chuvaPct}%).</p> : null}
+      {melhor && melhor.vento ? <p className="f-apoio" style={{ color: 'var(--atencao)' }}>Vento forte às {hTxt(melhor.h)} ({Math.round(melhor.ventoKmh!)} km/h).</p> : null}
       <p className="hint">Barras: quanto o calor e a umidade pesam no ritmo, em relação ao clima padrão (%). Previsão do Open-Meteo: estimativa, não garantia.</p>
     </Card>
   );
@@ -104,7 +104,7 @@ export function ConfigTreino() {
           <Suspense fallback={<div className="ponto-mapa" aria-busy="true" />}><PontoMapa ponto={ponto || auto} onPonto={setPonto} /></Suspense>
           <div className="row wrap" style={{ gap: 8, alignItems: 'center' }}>
             <button type="button" className="btn quiet" onClick={usarLocalizacao}><IconCurrentLocation size={18} stroke={1.75} aria-hidden="true" />Usar minha localização</button>
-            <span className="apoio muted tn">{ponto ? <><IconMapPin size={14} stroke={1.75} aria-hidden="true" style={{ verticalAlign: -2 }} /> ponto escolhido</> : 'toque no mapa para escolher'}</span>
+            <span className="f-apoio muted tn">{ponto ? <><IconMapPin size={14} stroke={1.75} aria-hidden="true" style={{ verticalAlign: -2 }} /> ponto escolhido</> : 'toque no mapa para escolher'}</span>
           </div>
           <span className="hint">O ponto escolhido fica só neste aparelho: ele não vai para a sincronização.</span>
         </div>
@@ -112,7 +112,7 @@ export function ConfigTreino() {
     </fieldset>
     <label className="opcao toggle">
       <input type="checkbox" role="switch" checked={mostrar} onChange={(e) => setMostrar(e.target.checked)} />
-      <span className="stack" style={{ gap: 2 }}><span className="t">Mostrar "Amanhã cedo" no Hoje</span><span className="apoio muted">Do meio-dia à meia-noite</span></span>
+      <span className="stack" style={{ gap: 2 }}><span className="t">Mostrar "Amanhã cedo" no Hoje</span><span className="f-apoio muted">Do meio-dia à meia-noite</span></span>
     </label>
     <p className="hint">A previsão envia ao Open-Meteo só a coordenada e a data, como já acontece com o clima dos treinos.</p>
     <button type="button" className="btn-primary" onClick={salvar}>Salvar</button>

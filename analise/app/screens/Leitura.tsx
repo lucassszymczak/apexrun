@@ -88,7 +88,7 @@ export function HistoriaCard({ w, st, titulo }: { w: any; st: any; titulo?: stri
 // ---------------- título de seção da leitura ----------------
 function SecH({ tema, titulo, icon }: { tema: string; titulo: string; icon?: any }) {
   return (<div className="stack" style={{ gap: 2 }}>
-    <span className="cap row" style={{ gap: 6 }}>{icon}{tema}</span>
+    <span className="cap row" style={{ gap: 8 }}>{icon}{tema}</span>
     <h2 className="lead">{titulo}</h2>
   </div>);
 }
@@ -108,7 +108,7 @@ export function TirosCard({ w, tr, onPick }: { w: any; tr: Track | null; onPick?
   if (!T) {
     if (escolhida === 'nenhum') return (
       <Card><SecH tema="Tiros" titulo="Sem tiros neste treino" icon={<IconRepeat size={14} stroke={1.75} aria-hidden="true" />} />
-        <p className="apoio muted">Origem: você marcou que não são tiros. <button type="button" className="link" onClick={() => trocarOrigem(w.id, null)}>Voltar ao automático</button></p></Card>);
+        <p className="f-apoio muted">Origem: você marcou que não são tiros. <button type="button" className="link" onClick={() => trocarOrigem(w.id, null)}>Voltar ao automático</button></p></Card>);
     return null;
   }
   const tiros: any[] = T.tiros;
@@ -158,7 +158,7 @@ export function TirosCard({ w, tr, onPick }: { w: any; tr: Track | null; onPick?
         </table>
       </div>
       <div className="row between wrap" style={{ alignItems: 'center' }}>
-        <span className="apoio muted">Origem: {origem}{escolhida ? ' (escolhida por você)' : ''}</span>
+        <span className="f-apoio muted">Origem: {origem}{escolhida ? ' (escolhida por você)' : ''}</span>
         <div className="row" style={{ gap: 8 }}>
           <Kpi doc="tiros" conf={CONF_ORIGEM[origem] || null} value={T.rotulo} band={T.regularidadePct != null ? 'variação de ' + dec(T.regularidadePct, 1) + '% entre os tiros' : undefined} className="link-kpi" label="Sobre os tiros"><Conf level={CONF_ORIGEM[origem] || null} /></Kpi>
           <button type="button" className="btn" onClick={abrirTrocar}>Trocar origem</button>
@@ -166,7 +166,7 @@ export function TirosCard({ w, tr, onPick }: { w: any; tr: Track | null; onPick?
       </div>
       {trocar ? (
         <Sheet title="Origem dos tiros" onClose={() => setTrocar(null)}>
-          <p className="apoio muted">Escolha de onde vêm os tiros deste treino. Os outros números não mudam.</p>
+          <p className="f-apoio muted">Escolha de onde vêm os tiros deste treino. Os outros números não mudam.</p>
           <div className="stack" role="radiogroup" aria-label="Origem dos tiros">
             {trocar.map((o) => {
               const cur = (escolhida || '') === o.k || (!escolhida && ORIGENS[o.k] === origem) || (!escolhida && o.k === 'voltas' && /voltas/.test(origem));
@@ -305,7 +305,7 @@ export function EsforcosProgresso({ runs, todas, recorte, st }: { runs: any[]; t
   const buscar = async () => { setBusy(true); try { const r = await buscarTrajetos(runs.map((w) => w.id)); toast(r && r.ok ? r.ok + ' trajeto' + (r.ok === 1 ? '' : 's') + ' adicionado' + (r.ok === 1 ? '' : 's') + '.' : 'Não deu para buscar agora. Tente de novo mais tarde.'); } finally { setBusy(false); } };
   return (<>
     <div className="stack" style={{ gap: 2 }}>
-      <span className="cap row" style={{ gap: 6 }}><IconTrophy size={14} stroke={1.75} aria-hidden="true" />Melhores esforços</span>
+      <span className="cap row" style={{ gap: 8 }}><IconTrophy size={14} stroke={1.75} aria-hidden="true" />Melhores esforços</span>
       <h2 className="lead">{ks.length ? 'Seus trechos mais rápidos no período' : 'Sem melhores esforços no período'}</h2>
     </div>
     {ks.length ? (
@@ -335,7 +335,7 @@ export function CurvaSubida({ runs }: { runs: any[] }) {
   const max = Math.max(1, ...c.map((x) => Math.abs(x.custoSkm || 0)));
   return (<>
     <div className="stack" style={{ gap: 2 }}>
-      <span className="cap row" style={{ gap: 6 }}><IconMountain size={14} stroke={1.75} aria-hidden="true" />Custo da subida · sua curva</span>
+      <span className="cap row" style={{ gap: 8 }}><IconMountain size={14} stroke={1.75} aria-hidden="true" />Custo da subida · sua curva</span>
       <h2 className="lead">{titulo}</h2>
     </div>
     <div className="list" role="list">

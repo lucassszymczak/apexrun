@@ -9,7 +9,10 @@ import { BONECO_VIEWBOX } from './boneco';
 import { describeRoute } from './describe';
 
 export const STYLE = { dark: 'https://tiles.openfreemap.org/styles/dark', light: 'https://tiles.openfreemap.org/styles/positron' };
-export const cssVar = (n: string) => getComputedStyle(document.documentElement).getPropertyValue(n).trim() || '#888';
+// O mapa mantém as cores de antes da Atmosfera (30/12/2026): os tokens que mudaram no app
+// (cartão, linha e textos, agora translúcidos ou mais claros) viram os tokens próprios do mapa.
+const MAPA: Record<string, string> = { '--superficie': '--mapa-terra', '--linha': '--mapa-linha', '--texto': '--mapa-texto', '--texto-3': '--mapa-texto-3' };
+export const cssVar = (n: string) => getComputedStyle(document.documentElement).getPropertyValue(MAPA[n] || n).trim() || '#888';
 export const resolve = (c: string) => (c.startsWith('var(') ? cssVar(c.slice(4, -1)) : c);
 
 // recolore água, terra e ruas do estilo com os tokens (também usado pelo mapa de calor)

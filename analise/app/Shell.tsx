@@ -40,7 +40,7 @@ export function Shell({ children }: { children: ReactNode }) {
   return (
     <div className={'app' + ((r.name === 'treino' && r.parts[2] !== 'resumo') || (r.name === 'progresso' && r.arg === 'calor') ? ' immersive' : tour || r.name === 'compartilhar' || r.name === 'completar' || (r.name === 'treino' && r.parts[2] === 'resumo') ? ' focus' : '') + (fila.length ? ' tem-fila' : '')}>
       <a href="#conteudo" className="sr-only">Pular para o conteúdo</a>
-      <nav className="rail" aria-label="Navegação principal">
+      <nav className="rail vidro" aria-label="Navegação principal">
         <a className="logo" href={href('hoje')}><Simbolo size={30} /><span>Apex <em>Performance</em></span></a>
         <a className="item" href={href('hoje')} aria-current={cur('hoje')}><IconHome {...IC} aria-hidden="true" />Hoje{fila.length ? <span className="rail-count" aria-label={fila.length + ' para completar'}>{fila.length}</span> : null}</a>
         <a className="item" href={href('treinos')} aria-current={cur('treinos')}><IconRoute {...IC} aria-hidden="true" />Treinos</a>
@@ -51,7 +51,7 @@ export function Shell({ children }: { children: ReactNode }) {
         {gl.status && gl.status.conectado ? <a className="rail-garmin" href={href('mais', 'garmin')}><span className="dot ok" aria-hidden="true" />Garmin{haQuantoSync(gl.lastRun) ? ' · ' + haQuantoSync(gl.lastRun) : ''}</a> : null}
       </nav>
       <main id="conteudo" className="main" tabIndex={-1}>{children}</main>
-      <nav className="bottomnav" aria-label="Navegação principal">
+      <nav className="bottomnav vidro" aria-label="Navegação principal">
         <a href={href('hoje')} aria-current={cur('hoje')}><IconHome size={22} stroke={1.75} aria-hidden="true" />Hoje</a>
         <a href={href('treinos')} aria-current={cur('treinos')}><IconRoute size={22} stroke={1.75} aria-hidden="true" />Treinos</a>
         <a href={href('importar')} className="plus" aria-label="Importar treino"><IconPlus size={24} stroke={2.25} aria-hidden="true" /></a>
@@ -65,11 +65,11 @@ export function Shell({ children }: { children: ReactNode }) {
 
 // Cabeçalho de página: símbolo + título + subtítulo; no celular, avatar à direita.
 // Com `back`, mostra o botão voltar no lugar do símbolo.
-export function PageHead({ title, sub, back, right }: { title: ReactNode; sub?: ReactNode; back?: string; right?: ReactNode }) {
+export function PageHead({ title, sub, back, right, heroi }: { title: ReactNode; sub?: ReactNode; back?: string; right?: ReactNode; heroi?: boolean }) {
   const { st } = useApex();
   const initial = ((st && st.athlete && st.athlete.name) || 'A').trim().charAt(0).toUpperCase();
   return (
-    <header className="topbar page">
+    <header className={'topbar page' + (heroi ? ' com-heroi' : '')}>
       <div className="brand">
         {back ? <a className="back" href={back} aria-label="Voltar"><IconChevronLeft size={24} stroke={1.75} /></a> : <Simbolo size={28} className="mark" />}
         <div className="stack" style={{ gap: 0, minWidth: 0 }}>

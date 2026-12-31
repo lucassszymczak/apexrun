@@ -16,7 +16,7 @@ export function treinoBlocks(w: any, st: any) {
   // ---------------- resumo ----------------
   const hero = (
     <Card>
-      <div className="row between wrap"><span className="badge neutro">{typeBadge(w)}</span>{w.rpe ? <span className="apoio muted">RPE {w.rpe}/10</span> : null}</div>
+      <div className="row between wrap"><span className="badge neutro">{typeBadge(w)}</span>{w.rpe ? <span className="f-apoio muted">RPE {w.rpe}/10</span> : null}</div>
       <div className="grid-4">
         {w.distKm ? <Stat v={dec(w.distKm, 2) + ' km'} l={w.gainM ? 'D+ ' + Math.round(w.gainM) + ' m' : 'distância'} /> : null}
         <Stat v={dur(w.durationSec)} l="tempo" />
@@ -66,7 +66,7 @@ export function treinoBlocks(w: any, st: any) {
         <CardH icon={<IconEngine {...IC} />} title="Motor · economia" />
         {ef != null ? (<>
           <div><Kpi doc="efficiency" value={dec(ef * 1000, 1) + ' pts'} band={'EF ' + dec(ef, 4) + (vsBase != null ? ' · ' + signed(vsBase, 1) + '% vs. baseline' : '')}><span className="big">{dec(ef * 1000, 1)}<small>pts</small></span></Kpi></div>
-          <span className="apoio muted tn">EF {dec(ef, 4)}{vsBase != null ? ' · ' + signed(vsBase, 1) + '% vs. baseline' : ''}</span>
+          <span className="f-apoio muted tn">EF {dec(ef, 4)}{vsBase != null ? ' · ' + signed(vsBase, 1) + '% vs. baseline' : ''}</span>
           {w.eff ? <p className="hint">m/batimento <b>{dec(w.eff.mPerBeat, 3)}</b> = {dec(w.eff.stepsPerBeat, 3)} passos/bat × {dec(w.eff.mPerStep, 3)} m/passo. Sobe = motor mais econômico.</p>
             : <p className="hint">Economia do motor nesta sessão. Sobe = mais metros por batimento. Baseline do ciclo: EF {a.efBaseline ? dec(a.efBaseline, 4) : '—'}.</p>}
         </>) : <p className="muted">Sem FC/distância suficientes para o EF.</p>}
@@ -127,11 +127,11 @@ export function treinoBlocks(w: any, st: any) {
     hidr = (
       <Card>
         <CardH icon={<IconDroplet {...IC} />} title="Hidratação" />
-        <div className="row wrap" style={{ alignItems: 'baseline', gap: 10 }}>
+        <div className="row wrap" style={{ alignItems: 'baseline', gap: 8 }}>
           <Kpi doc="hidratacao" value={(rate != null ? Math.round(rate) : '—') + ' ml/h'} band={ds.label}><span className="big">{rate != null ? Math.round(rate) : '—'}<small>ml/h · durante</small></span></Kpi>
           <StateBadge tone={toneOfVar(ds.c)}>{ds.label}</StateBadge>
         </div>
-        <span className="apoio muted tn">total {E.hydroTotal(w) || 0} ml</span>
+        <span className="f-apoio muted tn">total {E.hydroTotal(w) || 0} ml</span>
         <div className="grid-4" style={{ gridTemplateColumns: 'repeat(3, minmax(0,1fr))' }}>
           <Stat v={w.waterBefore != null ? w.waterBefore + ' ml' : '—'} l="antes" />
           <Stat v={w.waterDuring != null ? w.waterDuring + ' ml' : '—'} l="durante" />
@@ -153,7 +153,7 @@ export function treinoBlocks(w: any, st: any) {
             : w.temp != null ? <KV k="Temperatura" v={Math.round(w.temp) + ' °C'} /> : null}
           {wx && wx.tags && wx.tags.length ? <KV k="Etiquetas" v={wx.tags.join(' · ')} /> : null}
         </div>
-        {w.notes ? <p className="apoio muted" style={{ whiteSpace: 'pre-wrap' }}>{noEmoji(w.notes)}</p> : null}
+        {w.notes ? <p className="f-apoio muted" style={{ whiteSpace: 'pre-wrap' }}>{noEmoji(w.notes)}</p> : null}
       </>) : <p className="muted">Sem clima ou notas registrados.</p>}
     </Card>
   );
@@ -191,7 +191,7 @@ export function treinoBlocks(w: any, st: any) {
   const quality = q ? (
     <Card>
       <CardH icon={<IconDatabase {...IC} />} title="Qualidade dos dados" right={<StateBadge tone={q.needsConfirm ? 'alerta' : 'ok'}>{q.needsConfirm ? 'Conferir' : 'OK'}</StateBadge>} />
-      <p className="apoio">{q.needsConfirm ? <b>Confira: </b> : null}<b className="tn">{dec(q.validMin, 1)} min válidos</b>{q.medianHrValid != null ? ' · FC mediana ' + q.medianHrValid + ' bpm' : ''}
+      <p className="f-apoio">{q.needsConfirm ? <b>Confira: </b> : null}<b className="tn">{dec(q.validMin, 1)} min válidos</b>{q.medianHrValid != null ? ' · FC mediana ' + q.medianHrValid + ' bpm' : ''}
         {q.smart ? <> · <b style={{ color: 'var(--atencao)' }}>gravação inteligente</b> (confiança −1)</> : null}{!q.hasHR ? <> · <b>sem FC</b></> : null}{!q.hasCad ? <> · <b>sem cadência</b></> : null}{!q.hasAlt ? <> · <b>sem altitude</b></> : null}</p>
       <div>
         <KV k="Pausas" v={hm(q.pauseSec || 0)} />

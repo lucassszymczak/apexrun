@@ -6,8 +6,8 @@ import { IconX, IconCheck, IconArrowRight, IconTrophy, IconRoute, IconActivity, 
 import * as E from '../../engine.mjs';
 import { useApex } from '../store';
 import { href } from '../route';
-import { Card, Empty } from '../ui';
-import { dayMon, dec, typeName } from '../fmt';
+import { Card, Empty, Heroi } from '../ui';
+import { dayMon, dec, dur, typeName } from '../fmt';
 import { oQueMudou, titulo, type Item } from '../../resumo.mjs';
 import { historia } from '../../leitura.mjs';
 import { HistoriaCard, ctxHistoria } from './Leitura';
@@ -43,10 +43,9 @@ export function Resumo({ id }: { id: string }) {
       <span className="cap">Treino salvo</span>
       <a className="iconbtn" href={href('hoje')} aria-label="Fechar e voltar ao Hoje"><IconX size={22} stroke={1.75} /></a>
     </header>
-    <div className="stack" style={{ gap: 4 }}>
-      <h1 className="titulo-1 res-tit">{R.titulo}.</h1>
-      <span className="apoio muted tn">{R.tipo} · {dayMon(w.date)}{w.distKm ? ' · ' + dec(w.distKm, 2) + ' km' : ''}{w.garminActivityId ? ' · do Garmin' : ''}</span>
-    </div>
+    <h1 className="res-tit">{R.titulo}.</h1>
+    {/* Atmosfera: número principal = distância (sem distância, a duração) */}
+    <Heroi rotulo={R.tipo + ' · ' + dayMon(w.date) + (w.garminActivityId ? ' · do Garmin' : '')} valor={w.distKm ? dec(w.distKm, 2) : dur(w.durationSec)} unidade={w.distKm ? 'km' : undefined} />
     <HistoriaCard w={w} st={st} />
     <Card>
       <h2 className="lead">O que mudou</h2>
@@ -55,10 +54,10 @@ export function Resumo({ id }: { id: string }) {
           {R.itens.map((it, i) => (
             <li key={i}><a href={destino(it, w.id)} className={it.tom === 'atencao' ? 'atencao' : ''}>
               <Icone it={it} />
-              <span className="stack grow" style={{ gap: 0 }}><span className="apoio muted">{rotulo[it.tipo]}</span><b>{it.texto}</b></span>
+              <span className="stack grow" style={{ gap: 0 }}><span className="f-apoio muted">{rotulo[it.tipo]}</span><b>{it.texto}</b></span>
             </a></li>))}
         </ul>
-      ) : <p className="apoio">Nada mudou nos seus números com este treino.</p>}
+      ) : <p className="f-apoio">Nada mudou nos seus números com este treino.</p>}
       <span className="hint">Só aparece o que mudou com este treino.</span>
     </Card>
     <div className="res-acoes">
